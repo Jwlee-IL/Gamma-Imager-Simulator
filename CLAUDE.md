@@ -74,7 +74,7 @@ copy it here, it goes stale. Only what the Todo does not hold:
 - Desktop (author's go each run): every recorded desktop test passed on 2026-10-16 with a video each (TODO-48), and the
   milestone M2 desktop profile passed 140 / 140 runnable cases (`docs/VV.Studio.History.md`). On 2026-10-17 the observed
   manual batch `manual-20261017-01` (completed) gave manual edition `2026-10-17-1`, and milestone M3 (UI test project 154 passed, 40 videos)
-  records one failed unit test, a fixture-only race kept as anomaly AN-18 (VV.Studio). Milestone M4 (2026-10-23, procedure
+  records one failed unit test, a fixture-only race, anomaly AN-18 (VV.Studio; fixed test-only 2026-10-23). Milestone M4 (2026-10-23, procedure
   v4.0, `84c6ee2`): 1,771 passed, 0 failed, every desktop video checked, STR frames in `samples/testing/records/M4/frames/`. PR-SENS-02's count gate is
   settled (measured gate, EV-34). Still open: a hands-on check of the tool Alt keys and Enter in the Options dialog.
 - UI automation follows the author's UI-automation procedure **v4.0** since TODO-54 (2026-10-22; charter in

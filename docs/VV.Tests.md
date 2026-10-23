@@ -4662,14 +4662,14 @@ Source: [tests/Gcam.Studio.Services.Tests/ReadoutCompareServiceTests.cs](../test
 
 Purpose: Fifth-workspace activation, direct/physical empty states, inactive scheduling, latest-request coalescing, stale-setting cancellation, reference-only scene-to-benchmark differences, isotope-named found peaks, and estimate preservation across the difference toggle.
 
-Oracle / tolerance: Deferred contract double, explicit request keys, and hand-built benchmark profile. Exact structural assertions; five-second waits are deadlock deadlines, not physics tolerances.
+Oracle / tolerance: Deferred contract double, explicit request keys, and hand-built benchmark profile. Exact structural assertions; five-second waits are deadlock deadlines, not physics tolerances. The asynchronous cases run on one thread under a single-threaded synchronisation context, as Studio's view models do on the UI thread (AN-18).
 
 Gates: none.
 
 Source: [tests/Gcam.Studio.Tests/CompareWorkspaceTests.cs](../tests/Gcam.Studio.Tests/CompareWorkspaceTests.cs).
 
 ```json
-{"id":"Gcam.Studio.Tests::Gcam.Studio.Tests.CompareWorkspaceTests","runner":"dotnet","methods":["FifthWorkspace_AndPhysicalEmptyStates_AreExplicit","DifferenceToggle_KeepsEstimates_AndNamesFoundPeaksByIsotope","InactiveAndLatestPending_UseOneWorker_AndPublishAtomicPrefixes","SettingsAndReset_RejectOldResults_EvenWhenServiceIgnoresCancellation","ReportCapture_KeepsPhysicalDirectFactsOutOfLegacyEvents_AndDeclaresCompareOmission","CostApplicability_UsesCapturedModuleAndListsSceneDifferences_WithoutPromotingReferenceToPrediction"],"sources":{"tests/Gcam.Studio.Tests/CompareWorkspaceTests.cs":"907676436b205edfb26908d6dc2b0a668c7e439131cb244bb0f96de9ec3fca3a"},"trace":[]}
+{"id":"Gcam.Studio.Tests::Gcam.Studio.Tests.CompareWorkspaceTests","runner":"dotnet","methods":["FifthWorkspace_AndPhysicalEmptyStates_AreExplicit","DifferenceToggle_KeepsEstimates_AndNamesFoundPeaksByIsotope","InactiveAndLatestPending_UseOneWorker_AndPublishAtomicPrefixes","SettingsAndReset_RejectOldResults_EvenWhenServiceIgnoresCancellation","ReportCapture_KeepsPhysicalDirectFactsOutOfLegacyEvents_AndDeclaresCompareOmission","CostApplicability_UsesCapturedModuleAndListsSceneDifferences_WithoutPromotingReferenceToPrediction"],"sources":{"tests/Gcam.Studio.Tests/CompareWorkspaceTests.cs":"a41554aeb8a360f0db7c11407360a80f162e6cd6828fab0677e59039645d53f4"},"trace":[]}
 ```
 
 

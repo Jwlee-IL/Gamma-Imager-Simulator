@@ -58,7 +58,7 @@ public sealed class CompareWorkspaceTests
     }
 
     [Fact]
-    public async Task DifferenceToggle_KeepsEstimates_AndNamesFoundPeaksByIsotope()
+    public void DifferenceToggle_KeepsEstimates_AndNamesFoundPeaksByIsotope() => UiThreadHarness.Run(async () =>
     {
         var service = new Deferred(); var model = Model(service);
         model.ReadoutMode = ReadoutMode.FourOutputAnger;
@@ -81,10 +81,10 @@ public sealed class CompareWorkspaceTests
         Assert.Same(result, model.Compare.Result);
         Assert.Same(image.Estimate, model.Compare.Result!.Direct.Image.Estimate);
         Assert.Same(image.Estimate, model.Compare.Result.Anger.Image.Estimate);
-    }
+    });
 
     [Fact]
-    public async Task InactiveAndLatestPending_UseOneWorker_AndPublishAtomicPrefixes()
+    public void InactiveAndLatestPending_UseOneWorker_AndPublishAtomicPrefixes() => UiThreadHarness.Run(async () =>
     {
         var service = new Deferred(); var model = Model(service); model.Snapshot = Snapshot();
         Assert.False(service.Calls.Reader.TryRead(out _));
@@ -100,10 +100,10 @@ public sealed class CompareWorkspaceTests
         Assert.Contains("No held", model.Compare.EmptyReason); Assert.Null(model.Compare.Result.Accounting.SameShare);
         model.SelectedWorkspace = model.Imaging; model.Snapshot = Snapshot(4);
         Assert.False(service.Calls.Reader.TryRead(out _));
-    }
+    });
 
     [Fact]
-    public async Task SettingsAndReset_RejectOldResults_EvenWhenServiceIgnoresCancellation()
+    public void SettingsAndReset_RejectOldResults_EvenWhenServiceIgnoresCancellation() => UiThreadHarness.Run(async () =>
     {
         var service = new Deferred(); var model = Model(service); model.SelectedWorkspace = model.Compare; model.Snapshot = Snapshot();
         var old = await service.Next(); var oldTask = model.Compare.WhenUpdated;
@@ -118,7 +118,7 @@ public sealed class CompareWorkspaceTests
         Assert.Same(shown, model.Compare.Result); Assert.False(model.Compare.ShowData);
         Assert.True(model.Compare.Spectrum[1].Dashed);
         Assert.Equal(590, model.Compare.Bands[0].Lo);
-    }
+    });
 
     [Fact]
     public void ReportCapture_KeepsPhysicalDirectFactsOutOfLegacyEvents_AndDeclaresCompareOmission()
