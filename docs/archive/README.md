@@ -11,6 +11,12 @@ set the plan's status to done and move the plan and its review / reports into th
 
 ## Closed tasks
 
+- **TODO-54 GCAM Studio UI automation under the procedure v4.0** (2026-10-23): the charter and gates G0 / G1 / G3 / G4 / G5
+  in `docs/AGENTS.UiAutomation.md` §0, four people's acts, crashes / early exits / hangs as product failures, a machine-checked
+  video for every app-driving desktop test (window-transition intervals declared, at most 0.5 s), a v4 approval package per
+  desktop run, and STR frames exported from checked videos. Milestone M4 (1,771 passed, 0 failed, every desktop video
+  passing) and software-set edition `2026-10-23-1` with the UI automation evidence annex (STR 198 PDF pages, 182 stills).
+  Plan: [PLAN.Testing.UiAutomationV4](PLAN.Testing.UiAutomationV4.md).
 - **TODO-53 GCAM Studio software documents as a demonstration set** (2026-10-22): a standard-library generator
   (`samples/docs/software_set.py`, `generate` / `check`) turns the Studio verification Markdown into Word and PDF
   documents — SRS, SDS, V&V report and a software test report covering Studio and the simulation engine — with the

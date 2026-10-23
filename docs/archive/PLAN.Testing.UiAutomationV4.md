@@ -2,7 +2,7 @@
 
 Scope: TODO-54. Bring GCAM Studio's UI automation (`tests/Gcam.Studio.UiTests`, its isolation folder, the observed-run
 classifier, the test-record and manual generators where they consume desktop results) and
-[AGENTS.UiAutomation](AGENTS.UiAutomation.md) from the author's UI-automation procedure v3.4 to **v4.0 (2026-10-21)**.
+[AGENTS.UiAutomation](../AGENTS.UiAutomation.md) from the author's UI-automation procedure v3.4 to **v4.0 (2026-10-21)**.
 v4.0 is a simplification: one core document holds every mandatory rule, the people's part shrinks to four acts, and the
 production steps run on machine verdicts only. It also carries two rules added in v3.5 (2026-10-19): a video with a machine
 check for every test that drives the app, and crashes / unhandled exceptions / hangs as failures.
@@ -86,8 +86,10 @@ steps and checks every row against the annex's rules before writing; turn H2 rep
 on the newest archived milestone (older milestones never consult docs). UiTests 257 / 41, solution 1,329 / 63, Python 288
 (one opt-in skip); frames re-exported (182). **Turn I**: the next generation refused `pdf: evidence caption/case missing`
 — long unbroken case IDs and hashes were clipped at the PDF margin; the print stylesheet now wraps them in every text block,
-and every generate / check compares each long token's occurrences in the PDF text with the model (Python 289). Next: the
-new software-set edition from M4, the author's look.
+and every generate / check compares each long token's occurrences in the PDF text with the model (Python 289). Edition
+`2026-10-23-1` generated from M4 with the UI automation evidence annex (STR 198 PDF pages, 182 stills; `check` and
+review passed), pushed, Confluence charter pages updated; **Done 2026-10-23:** the author closed the task ("54는 닫아도 돼.");
+plan archived.
 
 ## Why (2026-10-21)
 
