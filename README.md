@@ -1,11 +1,11 @@
-# Gcam — coded-aperture gamma camera simulator
+# Gcam — coded-aperture gamma imager simulator
 
 [![CI](https://github.com/Jwlee-IL/G-CAM-Simulator/actions/workflows/ci.yml/badge.svg?branch=MainRoot)](https://github.com/Jwlee-IL/G-CAM-Simulator/actions/workflows/ci.yml)
 [![Build warnings](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Jwlee-IL/G-CAM-Simulator/badges/warnings.json)](https://github.com/Jwlee-IL/G-CAM-Simulator/actions/workflows/ci.yml)
 ![.NET 9](https://img.shields.io/badge/.NET-9-512BD4)
 ![SystemVerilog + cocotb](https://img.shields.io/badge/RTL-SystemVerilog%20%2B%20cocotb-555)
 
-**A Monte Carlo simulator of a coded-aperture gamma camera in C# / .NET 9 — photon transport through a tungsten
+**A Monte Carlo simulator of a coded-aperture gamma imager in C# / .NET 9 — photon transport through a tungsten
 MURA mask onto a scintillator array, decoding that finds the source, a WPF viewer, and a signal chain checked
 bit-for-bit in SystemVerilog.**
 
@@ -81,12 +81,12 @@ outputs with their sum (an empty state under DirectCrystal). Spectrum and Imagin
 with an explicit keV window (±10 / 15 / 20 / 25 % presets). Legacy gain/chain, stripping, pile-up and ideal/rate replay are
 inactive for this mode; physical readout with background remains a separate task.
 
-## What is a gamma camera?
+## What is a gamma imager?
 
-Radioactive material gives off **gamma rays** — light far too energetic for eyes or ordinary cameras. A gamma camera
-shows *where* they come from, overlaid on a normal photo, so a radiation-safety worker can see a hidden or lost source
-from a distance instead of walking around with a counter. (In hospitals the same name means a scanner that images a
-tracer inside a patient; this project is the portable, find-the-source kind.)
+Radioactive material gives off **gamma rays** — light far too energetic for eyes or ordinary cameras. A gamma imager
+(or gamma camera) shows *where* they come from, overlaid on a normal photo, so a radiation-safety worker can see a
+hidden or lost source from a distance instead of walking around with a counter. (In hospitals "gamma camera" means a
+scanner that images a tracer inside a patient; this project is the portable, find-the-source kind.)
 
 Gamma rays pass through lenses, so they cannot be focused. Instruments use one of two tricks:
 
@@ -113,8 +113,9 @@ cost of energy resolution. Sources:
 ## Design documents (V&V)
 
 If the simulated camera were made into a hand-held product, what would it have to do — and how much can the simulator
-already show? The `VV.*` documents answer that the way a regulated product's requirement set does (structured after
-IEC 62304, no compliance claimed), and they are self-contained:
+already show? The `VV.*` documents answer that the way a regulated product's requirement set does, and they are
+self-contained. The viewer's software records are structured after IEC/IEEE 60880:2026, the nuclear software standard;
+no compliance is claimed:
 
 | Document | What it holds |
 |---|---|
@@ -123,8 +124,8 @@ IEC 62304, no compliance claimed), and they are self-contained:
 | [PRS](docs/VV.Gcam.PRS.md) | 51 product requirements, each with its evidence and grade (simulated / analytical / standard / open), traced to the needs; Korean law |
 | [Evidence](docs/VV.Gcam.Evidence.md) | 36 simulation and design-model results behind those numbers, each with the command that reproduces it and, where one exists, the test that pins it |
 | [Limitations](docs/VV.Gcam.Limitations.md) | 11 things the concept cannot do, every fix and its cost |
-| [Decisions](docs/VV.Gcam.Decisions.md) | 57 decisions with the author's reasons, and what is still open |
-| [Studio SRS](docs/VV.Studio.SRS.md) · [SDS](docs/VV.Studio.SDS.md) · [V&V](docs/VV.Studio.md) | the engineering viewer as a software item: requirements, design record, test traceability, UI-automation validation |
+| [Decisions](docs/VV.Gcam.Decisions.md) | 59 decisions with the author's reasons, and what is still open |
+| [Studio SRS](docs/VV.Studio.SRS.md) · [SDS](docs/VV.Studio.SDS.md) · [V&V](docs/VV.Studio.md) · [Plan](docs/VV.Studio.Plan.md) | the engineering viewer as a software item: requirements, design record, test traceability, UI-automation validation, and the project plans with their deviations from the reference standard |
 
 ## A 10-minute tour for reviewers
 

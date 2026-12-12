@@ -4,14 +4,14 @@ Scope: what the three Studio projects (`Gcam.Studio.Core`, `Gcam.Studio.Services
 covered: the simulation engine and the original viewer `src/Gcam.Wpf` (removed in TODO-12 (2026-10-02); last present at `85b2ed1`). How the requirements are met is in
 [VV.Studio.SDS](VV.Studio.SDS.md); how they are verified, and their status, is in [VV.Studio](VV.Studio.md#4-verification).
 
-Structured after IEC 62304 §5.2 (software requirements analysis). As in [VV.Studio](VV.Studio.md#1-scope-and-intended-use),
-**GCAM Studio is not a medical device and no compliance is claimed**; the structure is borrowed for its discipline.
+Structured after IEC/IEEE 60880:2026 as a reference ([clause map](VV.Studio.md#clause-map)). **GCAM Studio is not
+nuclear-plant equipment and no compliance is claimed**; the structure is borrowed for its discipline.
 
 **At a glance**
 - Active requirements (plus nine withdrawn rows) cover navigation, plotting, spectrum, acquisition, scene, image view, measurement, theme (functional, §3) and environment,
   accessibility, security, architecture (§4). Each is one testable present-tense statement.
 - Inputs, outputs and every status message are listed with their valid ranges (§5); risk control
-  (the illustrative safety class B) maps six hazardous situations to the requirements that control them (§6);
+  maps six hazardous situations to the requirements that control them (§6);
   what Studio deliberately does not do is in §7.
 - Verification status per requirement is in [VV.Studio §4](VV.Studio.md#4-verification).
 
@@ -19,12 +19,12 @@ Structured after IEC 62304 §5.2 (software requirements analysis). As in [VV.Stu
 
 | | |
 |---|---|
-| Purpose | A desktop viewer for Gcam, a Monte Carlo simulator of a coded-aperture gamma camera: place sources, run the simulation, inspect the detector flood map and the decoded reconstruction, measure on both in mm. Intended use and safety class: [VV.Studio §1](VV.Studio.md#1-scope-and-intended-use). |
+| Purpose | A desktop viewer for Gcam, a Monte Carlo simulator of a coded-aperture gamma camera: place sources, run the simulation, inspect the detector flood map and the decoded reconstruction, measure on both in mm. Intended use and safety category: [VV.Studio §1](VV.Studio.md#1-scope-and-intended-use). |
 | Users | Engineers and reviewers. They know what a flood map and a reconstruction are; they are not assumed to know the code. |
 | Inputs | A scene of point sources (isotope, lateral X / Y, distance, activity), an absolute ambient field (dose rate and bound), preset live time, acquisition speed and an optional fixed Monte Carlo seed. Optics have editable physical defaults (`OpticsSettings`), frozen during acquisition and while data exist until Reset; decoder focus is an Imaging view setting. Inputs changed rarely (seed, detection chain, detector and environment inputs) are in the Options dialog (SR-RUN-12). |
 | Outputs | Imaging flood/reconstruction with colour bars, found coordinates and measurements (distance, angle, ROI); Spectrum histogram/bands; Waveform traces/events; Detector face/gain geometry; retained-flood focus curves with a separate optional external range; acquisition status. Nothing is written to disk except the user-confirmed report export (SR-SEC-01, SR-EXPORT-01 … 05). |
 | Upward trace | Studio is subsystem SS-4 of the product concept: it implements [PR-SW-02](VV.Gcam.PRS.md#software-and-engineering-use-pr-sw) and serves user need UN-09 (engineering inspection; [VV.Gcam.URS](VV.Gcam.URS.md)). |
-| Neighbouring systems | The Gcam engine, reached through Core acquisition, spectrum, imaging, waveform, detector-face and focus-sweep service contracts ([VV.Studio.SDS §3](VV.Studio.SDS.md#3-interfaces-between-items-532-543)); Windows (WPF, `WindowChrome` caption, UI Automation). |
+| Neighbouring systems | The Gcam engine, reached through Core acquisition, spectrum, imaging, waveform, detector-face and focus-sweep service contracts ([VV.Studio.SDS §3](VV.Studio.SDS.md#3-interfaces-between-items)); Windows (WPF, `WindowChrome` caption, UI Automation). |
 
 ## 2. Conventions
 
@@ -37,7 +37,7 @@ Structured after IEC 62304 §5.2 (software requirements analysis). As in [VV.Stu
   in the [traceability matrix](VV.Studio.md#traceability-matrix); allocation to software units is in
   [VV.Studio.SDS §7](VV.Studio.SDS.md#7-requirement-allocation).
 
-## 3. Functional and capability requirements (§5.2.2 a)
+## 3. Functional and capability requirements
 
 ### Workspaces (`SR-NAV`)
 
@@ -182,14 +182,14 @@ Structured after IEC 62304 §5.2 (software requirements analysis). As in [VV.Stu
 
 ## 4. Non-functional requirements
 
-### Operating environment (`SR-ENV`, §5.2.2 a, j)
+### Operating environment (`SR-ENV`)
 
 | ID | Requirement |
 |---|---|
 | SR-ENV-01 | Studio runs on Windows 10 / 11 with the .NET 9 desktop runtime; the DWM dark-frame attribute for the remaining native frame is best effort (a Windows that lacks it ignores it without error). |
 | SR-ENV-02 | The layout is designed for a 1440 × 900 work area; on a smaller work area the window starts maximised. |
 
-### Usability and accessibility (`SR-A11Y`, §5.2.2 g)
+### Usability and accessibility (`SR-A11Y`)
 
 | ID | Requirement |
 |---|---|
@@ -199,7 +199,7 @@ Structured after IEC 62304 §5.2 (software requirements analysis). As in [VV.Stu
 | SR-A11Y-04 | The status line is a polite live region; state and selection are never signalled by colour alone. |
 | SR-A11Y-05 | Opaque retained-value disabled text has contrast ≥4.5:1 against Surface, Canvas and Raised in both themes, while remaining dimmer than Secondary/Primary text on Surface. Locked inputs retain their disabled state and subdued fill/borders. Disabled action templates with separate opacity are outside this retained-value target. |
 
-### Security and data (`SR-SEC`, §5.2.2 e, h)
+### Security and data (`SR-SEC`)
 
 | ID | Requirement |
 |---|---|
@@ -219,7 +219,16 @@ point). They are kept as requirements so that a change breaking them fails verif
 
 Seven withdrawn rows are retained with stable IDs; Detector, focus and Waveform requirements extend this baseline below.
 
-## 5. Inputs, outputs, messages (§5.2.2 b–d)
+### Self-supervision and periodic testing
+
+Studio has no requirement group for either; this section says what exists and what does not.
+
+| Subject | What exists | Not present |
+|---|---|---|
+| Self-supervision | a failed acquisition is caught, shown as Failed and keeps the last published data (SR-RUN-03, SR-RUN-27); the two shipped model inputs are checked by hash, and a wrong one is refused or made unavailable (SR-RUN-29, SR-DET-05); a preparation that does not match the module refuses Start (SR-RUN-34) | watchdog, memory or program-integrity check, supervision while idle |
+| Periodic testing | none in the product: it is a desktop program started for one session; its tests run in the repository ([VV.Studio §7](VV.Studio.md#7-configuration-and-regression)) | built-in test, test interval |
+
+## 5. Inputs, outputs, messages
 
 ### Inputs and their valid ranges
 
@@ -279,9 +288,9 @@ Seven withdrawn rows are retained with stable IDs; Detector, focus and Waveform 
 
 Every status is carried by text, not colour alone (SR-A11Y-04).
 
-## 6. Risk-control requirements (§5.2.3)
+## 6. Risk-control requirements
 
-Hazardous situations and their analysis are in [VV.Studio §6](VV.Studio.md#risk-table-illustrative-iec-62304-7-style).
+Hazardous situations and their analysis are in [VV.Studio §6](VV.Studio.md#risk-table-illustrative).
 The requirements that implement the controls:
 
 | Hazardous situation | Risk-control requirements (RC) |
@@ -303,7 +312,7 @@ Stated so that their absence is not read as a gap in verification:
 - Four-channel Anger position readout, spatial SiPM pitch and optical light sharing, including crosstalk-dependent crystal identification, are excluded from the current direct-crystal readout. Correlated cascades are modelled for Co-60 and Na-22 only; Ir-192's cascades are emitted as independent lines.
 - Any physics accuracy claim — the engine's own suite covers it ([VV.Studio §1](VV.Studio.md#1-scope-and-intended-use)).
 
-## 8. Re-evaluation (§5.2.5–5.2.6)
+## 8. Re-evaluation
 
 - This baseline was written after the code; each row was checked against the code on 2026-10-01 and has at least
   one verification entry in the matrix. Rows whose evidence is *partial* are listed in

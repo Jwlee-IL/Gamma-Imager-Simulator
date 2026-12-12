@@ -5,14 +5,14 @@ requirements in [VV.Studio.SRS](VV.Studio.SRS.md) are allocated to and that [VV.
 Not covered: the simulation engine (`src/Gcam.*` outside `Gcam.Studio*`, verified by `tests/Gcam.Tests`) and
 the original viewer `src/Gcam.Wpf` (removed in TODO-12 (2026-10-02); last present at `85b2ed1`).
 
-Structured after IEC 62304 §5.3 (architectural design) and §5.4 (detailed design); no compliance is claimed
-([VV.Studio §1](VV.Studio.md#1-scope-and-intended-use)).
+Structured after IEC/IEEE 60880:2026 as a reference; no compliance is claimed
+([clause map](VV.Studio.md#clause-map)).
 
 **At a glance**
 - Four software items in three projects — presentation logic and view maths (`Gcam.Studio.Core`, no WPF), the
   simulation adapter (`Gcam.Studio.Services`, the only layer that reaches the engine) and the WPF shell — split into
   26 units (§2); the compiler enforces the layering.
-- Interfaces between items (§3), SOUP with what Studio relies on (§4), the run state machine and the measurement
+- Interfaces between items (§3), pre-developed software with what Studio relies on (§4), the run state machine and the measurement
   gesture (§5), and the detailed design of each unit (§6).
 - Every SRS requirement is allocated to the unit that meets it (§7).
 
@@ -46,7 +46,7 @@ Key decisions and why:
 | Measurements stored in mm, per pane, mapped to the screen on every render | overlays follow zoom / pan without screen state; ROI always reads the right image | SR-MEAS-04, SR-MEAS-07 |
 | Colours only through `DynamicResource` tokens | runtime theme switch without restarting | SR-THEME-02, SR-ARCH-03 |
 
-## 2. Software items and units (§5.3.1, §5.4.1)
+## 2. Software items and units
 
 A **software item** here is a project (or a project area); a **unit** is the smallest piece verified on its own —
 one class, or a small group of types that only make sense together. Unit IDs are stable.
@@ -82,7 +82,7 @@ one class, or a small group of types that only make sense together. Unit IDs are
 
 Paths are relative to `src/Gcam.Studio.Core`, `src/Gcam.Studio.Services` and `src/Gcam.Studio` respectively.
 
-## 3. Interfaces between items (§5.3.2, §5.4.3)
+## 3. Interfaces between items
 
 ### SI-1 ↔ SI-3: `IAcquisitionService`
 
@@ -149,20 +149,27 @@ leave SI-4.
 | UI Automation (`AutomationProperties`, `HeatmapViewAutomationPeer`) | screen readers, scripted checks | — |
 | `SystemParameters.WorkArea` | maximise on small screens (SR-ENV-02) | — |
 
-## 4. SOUP and required platform (§5.3.3, §5.3.4)
+## 4. Pre-developed software and required platform
 
-| SOUP | Version | Used by | What Studio relies on | Not relied on |
+Third-party software that the repository did not write (PDS, pre-developed software).
+
+| PDS | Version | Used by | What Studio relies on | Not relied on |
 |---|---|---|---|---|
 | .NET runtime + WPF | 9.0 (SDK 9.0.311 at the last record) | all | `Task.Run`, async streams, channels, `TimeProvider`, `CancellationToken`, WPF binding / resources / adorners / automation | — |
 | CommunityToolkit.Mvvm | 8.4.0 | SI-1 | `[ObservableProperty]` change notification, `[RelayCommand]` and `CanExecute` re-query on `NotifyCanExecuteChangedFor` | messaging, validation |
 | Microsoft.Extensions.DependencyInjection | 9.0.0 | SU-15 | singleton registration and resolution | scopes, lifetimes beyond singleton |
+| PDFsharp-WPF (MIT) | 6.2.4 | SU-27 | vector text, tables and figures, saving to a stream | reading or changing existing PDF files, encryption, signatures |
 | xUnit | 2.9.2 | tests only | — not part of the shipped app | — |
 
-Hardware: a Windows PC; the Monte Carlo is CPU-bound and single-run (no GPU). No known SOUP anomaly affects the
-listed uses; none was searched for beyond the package release notes. The engine projects are first-party, not SOUP,
-and are verified by their own suite.
+Hardware: a Windows PC; the Monte Carlo is CPU-bound and single-run (no GPU). No known PDS anomaly affects the
+listed uses; none was searched for beyond the package release notes, and for PDFsharp-WPF no search is recorded. The
+engine projects are first-party, not PDS, and are verified by their own suite.
 
-## 5. Segregation and run-time structure (§5.3.5)
+**What was evaluated.** The direct version of each package is fixed in the project file, and the uses above run
+inside Studio's own tests. **Not evaluated:** the suppliers' development quality
+and operating experience. No package is qualified, and indirect package versions are not locked.
+
+## 5. Segregation and run-time structure
 
 - **Compile-time segregation**: target frameworks and project references (§1). The shell could still reach the
   engine transitively through SI-3 — tracked as AN-08 in [VV.Studio §6](VV.Studio.md#anomalies-and-gaps).
@@ -217,7 +224,7 @@ sequenceDiagram
     M-->>A: Items changed → re-render via MmToScreen
 ```
 
-## 6. Detailed design of units (§5.4.2)
+## 6. Detailed design of units
 
 Only the rules a reviewer needs to check a requirement; the rest is in the code and its comments.
 
@@ -554,11 +561,11 @@ Every SRS requirement maps to at least one unit; every unit carries at least one
 SU-11 (colour bar, colormap) and SU-13 (converters) serve SR-VIEW-01 / SR-A11Y-04 and SR-MEAS-06
 indirectly (presentation only); they carry no requirement of their own.
 
-## 8. Verification of the design (§5.3.6, §5.4.4)
+## 8. Verification of the design
 
 | Check | How | Result (2026-10-01) |
 |---|---|---|
-| Architecture implements the requirements and the risk controls | allocation table §7; risk controls in [VV.Studio.SRS §6](VV.Studio.SRS.md#6-risk-control-requirements-523) each map to a unit | complete |
+| Architecture implements the requirements and the risk controls | allocation table §7; risk controls in [VV.Studio.SRS §6](VV.Studio.SRS.md#6-risk-control-requirements) each map to a unit | complete |
 | Layer rules hold | compiler (target frameworks, references) + inspection | hold; AN-08 (transitive reference) open |
 | Interfaces are consistent | the mm convention of §3 is shared by `AcquisitionSession`, `HeatmapViewport` and `MeasurementMath` and pinned by `HeatmapViewportTests.MmMapping_PutsPixelCentresOnGrid` | consistent |
 | Detailed design matches the code | each §6 rule read against the source | matches |

@@ -7,7 +7,7 @@ where it was said in Korean), what was rejected, and where it landed. Physics re
 evidence, in [VV.Gcam.Evidence](VV.Gcam.Evidence.md).
 
 **At a glance**
-- 58 decisions (D-01 … D-58), taken with the author on 2026-10-01, 2026-10-02, 2026-10-06, 2026-10-07 and 2026-10-14, each with the
+- 59 decisions (D-01 … D-59), taken with the author on 2026-10-01, 2026-10-02, 2026-10-06, 2026-10-07, 2026-10-14 and 2026-12-12, each with the
   author's own words or a note that none was given.
 - The ones that shape the product most: non-cyclic decoding instead of mask rotation (D-17, D-19), no built-in
   radioactive source (D-18), dose rate required at NSS-1 range (D-21), the software path for the narrow field of
@@ -133,6 +133,12 @@ critical한 부분이니, 명확하게 기록해두는 게 좋겠어."
 | D-56 | **Readout optics default: a specular 0.98 reflector**; the diffuse reflector stays a compared variant whose ≈ 36 % FWHM at 662 keV is a model finding | chosen (recommended) | diffuse 0.96 (the review's prototype) | EV-36, LIM-11 |
 | D-57 | **Readout preset: four outputs, DPC column / row ratio 0.01, sum trigger 50 keV, specular reflector, 1 mm pitch**; the engine default stays the direct crystal assignment; Studio integration is a separate task | the comparison includes one channel per SiPM and count rate ("계수율도 포함"); the pitch was settled on fresh seeds ("피치까지 새 시드로 확정") | per-SiPM channels (better at 122 keV, worse at 662 keV, 144 ADCs); OR / AND triggers; leaving the pitch open | EV-36, LIM-11 |
 | D-58 | **GCAM Studio gains one write surface: a report export** of the current acquisition (self-contained HTML with inline SVG, plus the scene file it ran with), written only to the path the user confirms; Studio still keeps no settings and otherwise stays the engineering viewer of D-34 | "시뮬레이션 보고서 출력을 to-do로 만들고 싶어." / "커밋 한 다음에 Codex 불러와서 만들어 봐" (2026-10-14); format, contents and placement are the planner's defaults, which the author let stand | no export (the D-34 reading of SR-SEC-01); Markdown with PNG figures, remembered folders or settings. *Stage 2 (2026-10-15), at the author's request ("버튼은 서류 아이콘 버튼으로 만들고, 팝업박스로 만들어서 … json … Pdf … Word"): the command became a document icon with a format popup — HTML, PDF (PDFsharp-WPF, MIT, the author's choice), Word — and, replacing the four-channel JSON, plain event data as CSV with a metadata file under every readout ("물리 판독일 때도 그냥 출력하는 게 좋겠어. 다만 헤더등에 명시해두는 게 좋겠지").* | VV.Studio.SRS SR-SEC-01, SR-EXPORT-01 … 05 |
+
+## 2026-12-12
+
+| ID | Decision | Reason (author) | Rejected | Lands in |
+|---|---|---|---|---|
+| D-59 | **The GCAM Studio software records follow the structure of IEC/IEEE 60880:2026** (nuclear, category A software) instead of IEC 62304 (medical device software); **no category is assigned and no compliance is claimed**. Clause numbers live in one map, the project plans and deviations in one new document. The repository becomes `Gamma-Imager-Simulator`; the names Gcam and GCAM Studio stay | "리포 이름과 IEC 62304의 내용을 IEC 60880 기준으로 바꿀꺼야"; no reason stated. Edition, name, GCAM Studio only ("셋 다 수용") and the form of the records ("수용. 진행해") accepted as proposed | IEC 60880:2006, which the 2026 edition replaces; the standard's number in the repository name, which would read as a certification; extending the records to the engine. The standard was not bought: only its free preview was read | [VV.Studio §1](VV.Studio.md#clause-map), [VV.Studio.Plan](VV.Studio.Plan.md), [SRS](VV.Studio.SRS.md), [SDS](VV.Studio.SDS.md) |
 
 ## Still open (not yet decided)
 

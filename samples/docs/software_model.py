@@ -355,7 +355,7 @@ def assemble(milestone="M3"):
     documents['SRS'] = source('VV.Studio.SRS.md')
     documents['SDS'] = source('VV.Studio.SDS.md')
     vvr = source('VV.Studio.md')
-    for letter, name in zip('ABCD', ('Acquisition', 'Imaging', 'Detector', 'Waveform')):
+    for letter, name in zip('ABCDE', ('Acquisition', 'Imaging', 'Detector', 'Waveform', 'Plan')):
         annex = source('VV.Studio.' + name + '.md')
         annex[0]['runs'] = inline('Annex ' + letter + ' — ' + plain(annex[0]['runs']))
         vvr.extend(annex)

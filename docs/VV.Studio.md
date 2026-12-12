@@ -5,12 +5,13 @@ Not covered: the simulation engine (verified by its own test project, `tests/Gca
 evidence is [VV.Gcam.Evidence](VV.Gcam.Evidence.md)) and the original code-behind viewer `src/Gcam.Wpf` (removed in TODO-12 (2026-10-02); last present at `85b2ed1`). This document says **how we know Studio does what it must**; it is
 one of a set:
 
-| Document | IEC 62304 activity | Holds |
+| Document | Activity | Holds |
 |---|---|---|
-| [VV.Gcam.URS](VV.Gcam.URS.md) · [VV.Gcam.PRS](VV.Gcam.PRS.md) | system level, above §5.2 | user needs and product requirements for the whole Gcam product concept; Studio is its subsystem SS-4 |
-| [VV.Studio.SRS](VV.Studio.SRS.md) | §5.2 requirements analysis | the requirements (`SR-*`), inputs / outputs, messages, risk-control requirements |
-| [VV.Studio.SDS](VV.Studio.SDS.md) | §5.3 architecture, §5.4 detailed design | software items and units (`SU-*`), interfaces, SOUP, requirement allocation |
-| VV.Studio (this page) | §5.5–5.7 verification, validation, §7 risk, §9 problems | traceability to tests, validation scenarios, anomalies, risk table |
+| [VV.Gcam.URS](VV.Gcam.URS.md) · [VV.Gcam.PRS](VV.Gcam.PRS.md) | system level | user needs and product requirements for the whole Gcam product concept; Studio is its subsystem SS-4 |
+| [VV.Studio.SRS](VV.Studio.SRS.md) | software requirements | the requirements (`SR-*`), inputs / outputs, messages, risk-control requirements |
+| [VV.Studio.SDS](VV.Studio.SDS.md) | software design | software items and units (`SU-*`), interfaces, pre-developed software, requirement allocation |
+| [VV.Studio.Plan](VV.Studio.Plan.md) | project plans | development approach, quality assurance, configuration management, verification planning, modification, tools, and the deviations from the reference standard |
+| VV.Studio (this page) | verification, integration, validation, anomalies | clause map (§1), traceability to tests, validation scenarios, anomalies, risk table |
 
 The working design guides are [DESIGN.Architecture](DESIGN.Architecture.md) and the other `DESIGN.*` pages.
 
@@ -155,15 +156,40 @@ gamma camera. A user places gamma sources in a scene, runs the simulation, inspe
 decoded reconstruction, and measures on both images in mm. Users are engineers and reviewers reading the code; the
 output informs no decision about people or real sources.
 
-**Relationship to IEC 62304.** This document is structured after IEC 62304 practices — software requirements
-(§5.2), unit, integration and system verification (§5.5–5.7), risk control (§7) and problem resolution (§9) —
-because that is the discipline the author works in. **GCAM Studio is not a medical device and not a regulated
-product. No compliance or certification is claimed.** The safety class below is illustrative.
+**Reference standard.** The Studio software records are structured after **IEC/IEEE 60880:2026** (Edition 1.0,
+2026-10, *Nuclear power plants – Instrumentation and control systems important to safety – Software aspects for
+computer-based systems performing category A functions*), by the author's decision
+([D-59](VV.Gcam.Decisions.md#2026-12-12)). **GCAM Studio is not nuclear-plant equipment and not a regulated product.
+No compliance or certification is claimed.** The standard's contents list, introduction and scope were read from the
+publisher's free preview; **its requirement text was not read**, so the map below follows clause titles only.
 
-**Illustrative software safety class: B.** *If* the same viewer displayed real localisation data that an operator
-acted on, a wrong coordinate, a wrong ROI sum, or an old image shown as current could mislead that operator. The
-viewer does not control anything, so the worst plausible outcome is a wrong reading that a person then checks —
-non-serious injury at most, hence B rather than C. As actually used (a demo on simulated data) it would be Class A.
+**Safety category: none assigned.** IEC 61226 assigns a category to a plant function, and Studio performs none: it
+controls nothing and shows simulated data. The category A standard is a structural reference, not a classification.
+What a wrong display could do to a reader is still analysed, in the [risk table](#risk-table-illustrative).
+
+### Clause map
+
+This table is the only place that ties the records to the standard's clause numbers.
+
+| IEC/IEEE 60880:2026 clause | Where in the Studio records |
+|---|---|
+| 4.3 development approach; 4.4 project management; 4.5 quality assurance plan; 4.6 configuration management | [Plan §2 … §5](VV.Studio.Plan.md#2-development-approach) |
+| 5.1 specification of software requirements; 5.4 documentation | [SRS](VV.Studio.SRS.md) |
+| 5.2 self-supervision; 5.3 periodic testing | [SRS §4](VV.Studio.SRS.md#self-supervision-and-periodic-testing) |
+| 6 design and implementation; Annex A (normative) | [SDS](VV.Studio.SDS.md); Annex A was not read and is not mapped item by item |
+| 7 software verification; 7.2.1 verification plan | §4 below (unit level); [Plan §6](VV.Studio.Plan.md#6-verification-integration-and-validation) |
+| 8 software aspects of system integration; 8.2 integration plan | §4 below (integration level); [Plan §6](VV.Studio.Plan.md#6-verification-integration-and-validation) |
+| 9 software aspects of system validation testing; 9.1 validation plan | §4 (system level) and §5 below; [Plan §6](VV.Studio.Plan.md#6-verification-integration-and-validation) |
+| 8.5 and 9.3 fault resolution procedures; 11.4 anomaly reporting | §6 below; [Plan §7](VV.Studio.Plan.md#7-modification-and-anomalies) |
+| 10 system installation | not applicable ([Plan §9](VV.Studio.Plan.md#9-clauses-without-a-counterpart)) |
+| 11.1 … 11.3 software modification | [Plan §7](VV.Studio.Plan.md#7-modification-and-anomalies); §7 below |
+| 12 defences against common cause failure due to software | not applicable ([Plan §9](VV.Studio.Plan.md#9-clauses-without-a-counterpart)) |
+| 13 acceptance of software tools | [Plan §8](VV.Studio.Plan.md#8-tools) |
+| 14 qualification of pre-developed software | [SDS §4](VV.Studio.SDS.md#4-pre-developed-software-and-required-platform) |
+
+Outside the standard by its own introduction and scope: programmable logic (IEC 62566 and IEC 62566-2), so the RTL
+front-end is not covered; cybersecurity (IEC 62645), so the `SR-SEC` requirements map to no clause; and system-level
+safety (IEC 61513), so the risk table in §6 is the project's own input rather than a clause of this standard.
 
 **Engine boundary.** Physics, decoding and the scene → config builder belong to the engine. Studio relies on them
 through Core acquisition, spectrum, imaging, waveform, detector-face and focus-sweep service contracts. The engine inventory is recorded below;
@@ -171,7 +197,7 @@ through Core acquisition, spectrum, imaging, waveform, detector-face and focus-s
 
 ## 2. Software items
 
-Items SI-1 … SI-4 and their units SU-01 … SU-26 are defined (Waveform and Detector/focus designs extend them in the later sections) in [VV.Studio.SDS §2](VV.Studio.SDS.md#2-software-items-and-units-531-541).
+Items SI-1 … SI-4 and their units SU-01 … SU-26 are defined (Waveform and Detector/focus designs extend them in the later sections) in [VV.Studio.SDS §2](VV.Studio.SDS.md#2-software-items-and-units).
 How each item is verified:
 
 | Item | Project | Verified by |
@@ -180,7 +206,7 @@ How each item is verified:
 | SI-2 View geometry and measurement maths | `Gcam.Studio.Core/Imaging` | unit tests, pure maths |
 | SI-3 Simulation adapter | `Gcam.Studio.Services` | integration tests against the real engine (`AcquisitionServiceTests`) + engine-level tests |
 | SI-4 WPF shell | `Gcam.Studio` (net9.0-windows) | inspection + manual UI Automation |
-| SOUP ([VV.Studio.SDS §4](VV.Studio.SDS.md#4-soup-and-required-platform-533-534)) | NuGet | used as published; not separately verified |
+| Pre-developed software ([VV.Studio.SDS §4](VV.Studio.SDS.md#4-pre-developed-software-and-required-platform)) | .NET, NuGet | used as published; not separately verified or qualified |
 
 Only SI-1 and SI-2 can be unit-tested with fakes, by design: everything with logic lives in a project that has no UI
 stack. SI-3 is tested through the real engine.
@@ -193,8 +219,8 @@ the SRS is the single source of their wording.
 
 ## 4. Verification
 
-Levels follow IEC 62304: **unit** (§5.5) = one class in isolation; **integration** (§5.6) = ViewModels together, or
-Studio against the real engine; **system** (§5.7) = the running app. Methods: **T** automated test (exact
+Levels: **unit** = one class in isolation; **integration** = ViewModels together, or
+Studio against the real engine; **system** = the running app. Methods: **T** automated test (exact
 `Class.Method`), **C** compiler-enforced, **I** inspection of code / XAML, **M** manual check driven through UI
 Automation. Status: **pass** (evidence on 2026-10-01), **partial**, **open** (no evidence yet).
 
@@ -603,7 +629,7 @@ folder was left behind. UIA Select on the workspace switch does not change the w
 
 No screen-reader (Narrator / NVDA) session has been run. Not verified.
 
-### Risk table (illustrative, IEC 62304 §7 style)
+### Risk table (illustrative)
 
 | Hazardous situation | Cause | Control | Verified by |
 |---|---|---|---|

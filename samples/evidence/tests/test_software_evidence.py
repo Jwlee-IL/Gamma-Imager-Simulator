@@ -218,7 +218,7 @@ class SoftwareEvidenceTests(ScratchTestCase):
             shutil.copyfile(ROOT / 'samples/testing/records/M3' / name, self.archive / name)
         docs = self.root / 'docs'; docs.mkdir()
         shutil.copyfile(self.archive / 'report.md', docs / 'VV.Tests.Results.md')  # the report a repo publishing M4 holds
-        for name in ('SRS', 'SDS', '', 'Acquisition', 'Imaging', 'Detector', 'Waveform', 'History'):
+        for name in ('SRS', 'SDS', '', 'Acquisition', 'Imaging', 'Detector', 'Waveform', 'Plan', 'History'):
             filename = 'VV.Studio' + ('.' + name if name else '') + '.md'
             shutil.copyfile(ROOT / 'docs' / filename, docs / filename)
         manual = docs / 'manual/editions/fixture'; manual.mkdir(parents=True)
@@ -231,6 +231,10 @@ class SoftwareEvidenceTests(ScratchTestCase):
         load.assert_called_once_with(self.archive)
         self.assertEqual(('M4', 'e' * 40), (provenance['milestone'], provenance['testSubject']))
         self.assertIn('samples/testing/records/M4/frames/manifest.json', paths)
+        self.assertIn('docs/VV.Studio.Plan.md', paths)
+        annexes = [model.plain(b['runs']) for b in documents['VVR'] if b['kind'] == 'heading' and b['level'] == 1][1:]
+        self.assertEqual(['Annex A — VV.Studio.Acquisition', 'Annex B — VV.Studio.Imaging', 'Annex C — VV.Studio.Detector',
+                          'Annex D — VV.Studio.Waveform', 'Annex E — VV.Studio.Plan'], [a.rsplit(' — ', 1)[0] for a in annexes])
         headings = [model.plain(b['runs']) for b in documents['STR'] if b['kind'] == 'heading']
         self.assertLess(headings.index('UI automation evidence'), next(i for i, h in enumerate(headings) if h.startswith('Part B')))
         self.assertEqual(3, sum(b['kind'] == 'image' for b in documents['STR']))
