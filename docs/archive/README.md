@@ -11,6 +11,12 @@ set the plan's status to done and move the plan and its review / reports into th
 
 ## Closed tasks
 
+- **TODO-55 Software records on an IEC/IEEE 60880:2026 basis; repository renamed** (2026-12-14): GCAM Studio's SRS, SDS
+  and V&V records are re-based from IEC 62304 to the structure of IEC/IEEE 60880:2026 (D-59) — no safety category assigned,
+  no compliance claimed, requirement text not read; clause numbers in one clause map in `VV.Studio` §1. New `VV.Studio.Plan`
+  (approach, quality assurance, configuration, verification, modification, tools, deviations) is annex E of the VVR in
+  software-set edition `2026-12-13-1` (SRS 24 / SDS 21 / VVR 61 / STR 198 PDF pages). The GitHub repository is now
+  `Gamma-Imager-Simulator`. Plan: [PLAN.Docs.NuclearBasis](PLAN.Docs.NuclearBasis.md).
 - **TODO-54 GCAM Studio UI automation under the procedure v4.0** (2026-10-23): the charter and gates G0 / G1 / G3 / G4 / G5
   in `docs/AGENTS.UiAutomation.md` §0, four people's acts, crashes / early exits / hangs as product failures, a machine-checked
   video for every app-driving desktop test (window-transition intervals declared, at most 0.5 s), a v4 approval package per

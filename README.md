@@ -1,7 +1,7 @@
 # Gcam — coded-aperture gamma imager simulator
 
-[![CI](https://github.com/Jwlee-IL/G-CAM-Simulator/actions/workflows/ci.yml/badge.svg?branch=MainRoot)](https://github.com/Jwlee-IL/G-CAM-Simulator/actions/workflows/ci.yml)
-[![Build warnings](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Jwlee-IL/G-CAM-Simulator/badges/warnings.json)](https://github.com/Jwlee-IL/G-CAM-Simulator/actions/workflows/ci.yml)
+[![CI](https://github.com/Jwlee-IL/Gamma-Imager-Simulator/actions/workflows/ci.yml/badge.svg?branch=MainRoot)](https://github.com/Jwlee-IL/Gamma-Imager-Simulator/actions/workflows/ci.yml)
+[![Build warnings](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/Jwlee-IL/Gamma-Imager-Simulator/badges/warnings.json)](https://github.com/Jwlee-IL/Gamma-Imager-Simulator/actions/workflows/ci.yml)
 ![.NET 9](https://img.shields.io/badge/.NET-9-512BD4)
 ![SystemVerilog + cocotb](https://img.shields.io/badge/RTL-SystemVerilog%20%2B%20cocotb-555)
 

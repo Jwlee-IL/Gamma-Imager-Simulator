@@ -4,10 +4,10 @@ Scope: TODO-55. Re-base the GCAM Studio software records (SRS, SDS, V&V) from IE
 standard, to IEC/IEEE 60880:2026, the nuclear one, and rename the GitHub repository to `Gamma-Imager-Simulator`.
 Not covered: the engine, the RTL, product code, and any claim of compliance.
 
-Status: 2026-12-13 — the author accepted P1–P5 ("수용. 진행해") and then approved the commit, the new edition, the push and
-the GitHub rename ("포트폴리오 수정은 별도로. 1,2 승인."). Steps 1–4 done: Python tests 289 run, 1 skipped, catalog and archive
-replay pass; software-set edition `2026-12-13-1` is generated from the commit of these documents. Next: step 5. Step 6 is
-handled separately.
+Status: **done 2026-12-14.** The author accepted P1–P5 ("수용. 진행해") and approved the commit, the new edition, the push
+and the GitHub rename ("포트폴리오 수정은 별도로. 1,2 승인."). Documents `41b3f3f`, software-set edition `2026-12-13-1`
+(`0f7ad65`, `check` passing, CI green); the author renamed the repository to `Gamma-Imager-Simulator` on GitHub, and the
+README badges and the `origin` URL followed. Step 6 (portfolio) is outside this repository and handled separately.
 
 ## The author's decisions (2026-12-12)
 
