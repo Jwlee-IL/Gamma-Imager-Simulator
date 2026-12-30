@@ -116,7 +116,7 @@ written or not run (the same rule as for measurements: ask which decision it can
   verified it is what an independent-verification claim rests on.
   - written by Claude (the planner or a substitute implementer): `Co-Authored-By: Claude <model> <noreply@anthropic.com>`
     (the model that wrote it);
-  - written by Codex: `Co-Authored-By: Codex (gpt-6.1-sol)` (the model that wrote it);
+  - written by Codex: `Co-Authored-By: Codex (gpt-6.3-astra)` (the model that wrote it — earlier commits name `gpt-6.1-sol`);
   - written by both: both lines. Never put another agent's trailer on its behalf.
 - No "verified" trailer: verification results go into the plan's record (with the commit hash once committed), and a
   later independent review is recorded there too. History is not rewritten to fix trailers.

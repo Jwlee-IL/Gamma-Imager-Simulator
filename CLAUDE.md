@@ -104,7 +104,7 @@ copy it here, it goes stale. Only what the Todo does not hold:
 Design-first discussion before coding; give options with a recommendation, then build one clean
 pass and **show a visual** (ASCII map or a matplotlib PNG). Honest self-correction from the data.
 Use Codex + an adversarial Claude reviewer for "did I really finish / is this right?" moments.
-**Delegation (since 2026-10-01):** Claude plans and verifies, Codex (`gpt-6.1-sol`) implements — reference plan →
+**Delegation (since 2026-10-01):** Claude plans and verifies, Codex (`gpt-6.3-astra`, reasoning medium since 2026-12-30; before `gpt-6.1-sol`) implements — reference plan →
 Codex's measured review → "Decisions after review" → implementation in the same Codex conversation (`resume`);
 desktop UI tests last. Since 2026-12-30 the session implements itself when explaining the context costs more than the
 work (small fix with a known cause, tests only, docs, tooling) and writes the choice in the plan — no per-task question.
@@ -118,7 +118,7 @@ a §Now / §Record against context summaries (`docs/AGENTS.Conventions.Docs.md`)
 change to shared code, with the reason stated. When the author answers an options question with an opinion or a
 counter-question, nothing is chosen yet — ask again rather than proceed on the recommendation.
 **Commit messages (author, 2026-10-02; trailers 2026-12-30):** trailers name the agents that actually wrote the commit —
-`Co-Authored-By: Claude …` and/or `Co-Authored-By: Codex (gpt-6.1-sol)` (`docs/AGENTS.Conventions.Code.md`, "Commits") —
+`Co-Authored-By: Claude …` and/or `Co-Authored-By: Codex (gpt-6.3-astra)` (`docs/AGENTS.Conventions.Code.md`, "Commits") —
 and **never a `Claude-Session:` link** (or any other claude.ai session/conversation URL) in a commit, PR or file: the repo
 is public and the sessions hold private context. Earlier commits keep theirs (history is not rewritten); those sessions
 are never shared.
