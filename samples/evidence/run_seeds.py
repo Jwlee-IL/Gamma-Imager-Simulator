@@ -32,6 +32,7 @@ import subprocess
 import sys
 import time
 import uuid
+import threading
 
 import provenance as pv
 
@@ -92,8 +93,32 @@ def jobs_for(manifest, seeds, families, n_override):
             continue
         n = n_override if n_override else fam['n']
         first = fam.get('seed_offset', 0)                 # e.g. F128 without its shared first entry 12345
-        for seed in seeds[fam['seeds']][first:first + n]:
+        declared = seeds[fam['seeds']][first:first + n]
+        if n <= 0 or first < 0 or len(declared) != n or len(set(declared)) != n:
+            raise SystemExit(f'{fam["id"]}: expected {n} distinct seeds')
+        for seed in declared:
             yield fam, seed
+
+
+def config_matches(data, pin, name):
+    if pv.sha(data) == pin:
+        return True
+    lf = data.replace(b'\r\n', b'\n')
+    if pin in {pv.sha(lf), pv.sha(lf.replace(b'\n', b'\r\n'))}:
+        print(f'{name}: line-ending-only mismatch with manifest pin', file=sys.stderr)
+        return True
+    return False
+
+
+def config_names(manifest, families):
+    # Legacy probes load several scenarios internally. Their manifest pins describe that entire input closure.
+    return sorted(set(manifest.get('config_sha256', {})) if any(f['kind'] == 'probe' for f in families)
+                  else {f['config'] for f in families if f['kind'] == 'cli'})
+
+
+def changed_configs(manifest, jobs):
+    return [name for name in config_names(manifest, [f for f, _ in jobs])
+            if not config_matches((REPO / 'samples' / name).read_bytes(), manifest['config_sha256'][name], name)]
 
 
 def run_one(fam, seed, out, prepared, python, force):
@@ -170,6 +195,34 @@ def run_one(fam, seed, out, prepared, python, force):
     return f'{"ok  " if code == 0 else "FAIL"} {fam["id"]} {seed} exit={code} {record["seconds"]:.1f}s'
 
 
+def execute_jobs(jobs, args, prepared):
+    """Workers claim one job at a time; a stop never cancels an already claimed job."""
+    pending = iter(jobs)
+    lock = threading.Lock()
+    stopped = False
+    started = 0
+    def worker():
+        nonlocal stopped, started
+        failures = 0
+        while True:
+            with lock:
+                if args.stop_file and pathlib.Path(args.stop_file).exists():
+                    stopped = True
+                    return failures
+                job = next(pending, None)
+                if job is None:
+                    return failures
+                started += 1
+            fam, seed = job
+            line = run_one(fam, seed, args.out, prepared[fam['id']], args.python, args.force)
+            failures += line.startswith('FAIL')
+            print(line, flush=True)
+    with cf.ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        workers = [pool.submit(worker) for _ in range(args.jobs)]
+        failures = sum(f.result() for f in workers)
+    return failures, started, stopped
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--out', required=True, help='output root (runs/<family>/<seed>/ is created below it)')
@@ -182,6 +235,7 @@ def main():
     ap.add_argument('--probe', default=str(DEFAULT_PROBE))
     ap.add_argument('--python', default=sys.executable)
     ap.add_argument('--force', action='store_true', help='repeat runs that already succeeded')
+    ap.add_argument('--stop-file', help='stop claiming new jobs while this file exists; running jobs finish')
     ap.add_argument('--allow-changed-config', action='store_true')
     args = ap.parse_args()
     if args.n < 0 or args.jobs < 1:
@@ -193,8 +247,7 @@ def main():
     if unknown:
         raise SystemExit(f'unknown families: {sorted(unknown)}')
     jobs = list(jobs_for(manifest, seeds, set(args.family), args.n))
-    changed = sorted({f['config'] for f, _ in jobs if f['kind'] == 'cli'
-                      and sha256(REPO / 'samples' / f['config']) != manifest['config_sha256'][f['config']]})
+    changed = changed_configs(manifest, jobs)
     if changed and not args.allow_changed_config:
         raise SystemExit(f'base scenarios changed since the recorded measurement: {changed}')
     for exe, kinds in [(args.cli, {'cli', 'rtl'}), (args.probe, {'probe'})]:
@@ -206,8 +259,9 @@ def main():
     prepared = pv.prepare(list(unique.values()), args.cli, args.probe, args.python)
     if not args.allow_changed_config:
         for fam in unique.values():
-            if fam['kind'] == 'cli' and pv.sha(prepared[fam['id']]['Files']['samples/' + fam['config']]) != manifest['config_sha256'][fam['config']]:
-                pv.refuse(f'{fam["config"]}: captured request no longer matches the manifest')
+            for name in config_names(manifest, [fam]):
+                if not config_matches(prepared[fam['id']]['Files']['samples/' + name], manifest['config_sha256'][name], name):
+                    pv.refuse(f'{name}: captured request no longer matches the manifest')
     # Validate all reusable seeds before changing the invocation index or starting any workers.
     for fam, seed in jobs:
         run = out / 'runs' / fam['id'] / str(seed)
@@ -222,14 +276,11 @@ def main():
         'manifest': pathlib.Path(args.manifest).name, 'manifest_sha256': sha256(args.manifest),
         'n_override': args.n or None, 'jobs': len(jobs), 'workers': args.jobs,
         'started': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())})
-    failures = 0
-    with cf.ThreadPoolExecutor(max_workers=args.jobs) as pool:
-        futures = [pool.submit(run_one, f, s, out, prepared[f['id']], args.python, args.force) for f, s in jobs]
-        for fut in cf.as_completed(futures):
-            line = fut.result()
-            failures += line.startswith('FAIL')
-            print(line, flush=True)
-    print(f'{len(jobs)} runs, {failures} failed')
+    failures, started, stopped = execute_jobs(jobs, args, prepared)
+    print(f'{started} runs, {failures} failed')
+    if stopped:
+        print(f'stopped by {args.stop_file}; resume with the same command')
+        return 3
     return 1 if failures else 0
 
 

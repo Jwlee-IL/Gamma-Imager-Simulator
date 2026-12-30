@@ -14,6 +14,42 @@ namespace Gcam.Tests;
 /// </summary>
 public class MaskFabricationTests(ITestOutputHelper output)
 {
+    [Fact]
+    public void RelativeEfficiency_UsesZeroSigmaEvenWhenItIsLast()
+    {
+        var study = new MaskFabricationStudy(new KnownEfficiencyFactory());
+        var rows = study.Run(new SimulationConfig { PhotonCount = 1 }, [40, 0], 10, 1, 1);
+        Assert.Equal(2, rows.Length);
+        Assert.Equal(0.25, rows[0].EfficiencyRel); // one weight unit / four at sigma=0
+        Assert.Equal(1, rows[1].EfficiencyRel);
+    }
+
+    [Fact]
+    public void RelativeEfficiency_RefusesSweepWithoutZeroSigma()
+    {
+        var study = new MaskFabricationStudy(new KnownEfficiencyFactory());
+        Assert.Throws<ArgumentException>(() => study.Run(new SimulationConfig { PhotonCount = 1 }, [40], 10, 1, 1));
+    }
+
+    private sealed class KnownEfficiencyFactory : ISimulationFactory, ISource, IMask, IDecoder
+    {
+        public IRandom CreateRandom(SimulationConfig c) => new DefaultRandom(3);
+        public ISource CreateSource(SimulationConfig c) => this;
+        public IMask CreateMask(SimulationConfig c) => this;
+        public IDetector CreateDetector(SimulationConfig c) => new KnownDetector(c.Mask.HolePositionJitterMm == 0 ? 4 : 1);
+        public IDecoder CreateDecoder(SimulationConfig c) => this;
+        public IEnumerable<Photon> Emit(IRandom rng, long count) => [new Photon()];
+        public bool Transmit(Ray r, double e, IRandom rng) => true;
+        public DecodeResult Decode(DetectorImage image) => new(new SourceEstimate(new Vector3(0, 0, 0), 1), new DetectorImage(2, 3), 0, 1);
+    }
+
+    private sealed class KnownDetector(double weight) : IDetector
+    {
+        public bool Score(Photon p) => true;
+        public DetectorImage Readout() { var image = new DetectorImage(2, 3); image[0, 0] = weight; return image; }
+        public void Reset() { }
+    }
+
     // --- MaskFabrication model ---
 
     [Fact]

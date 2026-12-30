@@ -38,8 +38,9 @@ public sealed class MaskFabricationStudy
     public MaskFabRow[] Run(SimulationConfig baseConfig, double[] sigmasUm,
                             double photonBudget, int repeats, int fabSeeds = 6)
     {
+        if (!sigmasUm.Contains(0.0))
+            throw new ArgumentException("A fabrication sweep requires a sigma=0 baseline.", nameof(sigmasUm));
         var rows = new List<MaskFabRow>();
-        double eff0 = double.NaN;
         foreach (double sigmaUm in sigmasUm)
         {
             double sumRms = 0.0, sumPsr = 0.0, sumEff = 0.0;
@@ -54,13 +55,12 @@ public sealed class MaskFabricationStudy
                 sumRms += rms; sumPsr += psr; sumEff += eff;
             }
             double meanEff = sumEff / nSeeds;
-            // Baseline for the relative efficiency is the IDEAL (σ=0) mask specifically, not merely the first row —
-            // guard against a caller passing an unsorted sweep or omitting σ=0.
-            if (sigmaUm <= 0.0 || double.IsNaN(eff0)) eff0 = meanEff;
             rows.Add(new MaskFabRow(sigmaUm, sigmaUm, 2.5 * sigmaUm, BlockedProb(sigmaUm) * 100.0,
-                                    eff0 > 0 ? meanEff / eff0 : 0.0, sumRms / nSeeds, sumPsr / nSeeds));
+                                    meanEff, sumRms / nSeeds, sumPsr / nSeeds));
         }
-        return rows.ToArray();
+        // Normalize after measuring every row so the reference does not depend on sweep order.
+        double eff0 = rows.First(r => r.SigmaUm == 0).EfficiencyRel;
+        return rows.Select(r => r with { EfficiencyRel = eff0 > 0 ? r.EfficiencyRel / eff0 : 0.0 }).ToArray();
     }
 
     // Conservative machining model: one tolerance scale drives placement, size, depth wander and blocked cells.

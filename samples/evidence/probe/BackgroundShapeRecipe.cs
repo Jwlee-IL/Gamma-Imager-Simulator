@@ -34,7 +34,9 @@ internal static class BackgroundShapeRecipe
             using var pin = JsonDocument.Parse(bytes);
             string Hash(byte[] b) => Convert.ToHexString(SHA256.HashData(b)).ToLowerInvariant();
             if (pin.RootElement.GetProperty("RequestSha256").GetString() != Hash(File.ReadAllBytes(BackgroundRequest.PathFor(root, 1)))
-                || pin.RootElement.GetProperty("SeedListsSha256").GetString() != Hash(File.ReadAllBytes(Path.Combine(samplesDir, "evidence", "seeds.json"))))
+                || !BackgroundSeedPin.Matches(File.ReadAllBytes(Path.Combine(samplesDir, "evidence", "seeds.json")),
+                    pin.RootElement.GetProperty("SeedListsSha256").GetString()!,
+                    () => File.ReadAllBytes(Path.Combine(root, "pinned-v1-seedlists.json"))))
                 throw new InvalidDataException("Request or seeds changed after iteration selection.");
             iterations = [pin.RootElement.GetProperty("Iterations").GetInt32()];
             pinSha256 = Hash(bytes);

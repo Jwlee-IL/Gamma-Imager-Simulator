@@ -87,7 +87,7 @@ public sealed class NoiseStudy
         foreach (var p in result.Points)
         {
             double t = EquivalentTimeSeconds(p.DetectedCounts, activityBq, branching, result.Efficiency);
-            sb.AppendLine($"{label},{p.DetectedCounts:F0},{p.RmsErrorMm:F3},{p.MeanErrorMm:F3},{p.FailureRate:F3},{t:F3}");
+            sb.AppendLine(FormattableString.Invariant($"{label},{p.DetectedCounts:F0},{p.RmsErrorMm:R},{p.MeanErrorMm:F3},{p.FailureRate:F3},{t:F3}"));
         }
         return sb.ToString();
     }

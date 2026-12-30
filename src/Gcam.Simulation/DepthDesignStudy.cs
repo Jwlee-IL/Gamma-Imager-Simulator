@@ -81,12 +81,21 @@ public static class DepthDesignStudy
         return (rows.ToArray(), cN > 0 ? cSum / cN : 0.0, a, d);
     }
 
-    /// <summary>The farthest distance at which the depth FWHM stays within <paramref name="fwhmFrac"/>·z,
-    /// read straight off the MEASURED curve by linear interpolation (no parametric model — the measured FWHM
-    /// grows sub-quadratically, so a single-C fit would overstate the aperture needed). Returns the last
-    /// swept distance if the limit is never reached.</summary>
+    /// <summary>Compatibility name for <see cref="FirstCrossingRangeMm"/>; this is the first crossing,
+    /// not the farthest passing distance of a non-monotonic curve.</summary>
     public static double EffectiveRangeMm(DepthDesignRow[] rows, double fwhmFrac)
+        => FirstCrossingRangeMm(rows, fwhmFrac, out _);
+
+    /// <summary>First sampled distance where depth FWHM / distance reaches <paramref name="fwhmFrac"/>,
+    /// linearly interpolated in that ratio. Returns the first distance if already above the threshold, or the
+    /// last if never reached (no extrapolation). Rows must be in increasing distance order.
+    /// <paramref name="nonMonotonic"/> flags any decrease in the ratio anywhere in the swept curve,
+    /// including after its first crossing; later passing islands do not extend this range.</summary>
+    public static double FirstCrossingRangeMm(DepthDesignRow[] rows, double fwhmFrac, out bool nonMonotonic)
     {
+        nonMonotonic = false;
+        for (int i = 1; i < rows.Length; i++)
+            nonMonotonic |= rows[i].DepthFwhmMm / rows[i].DistanceMm < rows[i - 1].DepthFwhmMm / rows[i - 1].DistanceMm;
         for (int i = 0; i < rows.Length; i++)
         {
             double f = rows[i].DepthFwhmMm / rows[i].DistanceMm;

@@ -26,7 +26,9 @@ internal static class BackgroundSensitivityRecipe
             throw new ArgumentException("Sensitivity seed is outside the declared phase list.");
         string Hash(byte[] bytes) => Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
         if (pinDocument.RootElement.GetProperty("RequestSha256").GetString() != Hash(File.ReadAllBytes(BackgroundRequest.PathFor(folder, 1)))
-            || pinDocument.RootElement.GetProperty("SeedListsSha256").GetString() != Hash(File.ReadAllBytes(Path.Combine(samplesDir, "evidence", "seeds.json"))))
+            || !BackgroundSeedPin.Matches(File.ReadAllBytes(Path.Combine(samplesDir, "evidence", "seeds.json")),
+                pinDocument.RootElement.GetProperty("SeedListsSha256").GetString()!,
+                () => File.ReadAllBytes(Path.Combine(folder, "pinned-v1-seedlists.json"))))
             throw new InvalidDataException("Sensitivity request or seed lists differ from the pin.");
         int iterations = pinDocument.RootElement.GetProperty("Iterations").GetInt32();
         var request = requestDocument.RootElement;

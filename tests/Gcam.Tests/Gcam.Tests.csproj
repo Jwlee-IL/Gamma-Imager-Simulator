@@ -16,6 +16,8 @@
 
   <ItemGroup>
     <Using Include="Xunit" />
+    <Compile Include="../../samples/evidence/probe/BackgroundSeedPin.cs" Link="Fixtures/BackgroundSeedPin.cs" />
+    <Compile Include="../../src/Gcam.Cli/DepthDesignReport.cs" Link="Fixtures/DepthDesignReport.cs" />
   </ItemGroup>
 
   <ItemGroup>

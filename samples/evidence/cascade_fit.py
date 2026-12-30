@@ -69,6 +69,8 @@ def load_rows(roots, seeds):
 
 def poisson_fit(x, y, offset):
     """Poisson GLM with log link: returns (a, b, cov, deviance, pearson_chi2)."""
+    if not np.any(y):
+        raise ValueError('all-zero Poisson response has no finite intercept')
     X = np.column_stack([np.ones_like(x), x])
     beta = np.array([math.log(max(y.sum(), 1) / np.exp(offset).sum()) - 2.0 * float(x.mean()), 2.0])
     for _ in range(100):
@@ -80,6 +82,8 @@ def poisson_fit(x, y, offset):
             beta = new
             break
         beta = new
+    else:
+        raise RuntimeError('Poisson fit did not converge after 100 iterations')
     mu = np.exp(X @ beta + offset)
     cov = np.linalg.inv(X.T @ (mu[:, None] * X))
     with np.errstate(divide='ignore', invalid='ignore'):

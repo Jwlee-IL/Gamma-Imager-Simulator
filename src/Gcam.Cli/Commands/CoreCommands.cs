@@ -232,8 +232,8 @@ internal static class CoreCommands
             {
                 double t = NoiseStudy.EquivalentTimeSeconds(p.DetectedCounts, cfg.Source.ActivityBq, cfg.Source.BranchingRatio, res.Efficiency);
                 Console.WriteLine($"  {p.DetectedCounts,6:F0}  {t,8:F2}s  {p.RmsErrorMm,6:F2}mm  {p.FailureRate,5:P0}");
-                csv.Append($"{pos.label},{p.DetectedCounts:F0},{p.RmsErrorMm:F3},{p.MeanErrorMm:F3},{p.FailureRate:F3},{t:F3}\n");
             }
+            csv.Append(NoiseStudy.ToCsv(pos.label, res, cfg.Source.ActivityBq, cfg.Source.BranchingRatio).Split('\n', 2)[1]);
             Console.WriteLine();
         }
 

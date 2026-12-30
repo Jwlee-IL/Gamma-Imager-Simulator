@@ -175,13 +175,19 @@ def nulls(runs):
              'TrustedAtCo': rate(sum(r['TrustedAtCo'] for r in rows), n),
              'ExpectedCounts662': spread([r['ExpectedCounts662'] for r in rows]),
              'ExpectedCountsRef': spread([r['ExpectedCountsRef'] for r in rows])}
-        e['PassesOnePercent'] = e['Trusted']['Upper95'] <= 0.01
+        e['Informative'] = any(r['ExpectedCounts662'] > 0 or r['ExpectedCountsRef'] > 0 for r in rows)
+        e['PassesOnePercent'] = e['Trusted']['Upper95'] <= 0.01 if e['Informative'] else None
         if rows[0]['RawThreshold'] is not None:
             e['RawThreshold'] = rows[0]['RawThreshold']
             e['RawTrusted'] = rate(sum(r['RawTrusted'] for r in rows), n)
             e['RawTrustedAtCo'] = rate(sum(r['RawTrustedAtCo'] for r in rows), n)
         out[key] = e
     return out
+
+
+def null_pass_counts(null_validation):
+    informative = [v for v in null_validation.values() if v['Informative']]
+    return sum(v['PassesOnePercent'] for v in informative), len(informative), len(null_validation) - len(informative)
 
 
 def imaging(runs):
@@ -261,7 +267,8 @@ def main():
     text = '{\n' + ',\n'.join(f'{json.dumps(k)}: {json.dumps(v, separators=(",", ":"))}' for k, v in summary.items()) + '\n}\n'
     pv.publish({pathlib.Path(args.out): text.encode('utf-8')}, prov)
     nv = summary['NullValidation']
-    print(f"{len(seeds)} seeds; Z_s null configurations passing the 1 % limit: {sum(v['PassesOnePercent'] for v in nv.values())} / {len(nv)}")
+    passed, informative, empty = null_pass_counts(nv)
+    print(f"{len(seeds)} seeds; Z_s null configurations passing the 1 % limit: {passed} / {informative} informative; {empty} empty / {len(nv)} total")
     checks = [m for c in summary['Counts'].values() for m in c['Multiples'] if 'ExactWithin4Se' in m]
     print(f"count-mode rule A checks within 4 SE: {sum(m['ExactWithin4Se'] for m in checks)} / {len(checks)}")
 

@@ -9,6 +9,25 @@ namespace Gcam.Tests;
 /// trade (mask size vs safe standoff) is built on.</summary>
 public class DepthDesignTests
 {
+    [Fact]
+    public void FirstCrossingRange_FlagsNonMonotonicCurveRatherThanClaimingTheFarthestRange()
+    {
+        DepthDesignRow[] rows = [new(100, 10, 0), new(300, 150, 0), new(700, 140, 0)];
+        double crossing = DepthDesignStudy.FirstCrossingRangeMm(rows, 0.4, out bool nonMonotonic);
+        Assert.Equal(250, crossing, 10); // 0.1 -> 0.5 crosses 0.4 at 3/4 of the 200-mm interval
+        Assert.True(nonMonotonic);
+        string report = Gcam.Cli.DepthDesignReport.Ranges(rows);
+        Assert.Contains("first crossing", report);
+        Assert.Contains("non-monotonic", report);
+    }
+
+    [Fact]
+    public void RangeReport_DoesNotInventARank29Comparison()
+    {
+        string report = Gcam.Cli.DepthDesignReport.Ranges([new(100, 10, 0), new(300, 150, 0)]);
+        Assert.DoesNotContain("13→29", report);
+    }
+
     private static SimulationConfig Sharp()
     {
         var cfg = new SimulationConfig { PhotonCount = 1_500_000, Seed = 7 };

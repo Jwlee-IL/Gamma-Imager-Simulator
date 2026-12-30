@@ -82,14 +82,43 @@ QUOTED = [
 class Ensemble:
     def __init__(self):
         self.d = collections.defaultdict(dict)
+        self.ledger = {}
+        self.legacy_rms = set()
+
+    def count(self, key, reason):
+        counts = self.ledger.setdefault(key, {})
+        counts['attempted'] = counts.get('attempted', 0) + 1
+        counts[reason] = counts.get(reason, 0) + 1
+
+    def exclude(self, key, reason):
+        self.count(key, reason)
 
     def add(self, key, seed, value):
         try:
             value = float(value)
         except (TypeError, ValueError):
+            self.exclude(key, 'unparseable')
             return
-        if math.isfinite(value):
-            self.d[key][seed] = value
+        if not math.isfinite(value):
+            self.exclude(key, 'non_finite')
+            return
+        if seed in self.d[key]:
+            if self.d[key][seed] != value:
+                raise SystemExit(f'conflicting duplicate: {key} seed {seed}')
+            self.count(key, 'identical_duplicate')
+            return
+        self.d[key][seed] = value
+        self.count(key, 'accepted')
+
+    def exclusion_rows(self):
+        rows = []
+        for key, counts in sorted(self.ledger.items()):
+            if (counts['attempted'] != sum(v for k, v in counts.items() if k != 'attempted')
+                    or counts.get('accepted', 0) != len(self.get(key))):
+                raise SystemExit(f'unbalanced count ledger: {key}')
+            rows.extend({'key': key, 'reason': reason, 'count': n}
+                        for reason, n in sorted(counts.items()))
+        return rows
 
     def get(self, key):
         return self.d.get(key, {})
@@ -119,6 +148,8 @@ def check_complete(manifest, seeds, roots, families, n_override=0):
             continue
         first = fam.get('seed_offset', 0)
         declared = seeds[fam['seeds']][first:first + (n_override or fam['n'])]
+        if first < 0 or len(declared) != (n_override or fam['n']) or len(set(declared)) != len(declared) or not declared:
+            raise SystemExit(f'{fam["id"]}: expected {n_override or fam["n"]} distinct seeds')
         runs = find_runs(roots, fam['id'])
         chosen = []
         for seed in declared:
@@ -163,7 +194,10 @@ def parse_cli(E, tag, seed, run):
             ident = '/'.join(row[k] for k in keys)
             for field, value in row.items():
                 if field not in keys:
-                    E.add(f'{tag}/{f.name}/{ident}/{field}', seed, value)
+                    key = f'{tag}/{f.name}/{ident}/{field}'
+                    E.add(key, seed, value)
+                    if field == 'rms_error_mm' and re.fullmatch(r'\d+\.\d{3}', value):
+                        E.legacy_rms.add((key, seed))
     if tag == 'depth':
         rows = list(csv.DictReader((run / 'samples/depth.csv').open(encoding='utf-8-sig')))
         for true in sorted({r['true_s_mm'] for r in rows}):
@@ -209,9 +243,16 @@ def parse_cli(E, tag, seed, run):
         if m:
             E.add('compton-strip/R', seed, m[1])
     if tag in ('mixedfield', 'mixediso'):
+        in_table = False
         for i, line in enumerate(out.splitlines()):
-            if re.search(r'\)\s+\(', line):
-                E.add(f'{tag}/match{i}/error', seed, re.findall(r'[-+]?\d+\.?\d*', line)[-1])
+            if re.search(r'true \(x,y\)\s+matched (?:found|peak) \(x,y\)\s+error', line):
+                in_table = True
+                continue
+            row = re.fullmatch(r'\s*\([^()]+\)\s+\([^()]+\)\s+(\S+)mm\s*', line)
+            if in_table and row:
+                E.add(f'{tag}/match{i}/error', seed, row[1])
+            elif in_table and not re.fullmatch(r'\s*[-\s]+', line):
+                in_table = False
     if tag == 'cascade':
         m = re.search(r'slope[^\d]*([\d.]+)', out, re.I)
         if m:
@@ -221,9 +262,15 @@ def parse_cli(E, tag, seed, run):
         if m:
             E.add(tag + '/best', seed, m[1])
     if tag == 'shield':
-        for bg, v in zip(['scattered', 'cs', 'co'], re.findall(r'useful thickness ~ ([\d.]+)', out)):
-            E.add('shield/knee/' + bg, seed, v)
-        m = re.search(r'uniform ~([\d.]+) mm\s+vs\s+directional ~([\d.]+)', out)
+        labels = {'scattered_250keV': 'scattered', 'Cs137_662keV': 'cs', 'Co60_1250keV': 'co'}
+        for label, body in re.findall(r'=== background (\w+)[^\n]*\n(.*?)(?====|\Z)', out, re.S):
+            key = 'shield/knee/' + labels[label]
+            m = re.search(r'useful thickness ~ (\S+)', body)
+            if m:
+                E.add(key, seed, m[1])
+            elif 'NO useful thickness' in body:
+                E.exclude(key, 'no_useful_thickness')
+        m = re.search(r'uniform ~(\S+) mm\s+vs\s+directional ~(\S+)', out)
         if m:
             E.add('shield/knee/dir', seed, m[2])
 
@@ -370,7 +417,13 @@ def derive(E):
         for n in ['50', '100', '250']:
             v = E.get(f'noise/noise.csv/centered/{n}/rms_error_mm').get(seed)
             if v is not None:
-                add('noise/submm/' + n, seed, int(v < 1))
+                key = f'noise/noise.csv/centered/{n}/rms_error_mm'
+                ambiguous = (key, seed) in E.legacy_rms and abs(v - 1) <= 0.0005
+                add('noise/submm_ambiguous/' + n, seed, int(ambiguous))
+                if ambiguous:
+                    E.exclude('noise/submm/' + n, 'rounded_threshold_ambiguous')
+                else:
+                    add('noise/submm/' + n, seed, int(v < 1))
     for seed, v in E.get('array/array.csv/12/rms_mm').items():
         if seed in E.get('array/array.csv/16/rms_mm'):
             ratio = D['array/array.csv/16/rms_mm'][seed] / v
@@ -444,7 +497,7 @@ def derive(E):
 
 def summarise(E, order_of):
     def sd(xs):
-        return statistics.stdev(xs) if len(xs) > 1 else 0.0
+        return statistics.stdev(xs) if len(xs) > 1 else None
 
     rows = []
     for key, vs in sorted(E.d.items()):
@@ -469,16 +522,18 @@ def summarise(E, order_of):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--runs', nargs='+', required=True, help='output roots of run_seeds.py (first root wins per seed)')
-    ap.add_argument('--family', nargs='*', default=[])
+    ap.add_argument('--family', nargs='*', default=None)
     ap.add_argument('--n', type=int, default=0, help='check and summarise only the first N declared seeds (smoke tests)')
     ap.add_argument('--write-results', action='store_true')
     ap.add_argument('--json', default=None, help='also write the full summary (with per-seed values) here')
     args = ap.parse_args()
+    if args.write_results and args.family is not None:
+        raise SystemExit('--write-results cannot be combined with --family')
     manifest = json.loads((HERE / 'manifest.json').read_text(encoding='utf-8'))
     seeds = json.loads((HERE / 'seeds.json').read_text(encoding='utf-8'))
     if args.n and args.write_results:
         raise SystemExit('--n is for smoke tests; results/ is only written from complete ensembles')
-    selected = check_complete(manifest, seeds, args.runs, set(args.family), args.n)
+    selected = check_complete(manifest, seeds, args.runs, set(args.family or []), args.n)
     prov = pv.summary_provenance([pv.from_selected(selected)], __file__, args)
 
     E = Ensemble()
@@ -503,13 +558,20 @@ def main():
         return family_of_prefix.get(first, seeds['O128'])
 
     rows = summarise(E, order_of)
+    exclusions = E.exclusion_rows()
     n_declared = {fid: len(chosen) for fid, (_, chosen) in selected.items()}
     print(f'{len(rows)} metric keys from {sum(n_declared.values())} runs in {len(n_declared)} families')
     outputs = {}
     if args.json:
-        outputs[pathlib.Path(args.json)] = pv.json_bytes({'Provenance': prov, 'Metrics': [dict(r, values=v) for r, v in rows]})
+        outputs[pathlib.Path(args.json)] = pv.json_bytes({'Provenance': prov, 'Metrics': [dict(r, values=v) for r, v in rows],
+                                                        'CountLedger': exclusions})
     if args.write_results:
         res = HERE / 'results'
+        f = io.StringIO(newline='')
+        w = csv.DictWriter(f, fieldnames=['key', 'reason', 'count'], lineterminator='\n')
+        w.writeheader()
+        w.writerows(exclusions)
+        outputs[res / 'aggregate_exclusions.csv'] = f.getvalue().encode('utf-8')
         cols = ['key', 'N', 'seed12345', 'mean', 'sd', 'median', 'q25', 'q75', 'min', 'max', 'sd_first', 'sd_second']
 
         def fmt(v):

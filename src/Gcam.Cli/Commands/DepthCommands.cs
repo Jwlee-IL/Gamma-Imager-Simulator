@@ -179,19 +179,14 @@ internal static class DepthCommands
         Console.WriteLine();
 
         // Read the effective 3D range straight off the measured curve (FWHM grows ~z^1.5, not z², so no C-fit).
-        double range10 = DepthDesignStudy.EffectiveRangeMm(rows, 0.20);   // ±10% == FWHM 20% of distance
-        double range20 = DepthDesignStudy.EffectiveRangeMm(rows, 0.40);   // ±20%
-        Console.WriteLine($"  Effective 3D depth range (this mask):  ±10% out to ~{range10 / 1000.0:F2} m," +
-                          $"  ±20% out to ~{range20 / 1000.0:F2} m.");
+        Console.Write(DepthDesignReport.Ranges(rows));
         Console.WriteLine();
 
         // How to EXTEND that range (design guidance — measured, not a shaky formula):
         Console.WriteLine("  To reach farther in 3D, enlarge the mask APERTURE as MORE CELLS (higher rank) at a fixed");
         Console.WriteLine("  cell pitch — and/or increase the mask–detector gap D. A coarser pitch does NOT help: it");
         Console.WriteLine("  grows the aperture but worsens the lateral resolution in step, and the two cancel");
-        Console.WriteLine("  (Δz ∝ z²·σ_lat/(A·D), σ_lat ∝ cell, A ∝ cell). Measured: rank 13→29 (A 18→41 mm, cell");
-        Console.WriteLine("  fixed) extends the ±10% range 0.15→0.23 m and the ±20% range 0.20→0.50 m — sub-linear,");
-        Console.WriteLine("  so meter-scale 3D needs a much larger mask (a fixed install, not a handheld).");
+        Console.WriteLine("  (Δz ∝ z²·σ_lat/(A·D), σ_lat ∝ cell, A ∝ cell).");
         Console.WriteLine("  Design your instrument by re-running `depthdesign <config.json>` on each candidate.");
         Console.WriteLine();
         Console.WriteLine("  Safe standoff grows with source strength (dose ∝ activity/z²): a handheld (small mask)");
