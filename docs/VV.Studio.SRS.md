@@ -8,7 +8,7 @@ Structured after IEC/IEEE 60880:2026 as a reference ([clause map](VV.Studio.md#c
 nuclear-plant equipment and no compliance is claimed**; the structure is borrowed for its discipline.
 
 **At a glance**
-- Active requirements (plus nine withdrawn rows) cover navigation, plotting, spectrum, acquisition, scene, image view, measurement, theme (functional, §3) and environment,
+- 134 active requirements (plus nine withdrawn rows) in twenty groups cover navigation, plotting, spectrum, acquisition, scene, image view, measurement, theme (functional, §3) and environment,
   accessibility, security, architecture (§4). Each is one testable present-tense statement.
 - Inputs, outputs and every status message are listed with their valid ranges (§5); risk control
   maps six hazardous situations to the requirements that control them (§6);

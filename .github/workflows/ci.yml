@@ -112,6 +112,9 @@ jobs:
           GCAM_PROVENANCE_GIT_TESTS: '1'
         if: always()
         run: python -B samples/testing/test_records.py collect --family unittest --out "${{ runner.temp }}/gcam-todo28/python"
+      - name: Document counts against their sources (requirements, workspaces)
+        if: always()
+        run: python -B samples/testing/doc_counts.py --check
       - name: Catalog freshness
         if: always()
         run: python -B samples/testing/test_records.py collect --family checker --checker test-catalog --out "${{ runner.temp }}/gcam-todo28/python"

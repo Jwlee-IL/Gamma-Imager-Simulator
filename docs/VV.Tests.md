@@ -6,7 +6,7 @@ verifies, where its expected value comes from and how its tolerance is justified
 [VV.Tests.Results](VV.Tests.Results.md); requirement status in [VV.Studio](VV.Studio.md).
 
 **At a glance**
-- 252 units: 199 xUnit classes, 17 unittest classes, 29 cocotb configurations, 7 checkers.
+- 253 units: 199 xUnit classes, 18 unittest classes, 29 cocotb configurations, 7 checkers.
 - Every entry states purpose, oracle, tolerance (its derivation, or "exact", "structural", "measurement only"), gates
   and requirement / evidence selectors in a fenced JSON block.
 - 71 units carry a margin the code states without a derivation — recorded as a finding, not filled in.
@@ -259,6 +259,7 @@ Run `python samples/testing/test_records.py check-catalog --discover` after a Re
 | `cocotb::test_trap_shaper@trapezoidal_shaper` | 3 | 3 |
 | `cocotb::test_trap_shaper@trapezoidal_shaper_pl` | 3 | 3 |
 | `unittest::test_background_shape.BackgroundShapeTests` | 10 | 10 |
+| `unittest::test_doc_counts.DocCountsTests` | 5 | 5 |
 | `unittest::test_manual_records.ManualRecordsTests` | 25 | 25 |
 | `unittest::test_provenance.ProvenanceTests` | 29 | 29 |
 | `unittest::test_readout_netlist.ReadoutNetlistTests` | 4 | 4 |
@@ -3572,6 +3573,27 @@ Source: [samples/evidence/tests/test_background_shape.py](../samples/evidence/te
 {"id":"unittest::test_background_shape.BackgroundShapeTests","runner":"unittest","methods":["test_budget_revision_preserves_selected_physics_and_immutable_references","test_version_two_families_separate_timing_seeds_from_validation","test_conditional_screen_budget_3200_has_exact_integer_cutoff","test_vector_bound_does_not_confuse_equal_norms_with_equal_vectors","test_bootstrap_resamples_clusters_and_is_deterministic","test_no_association_valid_regime_refuses_iteration_selection","test_iteration_tie_selects_smaller_count_on_common_regimes","test_selection_acquisition_budget_is_derived_from_zero_failure_limit","test_target_scaling_preserves_the_simultaneous_bootstrap","test_phase_seed_lists_are_pinned_and_disjoint"],"sources":{"samples/evidence/tests/test_background_shape.py":"d0e52cf74f6d2df5f158afeccaac3429e35dbee4ee065a83a81d96fd9b7b474d"},"trace":[]}
 ```
 
+
+## DocCountsTests — unittest
+
+The counts the V&V documents quote — active, withdrawn and grouped software requirement IDs, and the number of Studio
+workspaces — are computed from their single source (the SRS requirement tables, the Studio view-model classes) by
+`samples/testing/doc_counts.py`, and every listed statement must quote that number.
+
+Oracle: a synthetic SRS with four distinct IDs (one repeated identically), one withdrawn row and two groups; a synthetic
+view-model folder with two concrete workspaces, a partial file, the abstract base and an unrelated view model; a
+document with one wrong word number and one missing statement; and the repository's own documents.
+
+Tolerance: exact counts and exact problem lists.
+
+Gates: none (the same check runs in CI through `doc_counts.py --check`).
+
+Source: [samples/evidence/tests/test_doc_counts.py](../samples/evidence/tests/test_doc_counts.py); checked code
+[samples/testing/doc_counts.py](../samples/testing/doc_counts.py).
+
+```json
+{"id":"unittest::test_doc_counts.DocCountsTests","runner":"unittest","methods":["test_srs_counts_active_withdrawn_groups","test_srs_conflicting_duplicate_is_refused","test_workspace_count_takes_only_concrete_workspaces","test_check_flags_a_wrong_number_a_word_number_and_a_missing_statement","test_repository_documents_match_their_sources"],"sources":{"samples/evidence/tests/test_doc_counts.py":"5740484ed0fdbc02b2360b5b861d009c95075ad4e472a81e1b4b20f14456054c"},"trace":[]}
+```
 
 ## ReadoutNetlistTests — unittest
 

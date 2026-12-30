@@ -16,7 +16,7 @@ one of a set:
 The working design guides are [DESIGN.Architecture](DESIGN.Architecture.md) and the other `DESIGN.*` pages.
 
 **At a glance**
-- 124 active software requirement IDs plus nine withdrawn IDs (§4). Live acquisition verification and
+- 134 active software requirement IDs plus nine withdrawn IDs (§4). Live acquisition verification and
   measurements are recorded in [VV.Studio.Acquisition](VV.Studio.Acquisition.md); desktop acquisition
   validation passed in the final desktop pass on 2026-10-02.
 - Twelve regression scenarios, a plot gate and a 16-frame diagnostic survey are opt-in desktop tests.
@@ -213,8 +213,8 @@ stack. SI-3 is tested through the real engine.
 
 ## 3. Software requirements
 
-The requirements are specified in [VV.Studio.SRS](VV.Studio.SRS.md) — **124 active** in eighteen groups, including
-navigation, plotting and acquisition. Seven withdrawn batch rows retain their IDs. The matrix cites IDs only;
+The requirements are specified in [VV.Studio.SRS](VV.Studio.SRS.md) — **134 active** in twenty groups, including
+navigation, plotting and acquisition. Nine withdrawn rows (seven batch rows, the stale-result flag and the source-marker drag) retain their IDs. The matrix cites IDs only;
 the SRS is the single source of their wording.
 
 ## 4. Verification
