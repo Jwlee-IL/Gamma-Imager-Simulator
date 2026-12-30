@@ -95,15 +95,15 @@ jobs:
   evidence-pipeline:
     name: Evidence pipeline unit tests
     # The aggregator, seed driver, stop file, Poisson fit and document-count checker (TODO-56). Standard-library
-    # unittest; NumPy only because cascade_fit uses it.
+    # unittest; NumPy for cascade_fit, SciPy for the ambient gate statistics (gate_stats, via aggregate_csco).
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - name: Install NumPy
-        run: pip install numpy
+      - name: Install NumPy and SciPy
+        run: pip install numpy scipy
       - name: Run the evidence pipeline tests
         run: >-
           python -B -m unittest samples/evidence/tests/test_pipeline_hardening.py
