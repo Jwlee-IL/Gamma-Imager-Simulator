@@ -24,7 +24,7 @@ results at their ideal values; which results change, and how, is listed in
 [Evidence §1](VV.Gcam.Evidence.md#ideal-conditions-and-background) (EV-34).
 
 **In numbers:** 19 user needs (18 active) → 51 product requirements (48 active) → 36 evidence entries; 11 known limitations;
-59 decisions with the author's reasons. The engineering viewer has 124 active software requirement IDs (nine withdrawn), four workspaces, and current unit/integration
+60 decisions with the author's reasons. The engineering viewer has 124 active software requirement IDs (nine withdrawn), four workspaces, and current unit/integration
 test totals in [VV.Studio](VV.Studio.md#current-test-inventory), plus 26 opt-in desktop regression scenarios, a pilot, a plot gate and a survey.
 
 ## The problems it starts from
@@ -59,7 +59,7 @@ test totals in [VV.Studio](VV.Studio.md#current-test-inventory), plus 26 opt-in 
 | Separate Co-60 from Cs-137 (PR-NRG-04) | weaker Cs-137 count and position | co-located count recovered within 0–1 % (oracle ratio); position only to Co : Cs ≈ 2 : 1, held in 126 / 128 seeds; with stripping, at Co-60 10 µSv/h, 1 m: detection limit 75.5 / 181 / 402 counts and location from 500 / 1000 / 2000 counts at 10 / 60 / 300 s (EV-15) | MC |
 | Sensitivity (PR-SENS-01, -07) | iPIX parity: 2 µSv/h Cs-137 located in < 30 s | 2.48× the GAGG reference lab geometry (EV-09); ~2 s estimated ([URS §5](VV.Gcam.URS.md#reference-measurement-conditions-adopted)) | MC, AN |
 | Dose rate (PR-SAFE-01, -02) | ±50 % to 10 mSv/h, 60 keV – 1.33 MeV | the imaging head reads ±13 % frontally but only 0.11–0.66 of the dose 10° off axis (EV-23) — so a separate counter is the dose channel; its type test is the evidence | STD, DEC |
-| No under-reading in high fields (PR-SENS-05) | over-range indication to 1 Sv/h | method shown on the imaging front end: live-time correction to ~150 mSv/h, then the live fraction signals over-range (EV-23); to be set for the counter | AN |
+| No under-reading in high fields (PR-SENS-05) | over-range indication to 1 Sv/h | method shown on the imaging front end: live-time correction to ~130 mSv/h, then the live fraction signals over-range (EV-23); to be set for the counter | AN |
 | Mass (PR-PHY-01) | ≤ 2.5 kg | ~1.5–2 kg with an 8 mm shield (EV-24, EV-25) | AN |
 | Durability (PR-DUR-01 … 04) | iPIX level | cannot be shown by simulation — hardware type tests | STD |
 

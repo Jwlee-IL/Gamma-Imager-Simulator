@@ -26,7 +26,7 @@ Plot: <code>samples/plot_sweep.py</code>.</sub>
 | Result | Condition |
 |---|---|
 | Non-cyclic decoding roughly **doubles the correctly localized area** (361 vs 174 of 625 positions within 3 mm, medians over 64 seeds) | hand-held head, ±18 mm search grid, figure above (278 vs 146 on the 12×12 reference geometry) |
-| **MLEM with a pixel-area forward model separates two sources 1.30° apart at 1 m** (1.25 × the geometric resolution element); cross-correlation does not resolve pairs reliably within 3 elements | blind two-peak test with a calibrated significance floor, ≥ 95 % of acquisitions and ≤ 5 % false splits, 1000 counts per source, 128 seeds; an earlier near-field "2 mm" figure did not survive a blind criterion |
+| **MLEM with a pixel-area forward model separates two sources 1.30° apart at 1 m** (1.25 × the geometric resolution element); cross-correlation does not resolve pairs reliably within 3 elements | blind two-peak test with a calibrated significance floor, ≥ 95 % of acquisitions and ≤ 5 % false splits, 1000 counts per source, 128 seeds; an earlier near-field "2–3 mm" figure did not survive a blind criterion |
 | A classic problem of scintillator coded-aperture cameras — **Co-60 downscatter counted as Cs-137** — is reproduced; per-pixel spectral stripping removes it from the 662 keV window — at a measured cost: under 10 µSv/h of Co-60 at 1 m the smallest detectable Cs-137 source is 1.6 MBq in 60 s — while spatial separation alone holds only up to Co:Cs ≈ 2:1 (in 126 / 128 seeds) | GAGG crystal, physical cross sections |
 | C# ↔ RTL **bit-exact** on all three shaper paths (CR-RC with Q12 fractional state: 452,608 samples, 0 mismatches); pipelined shaper **59 → 119 MHz** | cocotb + Icarus; ECP5 nextpnr as the Fmax proxy |
 
@@ -34,7 +34,7 @@ The evidence behind these numbers — conditions, limits, reproduce command and,
 it: [`docs/VV.Gcam.Evidence.md`](docs/VV.Gcam.Evidence.md) (EV-01, EV-11, EV-15, EV-17). Monte Carlo numbers are
 quoted over seed ensembles, not single runs; the seed lists, recipes and per-metric summaries are in
 [`samples/evidence/`](samples/evidence/).
-The full working log of all 70 study themes: [`docs/AGENTS.Findings.md`](docs/AGENTS.Findings.md).
+The full working log of all 72 study themes: [`docs/AGENTS.Findings.md`](docs/AGENTS.Findings.md).
 
 ## What it demonstrates
 
@@ -73,13 +73,14 @@ User manual: [`MANUAL.Studio.md`](docs/manual/editions/2026-10-17-1/MANUAL.Studi
 runs that drove one Studio build (steps, labels and marked figures come from those runs), plus two hand-written chapters;
 also as [PDF](docs/manual/editions/2026-10-17-1/MANUAL.Studio.pdf) and [Word](docs/manual/editions/2026-10-17-1/MANUAL.Studio.docx).
 
-GCAM Studio includes an experimental four-output GAGG readout. Set ambient and BSR to zero in Options → Environment,
-then in the left Detector tab select FourOutputAnger and Prepare before Start; each calibration line is offered or refused
+GCAM Studio includes an experimental four-output GAGG readout. In the left Detector tab select FourOutputAnger and
+Prepare before Start; it runs with the terrestrial ambient field and BSR on for scenes with a source (a field-only scene
+is refused); each calibration line is offered or refused
 from an embedded, hash-pinned record (a module matching no preset calibrates locally, unvalidated), and preparation
 progress shows in the status bar. Detector gains SiPM, Anger, Calibration and Diagnostics view tabs and Waveform the four
 outputs with their sum (an empty state under DirectCrystal). Spectrum and Imaging use the same held/LUT-assigned records
 with an explicit keV window (±10 / 15 / 20 / 25 % presets). Legacy gain/chain, stripping, pile-up and ideal/rate replay are
-inactive for this mode; physical readout with background remains a separate task.
+inactive for this mode.
 
 ## What is a gamma imager?
 
@@ -124,7 +125,7 @@ no compliance is claimed:
 | [PRS](docs/VV.Gcam.PRS.md) | 51 product requirements, each with its evidence and grade (simulated / analytical / standard / open), traced to the needs; Korean law |
 | [Evidence](docs/VV.Gcam.Evidence.md) | 36 simulation and design-model results behind those numbers, each with the command that reproduces it and, where one exists, the test that pins it |
 | [Limitations](docs/VV.Gcam.Limitations.md) | 11 things the concept cannot do, every fix and its cost |
-| [Decisions](docs/VV.Gcam.Decisions.md) | 59 decisions with the author's reasons, and what is still open |
+| [Decisions](docs/VV.Gcam.Decisions.md) | 60 decisions with the author's reasons, and what is still open |
 | [Studio SRS](docs/VV.Studio.SRS.md) · [SDS](docs/VV.Studio.SDS.md) · [V&V](docs/VV.Studio.md) · [Plan](docs/VV.Studio.Plan.md) | the engineering viewer as a software item: requirements, design record, test traceability, UI-automation validation, and the project plans with their deviations from the reference standard |
 
 ## A 10-minute tour for reviewers
@@ -185,10 +186,16 @@ python rtl/run_cocotb.py
 ## How it was built
 
 Built with AI coding agents (Claude Code, Codex) as development tools; what to build, the physics decisions
-and the verification are mine, and every commit carries the agent's co-author line. Work runs as plan → measured
-review by the implementing agent → decisions → implementation → independent re-verification
+and the verification are mine, and each commit's co-author lines name the agents that wrote it. Work runs as plan →
+measured review by the implementing agent → decisions → implementation → independent re-verification
 ([`docs/AGENTS.Planning.md`](docs/AGENTS.Planning.md)). Codex and an adversarial
-reviewer agent cross-check the important claims — several fixes in the history came from those reviews.
+reviewer agent cross-check the important claims — several fixes in the history came from those reviews. Code that
+produces a number follows written rules — a count ledger beside each number, asymmetric known answers with a mutation
+tried, the oracle kept outside the code under test — and a three-axis audit: is the instrument right, does a test catch a
+broken one, does the quoted number come back out of the outputs
+([`docs/AGENTS.Conventions.Measurement.md`](docs/AGENTS.Conventions.Measurement.md)). The rules postdate most of the
+evidence, so the existing evidence code is being audited against them. A test earns its place by naming what it
+protects ([`docs/AGENTS.Conventions.Code.md`](docs/AGENTS.Conventions.Code.md)).
 
 ## Where things live
 

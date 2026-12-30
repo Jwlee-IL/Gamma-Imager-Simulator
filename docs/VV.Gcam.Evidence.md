@@ -62,9 +62,9 @@ the legacy ideal value stays the best-case bound. Field levels 0.05 / 0.10 / 0.2
 | Entries | Background in the quoted result | Under the absolute ambient field (measured) |
 |---|---|---|
 | EV-01 localisation, ghosts, cyclic against non-cyclic | none | **measured** (N = 64), at the scenarios' own 1 MBq × 1 s (~80 counts on axis at the lab geometry, ~195 at the hand-held head): expected localised positions of 625, lab, non-cyclic, open window, **180.4 ± 1.5** ideal in this pipeline (legacy noiseless 278) → **162.3 / 145.4 / 115.3** bare at 0.05 / 0.10 / 0.20 µSv/h, 180.0–180.4 front-only; in the 662 keV window the bare bound costs at most 1.1 positions (lab) and 2.4 (hand-held). The count budget, not the field, makes most of the gap to 278 |
-| EV-02 field of view | BSR 0 and 1 (relative) | **measured** (N = 64; 1 m and 5 m, 10 s and 60 s): front-only — no change; bare, 662 keV window — the usable non-cyclic half-field moves at most one 0.5° step from that window's ideal, the out-of-field flag works at every level, the unflagged wrong spot at 7.5–12° stays ≤ 0.28; bare, open window — at N0 500 the non-cyclic field along x falls from 5.5° (this pipeline's ideal) to 3.5–5.5° at 10 s and 0–4° at 60 s, and the flag stops working from background ÷ N0 ≈ 0.7; at N0 5000 the field costs ≤ 1.5° along x |
-| EV-07 count gates and PR-SENS-02 | none — every count is a source count | **measured** (N = 128 fresh seeds): the gate is a calibrated significance; per-configuration thresholds keep false-trusted locations on background-only acquisitions ≤ 1 % in **96 / 96** configurations (pooled 0.308 %). Smallest net count for ≥ 95 % trusted and within one resolution element, lab centre: ideal 100; front-only 100; bare, open window 250 / 250 / 500 (10 s) and 500 / 500 / 1000 (60 s); bare, 662 keV window 100 / 100 / 100 (10 s) and 100 / 250 / 250 (60 s). The needed counts grow with the background, roughly as √B |
-| EV-09 hand-held head | none | **measured** (hand-held centre, N = 128): net-count gate 250 ideal; front-only 100–250; bare, open window 500 / 500 / 500 (10 s) and 1000 / 1000 / > 1000 (60 s); bare, 662 keV window 250 (10 s) and 250 / 250 / 500 (60 s). Efficiency is unchanged (the field does not depend on the source) |
+| EV-02 field of view | BSR 0 and 1 (relative) | **measured** (N = 64; 1 m and 5 m, 10 s and 60 s): front-only — no change; bare, 662 keV window, along x — the usable non-cyclic half-field moves at most one 0.5° step from that window's ideal, the out-of-field flag works at every level, the unflagged wrong spot at 7.5–12° stays ≤ 0.28; on the 1 m diagonal at N0 500 the field drops two steps (2.5° → 1.5°) at 60 s and the flag is lost in 54 / 64 (0.10 µSv/h) and 63 / 64 seeds (0.20 µSv/h); bare, open window — at N0 500 the non-cyclic field along x falls from 5.5° (this pipeline's ideal) to 3.5–5.5° at 10 s and 0–4° at 60 s, and the flag stops working from background ÷ N0 ≈ 0.7; at N0 5000 the field costs ≤ 1.5° along x |
+| EV-07 count gates and PR-SENS-02 | none — every count is a source count | **measured** (N = 128 fresh seeds): the gate is a calibrated significance; per-configuration thresholds keep false-trusted locations on background-only acquisitions ≤ 1 % in **96 / 96** configurations (pooled 0.308 %). Smallest net count for ≥ 95 % trusted and within one resolution element, lab centre: ideal 100 (within one element; the ideal run has no trust gate); front-only 100; bare, open window 250 / 250 / 500 (10 s) and 500 / 500 / 1000 (60 s); bare, 662 keV window 100 / 100 / 100 (10 s) and 100 / 250 / 250 (60 s). The needed counts grow with the background, roughly as √B |
+| EV-09 hand-held head | none | **measured** (hand-held centre, N = 128): net-count gate 250 ideal (within one element; no trust gate in the ideal run); front-only 100–250; bare, open window 500 / 500 / 500 (10 s) and 1000 / 1000 / > 1000 (60 s); bare, 662 keV window 250 (10 s) and 250 / 250 / 500 (60 s). Efficiency is unchanged (the field does not depend on the source) |
 | EV-12 background and mask / antimask | BSR 0–4 (relative, uniform pedestal) | **measured** (N = 128, lab, 400 source counts): calibrated subtraction and mask / antimask keep the relative study's ranking and magnitudes at matching pixel loads (2.3 counts / pixel: 0.45 / 0.35 mm; 6.8 / pixel: 0.92 / 0.61 mm) and both exceed 1 mm at 13.6 / pixel (2.24 / 1.69 mm; bare, 60 s, 0.20 µSv/h); the raw single-mask decode collapses in the bare bound (3.64 mm at 2.3 / pixel, ~9 mm from 6.8 / pixel); front-only and 662 keV window: no change |
 | EV-15 isotope separation | none (other isotopes only) | **measured** (N = 128, lab, 60 s, Cs-137 1 MBq with Co-60 8 or 2 MBq): no measurable effect — ≤ 20 background counts in the 662 keV window against 3 374–8 927 window counts; every estimate and location moves by less than its seed quartile range |
 | EV-03, EV-05, EV-06, EV-08, EV-13, EV-31, EV-32 (field, sampling, tolerances) | none | expected; not measured: the Poisson part of each error and the counts needed for a given precision grow (statistical term roughly × √(1 + B/S)); a fixed geometric / grid floor need not move. In the bare bound, open window, EV-34 shows the raw decoder pulled toward the background's own correlation peak once B/S exceeds ≈ 0.5 |
@@ -149,10 +149,10 @@ Geometries used below:
   The count budget, not the field, dominates: without a field the lab's non-cyclic area is 65 % of the noiseless 278.
   The field's own cost in the bare bound, open window, is −10 / −19 / −36 % of that area at 0.05 / 0.10 / 0.20 µSv/h
   (lab, non-cyclic; hand-held −11 / −21 / −37 %); non-cyclic still gives 1.8–2.1× the cyclic area in every condition.
-  Front-only: within 0.4 positions of ideal. 662 keV window, bare bound: at most −1.1 (lab) / −2.4 (hand-held)
+  Front-only: within 0.5 positions of ideal (largest 0.49). 662 keV window, bare bound: at most −1.1 (lab) / −2.4 (hand-held)
   positions (≤ 1.6 %). Fixed points (300 acquisitions): lab centre RMS 1.70 ± 0.27 mm ideal → 2.48 / 3.29 /
   4.76 ± 0.20 mm bare; outside the field, (12, 0) mm, the ghost persists (within 3 mm of it in 0.839 of acquisitions
-  ideal, 0.733 / 0.613 / 0.396 bare) and is never within 3 mm of the truth — the field turns some ghost answers into
+  ideal, 0.733 / 0.613 / 0.396 bare) and is within 3 mm of the truth in at most 2 of 19 200 acquisitions — the field turns some ghost answers into
   other wrong spots, not into correct ones.
 - **Reproduce.** `montecarlo samples/scenario.json` (and `scenario_offaxis.json`, `scenario_ghost.json`);
   `montecarlo sweep samples/scenario_handheld.json` → `samples/sweep_{cyclic,noncyclic}.csv`, then
@@ -186,11 +186,11 @@ Geometries used below:
   medians): it moves the ghost boundary from 3.6° to ~7°, it does not remove it. The flood centroid catches most of
   those answers — without background an unflagged wrong spot at 7.5–12° occurs in at most 7 % [5, 8] of acquisitions
   at N0 500 and in none at N0 5000 (64 / 64); with background equal to the signal, in up to 49 % [46, 52] (N0 500) and
-  29 % [26, 33] (N0 5000) at 5–12°. **Past ~14° nothing gives the direction** (the aperture's shadow leaves the array
-  at ≈ 15°), and the decoder still returns an in-field spot in 52 % [50, 55] to 71 % [69, 72] of acquisitions at
+  29 % [26, 33] (N0 5000) at 5–12°. **Along x, past ~14° nothing gives the direction** (the aperture's shadow leaves the array
+  at ≈ 15°; on the diagonal, where the array is wider, the side cue holds to 18.5–19° at N0 5000 and 16.5° at N0 500), and the decoder still returns an in-field spot in 52 % [50, 55] to 71 % [69, 72] of acquisitions at
   14–20° (1 m, N0 500).
 - **Limits.** One isotope (662 keV); the front plate is an infinite 10 mm W slab around the mask, no side walls;
-  flat background; the centroid threshold is calibrated on the same series, so in-field false alarms are ≈ 5 % by
+  flat background; only +x and the +x / +y diagonal are sampled — the "±" fields assume the square array's symmetry; the centroid threshold is calibrated on the same series, so in-field false alarms are ≈ 5 % by
   construction.
 - **Under the absolute ambient field** (EV-34; N = 64, the same seeds). The BSR pedestal is replaced by field × time
   × the transported ambient map, t = 10 s and 60 s; the centroid flag's threshold is re-calibrated under each field
@@ -234,12 +234,13 @@ Geometries used below:
   resolution by the same factor, and a higher rank widens the nominal field at the same resolution. The **usable**
   field is limited by the 10 mm tungsten slab: at short D its 1 mm channels collimate oblique sources away. With
   12 × 12 × 1 mm pixels and S = 100 mm, the widest field with ≥ 90 % of the swept points localised within one
-  resolution element found by the scan is **rank 11 / 1 mm cells / D = 30 mm: ±21.6 mm** (21.57 ± 0.09 mm, usable
+  resolution element found by the scan is **rank 11 / 1 mm cells / D = 30 mm: ±21.6 mm** (area-equivalent: half the square root of the usable area; 21.57 ± 0.09 mm, usable
   fraction 0.907 ± 0.007, N = 32; it passes the 90 % gate in **31 / 32** seeds), ~2.5× the original rank-7 / D-60
   field (±8.55 ± 0.03 mm, 0.929 ± 0.006). Rank 23 / 1 mm / D = 20 mm is 0.150 ± 0.003 usable (median error
   66 ± 1 mm); with the slab thinned to 0.5 mm at the same μ·t it is 0.764 ± 0.007. Decoding also **collapses** when
   the detector cannot hold about one period of the shadow (2 mm cells: every rank ≥ 13 at D = 20–80 mm is at most
-  0.29 usable).
+  0.34 usable — rank 13 at D = 25 mm in the full scan's single run; ≤ 0.30 in every seed of the 32-seed repeat at
+  D = 20 / 30 / 40 / 60 / 80 mm).
 - **Limits.** One source plane (S = 100 mm), one detector (12 × 12 × 1 mm), one mask thickness; "usable" is a coarse
   gate (error < one resolution element), not a precision. The thinner-slab numbers trade leakage geometry for
   acceptance and were not optimised. Only the selected rows were repeated over seeds, not the whole rank × cell × D
@@ -259,7 +260,8 @@ Geometries used below:
   every thickness from 6 to 32 mm reaches the end of its radial sweep (8.87 mm in 64 / 64 seeds), 2 and 4 mm do not.
 - **Shows.** Optimum **~10 mm** tungsten at 662 keV: the wide-field recipe picks 10 mm in 21 / 32 seeds, 14 mm in
   10 / 32 and 8 mm in 1 / 32. Thinner masks leak — at μ = 0.178 / mm the closed cells pass 28.8 % at 7 mm (35 % at
-  5.9 mm) — and 2–4 mm localise nothing at the field edge (32 / 32), 6 mm only out to 1.7 mm [0, 5.0]. Thicker masks
+  5.9 mm) — and 2–4 mm have a usable radius of 0 (32 / 32: the first radial point already fails; the study records the
+  consecutive usable radius, not the outcome at the edge itself), 6 mm only out to 1.7 mm [0, 5.0]. Thicker masks
   gain no field and collimate off-axis rays through the open channels: edge / centre efficiency 0.85 at 6 mm, 0.80
   at 8 mm, 0.74 at 10 mm → 0.30 at 32 mm (± 0.002, N = 32). A 10 mm, 1 mm-cell mask is a 10 : 1 channel that clips
   rays more than ~atan(1/10) ≈ 5.7° off its axis.
@@ -298,7 +300,7 @@ Geometries used below:
 
 - **Shows — two count gates, not one.** On the reference lab geometry with a centred source: **below ~25 detected counts
   localisation collapses** (failures — error above 3 mm — 38 ± 3 % at 25 counts, 10 ± 2 % at 50); **sub-mm precision
-  needs ~250 counts**: RMS 2.8 ± 0.3 mm at 50 counts (sub-mm in 0 / 128 seeds), 0.86 ± 0.18 mm at 100 (99 / 128) and
+  needs ~250 counts**: RMS 2.8 ± 0.3 mm at 50 counts (sub-mm in 0 / 128 seeds), 0.86 ± 0.18 mm at 100 (99 / 128; one more seed reads 1.000 mm after rounding, so 99–100) and
   0.44 ± 0.01 mm at 250 (128 / 128; N = 128). A source at the 8 mm edge needs more (0.54 ± 0.04 mm at 250).
 - **Shows — directional biasing.** Photons aimed at the detector with an importance weight give the 4π efficiency:
   biased (10⁶ photons) ÷ isotropic (10⁸ histories) = **0.999 ± 0.006** (N = 32; within 1 % in 30 / 32 seeds — the
@@ -325,7 +327,8 @@ Geometries used below:
 
 ### EV-08 — Sub-cell peak interpolation
 
-- **Shows.** Taking the integer peak cell quantises the estimate (RMS = step/√12, independent of counts). A
+- **Shows.** Taking the integer peak cell quantises the estimate (for a uniform sub-step phase and always the nearest cell, RMS = step/√12;
+  measured, the peak cell is not always the nearest: 0.35 mm at a 0.6 mm step, 0.29–0.66 mm at 0.9–2.4 mm). A
   three-point tent fit to the correlation peak beats it at every grid step, more so on coarse grids: step 1.8 mm,
   0.527 ± 0.004 → **0.131 ± 0.002 mm**; step 2.4 mm, 0.664 (the same in 64 / 64 seeds) → 0.194 ± 0.002 mm (N = 64,
   source-position mean maps). Tent is the pipeline default.
@@ -337,7 +340,8 @@ Geometries used below:
 
 - **Shows.** Geometric efficiency for Cs-137 **2.48 × 10⁻⁴** (2.479 ± 0.002, N = 32), against 1.00 × 10⁻⁴ for the
   reference lab geometry with GAGG (**2.48×**, 2.479 ± 0.003: detector area × stopping ≈ 2.35×, plus a solid-angle factor from
-  the shorter D). Localisation floor **0.25 mm RMS on axis** (0.247 ± 0.002 mm at 5000 counts, 0.242 ± 0.004 at
+  the shorter D). Localisation floor **0.25 mm RMS on axis** (cyclic decoding, as in the scenario file; the concept decodes non-cyclically,
+  whose precision is the position-averaged figure below; 0.247 ± 0.002 mm at 5000 counts, 0.242 ± 0.004 at
   500), 0.53 mm at the 8 mm edge (0.531 ± 0.009); sub-mm with ≥ 250 detected counts on axis (median 0.27 mm
   [0.26, 0.28] — a skewed spread, mean 0.33 ± 0.15) and ≥ 500 at the edge (0.54 mm [0.54, 0.55]; N = 64). The
   GAGG reference geometry's floor is 0.35 mm (0.354 ± 0.001). At 1 MBq on axis at the lab distance, 250 counts take ~1.2 s.
@@ -346,15 +350,15 @@ Geometries used below:
 - **At use distance, averaged over position** (D-49; transported maps, 662 keV window, cross-correlation with sub-cell
   interpolation; source position randomised within one angular element, 128 seeds × 200 acquisitions). At **1 m**: RMS
   **0.38° at 250 counts** (6.6 mm), **0.21° at 1000** (3.7 mm); within one element (1.042°) in 98.9 % / 100 %;
-  noiseless error median 0.15°, up to 0.34° by position (signed y −0.11°). At 5 m: 0.81° / 0.53°, 92.1 % / 98.5 %. The
+  noiseless error median 0.15°, up to 0.34° by position (signed y −0.08°; −0.11° is the argmax estimate's). At 5 m: 0.81° / 0.53°, 92.1 % / 98.5 %. The
   same head at its own S = 100 mm gives 1.38 mm at 250 counts and 0.57 mm at 1000, so the 0.25 mm floor above is one
   favourable on-axis sampling phase at the near field, not the head's precision.
 - **Under the absolute ambient field** (EV-34; hand-held centre, N = 128). Ideal in EV-34's pipeline: RMS
   1.00 ± 0.28 mm at 250 counts (sub-mm in 60 / 128 seeds), 0.24 ± 0.10 mm at 500 (128 / 128). Smallest net count
   with ≥ 95 % trusted and within one resolution element: ideal 250; front-only 100–250; bare, open window
   500 / 500 / 500 (10 s) and 1000 / 1000 / > 1000 (60 s) at 0.05 / 0.10 / 0.20 µSv/h; bare, 662 keV window 250 (10 s)
-  and 250 / 250 / 500 (60 s). At 1 MBq the centre stays at its ideal floor (0.20–0.22 mm) in every ambient
-  condition; the 8 mm edge in the bare bound, open window, is pulled (raw decoder RMS 1.28 / 3.37 / 9.47 mm at
+  and 250 / 250 / 500 (60 s). At 1 MBq the centre keeps its ideal median (0.20–0.22 mm) in every ambient
+  condition (the seed-mean RMS reaches 0.41 mm at 10 s, 0.20 µSv/h); the 8 mm edge in the bare bound, open window, is pulled (raw decoder RMS 1.28 / 3.37 / 9.47 mm at
   0.05 / 0.10 / 0.20 µSv/h in 10 s, ideal 0.70–0.85 mm — EV-34). Efficiency is unchanged: the field does not depend on
   the source.
 - **Reproduce.** `montecarlo samples/scenario_handheld.json` and `montecarlo samples/scenario_orig_gagg.json` print the
@@ -392,11 +396,12 @@ Geometries used below:
     shift-variant response). At 250 counts per source no decoder resolves any pair up to 3 elements.
   - *1 : 4 intensity:* pixel-area MLEM 1.5 elements on axis (1000–16 000 counts in the weaker source; false split
     ≤ 2.9 %), 1.75 / 1.5 / 1.5 near the edge; without the significance floor a strong single source's side maximum
-    qualifies in up to 11 % and 1 : 4 is not resolved. Cross-correlation and the engine MLEM do not resolve 1 : 4.
+    qualifies in up to 11 % and 1 : 4 on axis is not resolved (near the edge it is: 1.75 / 1.5 / 1.5). Cross-correlation and the engine MLEM do not resolve 1 : 4.
   - *Matched upper bound* (a system matrix built from transported single-source maps, 32 seeds): 1.25 elements — the
     analytic pixel-area model already reaches it. Usable non-cyclic field (±7°, not claimed, D-47): pixel-area
     unchanged, engine MLEM ≤ 45 % and cross-correlation ≤ 73 % pass. Ambient 0.10 µSv/h, 60 s: no resolved separation
-    changes (pass within 1.4 points, with or without a background term in MLEM).
+    changes (pass rates move by up to 4.5 points between ideal and the bare field; a background term in MLEM moves
+    them by up to 1.4 points).
   - *Floor validation:* judged by the upper bootstrap limit (the upper end of the two-sided 95 % interval, D-48), 4 of
     414 validation rows exceed 5 % false split, all in cells that resolve no separation (cross-correlation 1 : 1 at
     4000 counts; pixel-centre MLEM 1 : 4 at 16 000); no resolved separation changes. At and beyond each claimed
@@ -412,7 +417,8 @@ Geometries used below:
   2 and 3 mm MLEM resolves the pair and cross-correlation does not (64 / 64 seeds each; 1.5 × 10⁶ photons,
   80 iterations, resolved = valley depth > 0.25); cross-correlation needs ~3.5 mm (64 / 64). Below 2 mm the test is
   centred on the true positions and therefore optimistic.
-  Step by step (64 seeds, lab geometry): with a blind test and single-source false splits counted, its MLEM figure
+  Step by step (64 seeds, lab geometry; the first step changes the criterion, the source phase and orientation, the
+  grid and the noise model together): with a blind test and single-source false splits counted, its MLEM figure
   becomes 1.25 lab elements (from 0.56) and cross-correlation 1.5 (from 1.31); with transported floods both MLEMs fall
   to 2.5 elements through false splits; non-cyclic decoding changes nothing; the hand-held head at 155 mm and at 1 m
   gives the pixel-area MLEM 1.25 elements. **The near-field "2–3 mm" does not survive a blind criterion** and is not
@@ -420,7 +426,8 @@ Geometries used below:
 - **Limits.** MC only; ideal pixel identification, homogeneous crystal, no inter-pixel dead regions (before a
   four-channel readout model); a still head (no hand motion); the significance floor bounds false splits at the tested
   pair geometry — a floor that caps a second peak anywhere costs resolution in some cells (pixel-area 1 : 4 1.5 → 1.75
-  elements at 1000 counts; pixel-area 1 : 1 unchanged); results depend on the iteration count, fixed by a stated rule.
+  elements at 1000 counts; pixel-area 1 : 1 at 1 m unchanged, but pixel-centre 1 : 1 at 1000 counts 1.5 → 2.5 and
+  pixel-area 1 : 1 at 5 m 1.75 → 2.0); results depend on the iteration count, fixed by a stated rule.
 - **Reproduce.** At use distance: `montecarlo ambient-evidence`, family `angres`, through
   `samples/evidence/manifest-angres-v1.json` (point response, resolved pairs, iterations, ladder, matched, ambient,
   ±7°, 5 m; `samples/evidence/angres/aggregate_angres.py` → `samples/evidence/results/angres-v1-*.json`) and
@@ -445,7 +452,9 @@ Geometries used below:
   antimask: none). The decision against a rotating mask
   (D-19) rests on the mechanism's cost and mechanical stability, not on the two methods being equal. Neither removes
   a directional background source: it is coded like the signal and imaged as a second peak. A background graded
-  across the face is harmless while the source wins, then drags the estimate toward its strong side at the knee.
+  across the face leaves the mean-map estimate in place while the source wins (BSR 2: 0.53 against 0.52 mm flat) but
+  widens the noisy spread (RMS 4.49 against 2.89 mm), and at BSR 4 displaces it by 9.4 mm (flat 1.1 mm); the study
+  records the displacement's length, not its direction.
   The subtraction assumes a static, measurable background; a background that changes during the acquisition favours
   concurrent two-exposure subtraction (with a static mask / antimask pair, not a moving part).
 - **Under the absolute ambient field** (EV-34; N = 128). Lab geometry, centred source, 400 expected net source counts
@@ -480,10 +489,18 @@ Geometries used below:
 
 - **Shows.** The decoder back-projects the crystal's front face, but gammas interact at depth; for an oblique ray this
   shifts the estimate. The shift is ≈ 0 on axis (|shift| < 0.01 mm) and grows with crystal thickness off axis: at
-  9 mm off axis, 0.093 ± 0.002 mm for a 5 mm crystal, **0.299 ± 0.001 mm for 30 mm** (N = 64; 2.5 × 10⁶ rays, paired
-  maps) — below the grid step, but a floor under sub-cell precision at the field edge.
-- **Reproduce.** `montecarlo doi samples/scenario.json samples/doi.csv`.
-- **Tests.** `DoiParallaxTests`.
+  9 mm off axis, 0.159 ± 0.003 mm for a 5 mm crystal, 0.301 ± 0.002 mm for 10 mm and **0.54 ± 0.001 mm for 20 and
+  30 mm** (N = 64; 2.5 × 10⁶ rays, paired maps) — above one reconstruction grid step (0.39 mm) somewhere between 10 and
+  20 mm of crystal (not sampled in between; the concept's crystal is 15 mm), a floor under sub-cell precision at the field edge.
+- **Limits.** The shift moves partly in steps of the decoder's sub-cell response (6 mm off axis: 0 at 5–10 mm,
+  0.86–0.88 mm at 20–30 mm), so it is the parallax as this decoder reports it, not a pure geometric displacement. The
+  cyclic decode cannot tell x from x − period, so the shift is taken modulo one period (18.67 mm). Measured with the
+  pixel boundary corrected (2026-12-30: deposits past the array's negative edge had entered pixel 0; the earlier 0.093 /
+  0.299 mm came from that instrument).
+- **Reproduce.** `montecarlo doi samples/scenario.json samples/doi.csv`; seed ensemble: `samples/evidence` family
+  `doi` (`run_seeds.py --family doi`, `aggregate.py --family doi --json`) → `samples/evidence/results/doi-v2-summary.json`
+  (its rows supersede the `doi` rows of `results/aggregate.csv`).
+- **Tests.** `DoiParallaxTests` (growth with thickness, on-axis zero, the pixel boundary on all four edges).
 
 ### EV-34 — Absolute ambient field and the background-aware search statistic
 
@@ -567,18 +584,22 @@ Geometries used below:
   Detection alone does not assure quality: at very low background almost every acquisition with counts is trusted,
   and the within-one-element criterion sets the gate. The hand-held 1 m, 3° source sits at the edge of the optics
   (it misses 95 % even ideal in the 662 keV window); its 1000 / > 1000 entries are marginal.
-- **The raw decoder is pulled; the search statistic is not.** Pull = length of the seed-mean error vector at the
+- **The raw decoder is pulled; the search statistic still finds the source.** Pull = length of the seed-mean error vector at the
   source plane (cross-correlation decoder, bare bound, open window; N = 128). It is a switch, not a gradual shift:
-  below background ÷ source counts B/S ≈ 0.5 it stays at the ideal floor; between ≈ 0.6 and 1.3 a growing share of
+  at the centres, below background ÷ source counts B/S ≈ 0.5 it stays at the ideal floor (at the hand-held 8 mm edge it
+  already grows at B/S 0.39: 0.55 → 5.8 mm, 1 MBq, 10 s, 0.20 µSv/h); between ≈ 0.6 and 1.3 a growing share of
   acquisitions jumps to the correlation peak of the background's own shape; above B/S ≈ 2 the mean saturates at
   **~8 mm at the lab geometry (2.9°), ~9 mm at the hand-held head (3.4°), ~19 mm at 1 m (1.1°) and ~40–50 mm at 5 m
   (0.5°)**. Examples: lab centre, 60 s, S = 1000: 0.36 mm ideal, 0.43 / 1.47 / 8.13 mm at 0.05 / 0.10 / 0.20 µSv/h;
   lab centre at 1 MBq: 0.37 / 0.38 / 0.42 mm (B/S ≤ 0.41); hand-held 1 m centre at 1 MBq, 60 s: 1.77 mm ideal,
   15.28 / 17.98 / 18.98 mm (B/S 3.5 / 7.1 / 14). In the 662 keV window and in the front-only bound (lab and
-  hand-held head at the scenario distance) the excess over the ideal pull is at most 0.73 mm, and ≤ 0.1 mm wherever
-  B/S < 0.1. In the same acquisitions the search statistic locates the source correctly (at 1 MBq, the hand-held
+  hand-held head at the scenario distance) the excess over the ideal pull reaches 3.11 mm (hand-held 8 mm edge, 100
+  counts, bare, 0.20 µSv/h, 60 s) and exceeds 0.1 mm in 36 of the 440 conditions with B/S < 0.1 (largest 0.76 mm);
+  where the ideal pull is itself below 1 mm (339 conditions) it stays ≤ 0.73 mm, and at B/S < 0.1 above 0.1 mm in 5
+  of them (largest 0.17 mm). In the same acquisitions the search statistic locates the source within one element (at 1 MBq, the hand-held
   8 mm edge in the bare bound, open window: 100 % trusted and correct while the decoder's RMS reaches 9.47 mm at
-  0.20 µSv/h, 10 s). MLEM without a background term (EV-11's decoder, EV-01's fixed points, 1 MBq × 1 s) is pulled
+  0.20 µSv/h, 10 s); its signed displacement is not recorded, so a small systematic pull of the statistic is not
+  excluded. MLEM without a background term (EV-11's decoder, EV-01's fixed points, 1 MBq × 1 s) is pulled
   more slowly — hand-held 8 mm edge, within-3-mm share 0.960 → 0.805 at 0.20 µSv/h against 0.772 → 0.184 for
   cross-correlation — but has its own background answer elsewhere; at the lab (80 counts) it is worse than
   cross-correlation even ideal (4.27 against 1.70 mm), so no ranking is claimed. Either decoder needs a model of the
@@ -633,7 +654,7 @@ Geometries used below:
   hand-held 0.581, 1 m 3.750, 5 m 18.749 mm) — an engineering convention, not detector accuracy.
 - **Result.** **75 / 75 regimes pass** (lowest trusted association 3,121; tightest bound 0.415 mm against 0.550 mm,
   lab non-cyclic, 60 s, 500 counts, 0.10 µSv/h). No regime passes at 1 m cyclic. RMS, non-cyclic, 1000 counts, 60 s,
-  0.10 µSv/h, raw → E4 (mean over 32 seeds): lab 8.53 → 0.50 mm, hand-held 11.2 → 0.71 mm, 1 m 8.19 → 9.04 mm,
+  0.10 µSv/h, raw → E4 (square root of the seed-mean squared error over 32 seeds): lab 8.53 → 0.50 mm, hand-held 11.2 → 0.71 mm, 1 m 8.19 → 9.04 mm,
   5 m 38.1 → 40.4 mm — non-cyclic decoding at 1 m and 5 m is barely pulled, and E4 costs a little there; the large
   far pulls are cyclic (1 m 39.5 → 13.6, 5 m 44.8 → 30.1 mm). Empty field, 1000 counts, non-cyclic: lab 0.65 → 1.29,
   hand-held 0.97 → 0.61, 1 m 6.28 → 7.55, 5 m 34.3 → 38.6 mm. 250 counts at 0.20 µSv/h, 60 s: E4 association 2025 /
@@ -642,7 +663,10 @@ Geometries used below:
   1.00–1.05; known scale off by −10 %: hand-held E6 association 1341 / 3200 (no universal scale tolerance); front-only
   shape on bare truth: E4 association 40 / 3200 (refused by the calibration metadata).
 - **Not covered.** The 662 keV window, the front-only bound and centre sources (stage 2, not run); several sources;
-  pair resolution with E4; a housing; the gate's trust is unchanged and does not certify E4's answer.
+  pair resolution with E4; a housing; the gate's trust is unchanged and does not certify E4's answer. The gate's
+  null thresholds were calibrated with cyclic decoding; for the non-cyclic searches (39 of the 75 regimes) the
+  false-trust limit is carried over, not validated again. E4 runs 400 MLEM iterations; the calibrated decoder with the
+  default 120 iterations is a different variant.
 - **Reproduce.** `python samples/evidence/run_seeds.py --manifest samples/evidence/manifest-background-shape-v2.json
   --family background_shape_validation_v2 --jobs 16 --out <dir>` (and `background_shape_sensitivity_v2`), then
   `python samples/evidence/background-shape/aggregate_background.py --version 2 --phase validation|sensitivity --runs
@@ -669,17 +693,21 @@ Geometries used below:
 ### EV-15 — Isotope separation: the spatial limit and Compton stripping
 
 - **Shows — the spatial limit.** In a 662 keV window with 1 mm GAGG pixels, Co-60 downscatter is **~55 %** of the
-  window's counts (55.3 ± 0.5 %, N = 64) in an equal-photon-budget demonstration (not an activity-normalised field).
+  window's counts (55.3 ± 0.5 %, N = 64) in a demonstration with one photon budget per emission line — Cs-137's one line and each of Co-60's two (2 : 1
+  photons, about equal decays; not an activity-normalised field). With equal total photons per isotope the share is ~38 %.
   Because that downscatter is coded from Co-60's direction, decoding places it at the Co-60 position — but the
   weaker Cs-137 peak survives only while Co-60 is ≤ 2× stronger. With Cs-137 at (4, 0) and Co-60 at (−5, 3) mm and a
   per-pixel window, the Cs-137 source stays sub-mm at Co × 2 in **126 / 128** seeds (0.47 mm; the other two lose it,
-  8.7 mm); at Co × 4 and × 8 it is lost in 128 / 128 (error 8.0–8.7 mm). In the co-located `mixediso` scene at Co × 8
-  the Cs-137 error is 8.75 mm in 57 / 64 seeds (8.0 mm in the rest). The reconstructions are weighted mean maps:
+  8.7 mm); at Co × 4 and × 8 it is lost in 128 / 128 (error 8.0–8.7 mm). In the `mixediso` mixed field (the same separated
+  positions, one run through the crystal-Compton detector) at Co × 8 the Cs-137 error is 8.75 mm in 57 / 64 seeds
+  (8.0 mm in the rest). The reconstructions are weighted mean maps:
   their effective counts are not observed events.
 - **Shows — the spectral lever.** Per-pixel Compton stripping subtracts `R ×` each pixel's Co-60 photopeak count from
   the 662 keV window, with R = downscatter-into-662 ÷ Co photopeak, then decodes. It recovers a **co-located**
-  Cs-137 count: R = 0.469 ± 0.001, error 0–1 % co-located and 4–5 % separated (N = 64; `compton-strip`, where R is
-  taken from the simulation's true contamination map — an oracle); in a true mixed field, with R calibrated from a
+  Cs-137 count: error 0–1 % co-located and 4–5 % separated (N = 64; `compton-strip`, where each scene's R is
+  taken from the simulation's true contamination map — an oracle, so the aggregate Cs count is recovered by
+  construction and the residual comes from the per-pixel zero floor; the recorded R = 0.469 ± 0.001 is the
+  separated scene's, the co-located scene's R is not recorded); in a true mixed field, with R calibrated from a
   Co-only run, R = 3.99 ± 0.04 and the stripped count is 3–4 for 3 true counts — error median 13 % [8, 20]
   co-located and 18 % [13, 23] separated, against ~1160 % unstripped (N = 64; `mixedstrip`).
 - **Limits.** Not blind separation: it needs the lines known in advance and a calibrated ratio per geometry. R is a
@@ -751,8 +779,8 @@ Geometries used below:
     Cs-137 source two elements from Co-60 needs **500 / 1000 / 2000** Cs-137 counts at 10 µSv/h and 10 / 60 / 300 s
     (Co : Cs ≈ 1.0 / 3.1 / 7.6) — 5–7 × the count limit; 250–500 counts without Co-60 (grid steps of ~2, so upper
     bounds within a step). The raw 662 keV window through the PR-SENS-02 gate, by contrast, trusts a **false Cs-137 at
-    Co-60's position in 92–100 %** of Cs-free acquisitions at 10 µSv/h (10–60 s, 0.10 µSv/h ambient; 46–99 % at
-    3.5 µSv/h). Co-located sources are reported as detection, not location.
+    Co-60's position in 76–100 %** of Cs-free acquisitions at 10 µSv/h (10–60 s, 0.10 µSv/h ambient; 92–100 % with
+    the sources co-located or two elements apart, 76 % at 10 s five elements apart; 29–99 % at 3.5 µSv/h). Co-located sources are reported as detection, not location.
   - *Systematics of R.* Per 1 % gain error R moves **+0.8 %** (side), **−13 %** (co1332), −3.6 % (both lines). The side
     window's R is flat over the array (0.851 edge → 0.862 centre; co1332 0.92 → 0.55) and moves ≤ 0.1 % with direction
     out to 3.5° (co1332 −1.6 % at 2.4°). At 10 µSv/h a +1 % gain error lifts the count false-positive rate to 8 %
@@ -779,7 +807,9 @@ Geometries used below:
 ### EV-16 — One gain for 122–1332 keV
 
 - **Shows.** With the ADC gain set for Cs-137, Co-60 saturates. Setting it so 1332 keV sits under full scale resolves
-  Co-60's two lines and leaves the 122 keV line unhurt (FWHM 15.9 ± 0.2 → 16.3 ± 0.2 %, 32 field seeds of the
+  Co-60's two lines and costs the 122 keV line +0.4 percentage points (FWHM 15.9 ± 0.2 → 16.3 ± 0.2 %, worse in
+  32 / 32 paired seeds; the width is 2.355 σ of the energies in a fixed ±18 keV window that also holds Co-57's
+  136 keV line, not a single-line FWHM; 32 field seeds of the
   synthetic stimulus, NumPy generator, noise fixture fixed): at 12 bits one gain covers the whole span. A low line
   sits on every higher line's Compton continuum, so its window is contaminated by downscatter.
 - **Reproduce.** `python rtl/multi_isotope_study.py` → `rtl/multi_isotope.png`; seed ensemble:
@@ -789,14 +819,18 @@ Geometries used below:
 ### EV-17 — Energy-resolution budget and pulse shapers
 
 - **Shows.** With a realistic front end (6 % intrinsic at 662 keV scaling as 1/√E, 3 keV electronic noise, finite
-  rise, 14-bit / 125 MSPS ADC), the 662 keV photopeak is **6.2 % FWHM** (6.16 ± 0.25 %, N = 32 timing / noise seeds
+  rise, 14-bit ADC; the event-stream studies sample at 100 MSPS, below the 125 MSPS of the preset), the 662 keV
+  photopeak is **6.2 % FWHM** (6.16 ± 0.25 %, N = 32 timing / noise seeds
   of a 1500-event MC stream); with the intrinsic term alone it is 5.92 ± 0.25 %, so the intrinsic width dominates.
-  The ADC's own noise is negligible (removing it changes the width by 0.002 ± 0.002 percentage points). A run with
+  The ADC's own noise is negligible (removing it changes the width by 0.002 ± 0.002 percentage points; the
+  "intrinsic-only" run keeps the ADC noise, so the components are not strictly isolated). A run with
   intrinsic smearing off gives 1.70 ± 0.06 %, but it selects deposits above 620 keV and so still carries Compton-tail
   width — it is not the electronic noise alone. The C# photo-electron model gives 5.7 % for GAGG (a deterministic
-  budget). Among shapers (electronic noise only, isolated pulses): cusp 1.01 ± 0.03 % < CR-RC⁴ 1.09 ± 0.04 % <
+  budget). Among shapers (no intrinsic smearing, ADC noise on, isolated pulses above 620 keV; floating-point CR-RC⁴ and cusp,
+  integer trapezoid — not the integer `Waveform` CR-RC⁴ or the RTL): cusp 1.01 ± 0.03 % < CR-RC⁴ 1.09 ± 0.04 % <
   trapezoid 1.69 ± 0.06 % (cusp below CR-RC⁴ in 32 / 32 seeds); at 2 Mcps the wider trapezoid keeps 42 ± 2 % of
-  events within ±5 % against 69 ± 3 % for CR-RC⁴ and 71 ± 2 % for cusp. The trapezoid and CR-RC⁴ shapers and
+  the selected photopeak events (true deposit ≥ 620 keV, about a third of the stream) within ±5 % against 69 ± 3 % for
+  CR-RC⁴ and 71 ± 2 % for cusp — energy recovery of eligible events, not throughput. The trapezoid and CR-RC⁴ shapers and
   the baseline restorer exist in SystemVerilog, bit-exact to the shared integer reference; pipelining the
   trapezoid raises its Fmax from 59 to 119 MHz (Lattice ECP5, nextpnr timing — a proxy for the Xilinx target).
 - **Reproduce.** `montecarlo eventstream samples/scenario.json 500 1500`, then `python rtl/frontend_study.py` and
@@ -809,9 +843,11 @@ Geometries used below:
 ### EV-18 — Per-channel gain calibration
 
 - **Shows.** Position is robust to per-pixel gain scatter (the balanced MURA decode suppresses smooth multiplicative
-  distortion): the centred source's RMS goes from 0.49 ± 0.02 mm (uniform) to 0.55 ± 0.07 mm at a 40 % gain σ plus a
-  60 % gradient, without flood correction (N = 64 transport seeds). Energy is not: a 15 % gain σ smears the summed
-  photopeak from 7.3 % to 18.4 % FWHM (± 0.1, N = 32 stimulus seeds); per-channel calibration restores it
+  distortion): the centred source's RMS goes from 0.49 ± 0.02 mm (no imposed gain scatter or gradient; the per-channel
+  resolution spread of 30 % stays) to 0.55 ± 0.07 mm at a 40 % gain σ plus a
+  60 % gradient, without flood correction (N = 64 transport seeds). Energy is not: a 15 % gain σ (13 % in the fixed map) smears the summed
+  photopeak from 7.3 % to 18.4 % FWHM (± 0.1, N = 32 stimulus seeds; 2.355 σ of the energies in a fixed 560–760 keV
+  window, which five of the 25 uncalibrated channel centres fall outside); per-channel calibration restores it
   (7.29 ± 0.06 %).
 - **Limits.** Both results are conditional on one fixed non-uniformity pattern (the scenario's uniformity seed; the
   RTL study's gain / decay map) — the seeds sweep counting noise, not the manufactured pattern. One centred source.
@@ -884,13 +920,14 @@ Geometries used below:
   | 662 keV at 0 / 2.5 / 5 / 10 / 20 / 45° | 0.92 / 0.82 / 0.65 / 0.41 / 0.22 / 0.08 |
   | 60 keV at 0 / 2.5 / 5 / 10 / 20° | 1.07 / 0.79 / 0.44 / 0.11 / 0.00 |
   | Cs-137 at 1 / 10 / 100 mSv/h, paralysable τ = 1 µs | 0.86 / 0.53 / 0.004 |
-  | same, live-time corrected | 0.91 / 0.91 / 0.91; fails past ~150 mSv/h (live fraction < 10⁻³) |
+  | same, live-time corrected | 0.91 / 0.91 / 0.91; fails past ~130 mSv/h (live fraction < 10⁻³ at 129 mSv/h for 53 660 counts/s per mSv/h; 0.29 at 150 mSv/h) |
 
   **Frontally, one G(E) keeps every tested energy and every reference source within ±13 %** (largest deviation
   12.5 ± 0.3 %, at 250 keV; within 13 % in 63 / 64 seeds) — a statement about this frontal energy grid, not an
   accuracy specification for every energy and angle. Off axis the imaging head is a
   collimator: 10° off axis it reads 0.11 (60 keV) to 0.66 (1250 keV) of the dose, ~0 at low energy past 20°. Above
-  ~150 mSv/h the live fraction itself keeps falling and is the over-range signature. This result led to the
+  ~130 mSv/h the live fraction itself keeps falling and is the over-range signature; the indication itself (its
+  threshold, and switching on from 10 mSv/h) is not simulated. This result led to the
   decision to read dose from a separate small counter (D-37); that counter is not simulated.
 - **Limits.** Front plate only (no side or rear walls), so oblique readings are an upper bound; no room or body
   scatter; one distance; analytic paralysable dead time.
@@ -978,15 +1015,18 @@ Geometries used below:
   divider, DPC at column / row ratio 1.0 / 0.3 / 0.2 / 0.1 / 0.03 / 0.01, corner grid, one channel per SiPM; triggers
   sum, per-channel OR, AND; 122 / 662 / 1332 keV; 1e3 … 1e6 cps. 16 selection seeds, 32 disjoint validation seeds, 32
   fresh confirmation seeds.
-- **Rule.** Fixed before the data: constraints on 122 / 1332 keV acceptance and mis-identification and on 662 keV FWHM;
+- **Rule.** Fixed before the data, with one disclosed amendment after the selection data and before validation
+  (A1: the ideal divider is excluded as a reference, which turns the pick from it to DPC 0.01): constraints on 122 / 1332 keV acceptance and mis-identification and on 662 keV FWHM;
   ranking by 662 keV mis-identification, localisation penalty at equal counts, 122 keV mis-identification, pile-up
   mispositioning (2 standard errors over seeds). The pitch was then settled on fresh seeds by a rule pinned by hash
   before the run.
 - **Result.** Four outputs, DPC ratio 0.01, sum trigger 50 keV, specular reflector, 1 mm pitch. 662 keV mis-ID
   0.00021 ± 0.00004 (validation), 1.70e-4 ± 0.08e-4 at 1 mm against 2.75e-4 ± 0.13e-4 at 3.2 mm (confirmation);
   FWHM 14.9 / 5.9 / 4.9 % at 122 / 662 / 1332 keV; acceptance 0.98 / 0.97 at 122 / 1332 keV; localisation 0.406 ± 0.006
-  mm against 0.367 ± 0.001 mm direct; pile-up mispositioning 1.6 % / 4.3 % at 1e5 / 3e5 cps. 36 % of 662 keV
-  photopeak events are placed at the light centroid of a multi-crystal history rather than the largest deposit. DPC
+  mm against 0.367 ± 0.001 mm direct; pile-up mispositioning 1.6 % / 4.3 % at 1e5 / 3e5 cps (a declared proxy: the mispositioned share of referenceable
+  piled events times the piled share of all photopeaks). The four-output crystal differs from the direct
+  largest-deposit crystal for 36 % of 662 keV photopeak events (all in-window events; how many of them sit at a
+  multi-crystal history's light centroid is not counted). DPC
   ratios ≥ 0.2, corner grids and AND triggers cannot be calibrated; per-channel OR triggers blind crystals at 122 keV.
 - **Not covered.** Microcell saturation and recovery (a 1 mm sensor would see ≈ 9 photoelectrons per 50 µm cell; the
   1 mm result assumes unlimited cells), measured optical constants (the reflector law alone moves 662 keV FWHM from
@@ -997,7 +1037,11 @@ Geometries used below:
   per crystal except Wide 661.7 (8 000) and High 661.7 (64 000); 122.06 keV is refused on every head. Studio implements
   these offers per line from a generated, hash-pinned record and streams every calibration flood; costs use eight
   predeclared seeds, 1 000 / 4 000 ideal-Direct exposures, isolated / 100 000 input hits/s, per-path correction and
-  finite correlation at 1 m. F is not a time factor; Wide 661.7 / 4 k F below 1 reflects direct-reference bias.
+  finite correlation at 1 m. **The preset probes derived their integer seeds from the low word of the (seed, purpose)
+  key only**, so every outer seed shared the optical table, the calibration and held-out transports and the imaging
+  trial seeds; only noise, arrivals and exposure lengths varied by seed. The 32 / 32 qualification is therefore not
+  32 independent calibrations, and the eight-seed cost uncertainty is conditional on shared transports; the offers
+  above reproduce from the retained data, but their independent qualification is open. F is not a time factor; Wide 661.7 / 4 k F below 1 reflects direct-reference bias.
   Saturation / recovery and arbitrary Custom source geometry are not validated.
 - **Reproduce.** `python samples/evidence/run_seeds.py --manifest samples/evidence/manifest-readout-v1.json --family
   readout_selection_v1 readout_validation_v1 readout_confirmation_v1 --out <dir>`, then
@@ -1038,7 +1082,8 @@ Geometries used below:
 ### EV-32 — Dead and hot pixels
 
 - **Shows.** On the 12 × 12 array, replacing each flagged pixel with the mean of its good neighbours keeps the floor
-  at **0.48 ± 0.04 → 0.51 ± 0.03 mm** for up to 8 % bad pixels (hot pixels at 5× the mean; N = 64); unrepaired, it
+  at **0.48 ± 0.04 → 0.51 ± 0.03 mm** for up to 8 % bad pixels (a requested probability: the eight fixed maps hold 7.1 % on average, 5–9 % per map —
+  three above 8 %; hot pixels at 5× the mean; N = 64); unrepaired, it
   reaches 1.15 ± 0.12 mm at 8 %.
 - **Limits.** Conditional on the study's eight fixed defect maps (seeds 200–207); the outer seeds do not draw new
   maps.
@@ -1052,8 +1097,9 @@ Geometries used below:
 
 - **Shows.** The shadow's magnification depends on distance, so refocusing estimates it: S = 40 → 39.0, 100 → 97.4,
   150 → 140.0, 200 → 214.0 mm (seed spread ≤ 0.12 mm, N = 64). The focus curve's half-height width grows from 50 mm
-  at 40 mm to 240 mm at 150 and 200 mm — there it fills the 20–260 mm search window, so 240 mm is a censored lower
-  bound, not a resolved width. With noise the near field converges to sub-mm (on axis, 3000 counts: 0.33 ± 0.05 mm),
+  at 40 mm until, at 150 and 200 mm, the region above half height runs into the far end of the 20–260 mm search window
+  (≥ 135 mm, a censored lower bound, not a resolved width; the earlier 240 mm also counted an isolated sample at
+  20 mm, below half height in between). With noise the near field converges to sub-mm (on axis, 3000 counts: 0.33 ± 0.05 mm),
   the far field floors at ~10 mm (10.2 ± 0.2 mm at S = 150 mm). Lateral position stays at ~mm while depth is
   uncertain. On the viewer's sharp optics (rank 13, 0.7 mm cell — an 18 mm mosaic —, D = 80 mm, 30 × 30 × 0.6 mm)
   the depth width grows about as **z^1.74** (an empirical power fit over six distances, 150–1400 mm; 1.743 ± 0.001,
@@ -1063,7 +1109,7 @@ Geometries used below:
   viewer's list-mode path at those optics (500 µCi, 60 s, source at 300 / 500 / 700 mm, 0 / 15 / 30 mrad; medians over
   32 seeds) the sharpest plane of a manual 150–950 mm scan is biased by +60 / +80 mm on axis at 300 / 500 mm, between
   +60 and −40 mm at 15–30 mrad, and by −120 to −140 mm at 700 mm off axis; the current focus-sweep service — a
-  different estimator — by +51 / +69 mm on axis and −24 to −44 mm at 15–30 mrad, with its far edge censored at
+  different estimator — by +51 / +69 mm on axis, +51 mm at 300 mm / 15 mrad and −24 to −44 mm in the other 15–30 mrad cells, with its far edge censored at
   700 mm in 20–32 / 32 seeds (a lower bound only) and more than one mode in every curve (32 / 32). The cause is the
   focus score itself — a heuristic on a decode that does not model pixel area and slab transmission; a forward
   likelihood with a known bearing reduces the bias to a few mm, but no unbiased estimator without a known bearing
@@ -1080,6 +1126,7 @@ Numbers above are from the current engine. Changes that moved earlier results:
 
 | Date | Change | Effect on the evidence |
 |---|---|---|
+| 2026-12-30 | Measurement-code audit of every evidence family on three axes — instrument, a test that catches a broken one, the quoted number reproduced from the committed outputs (D-60) | Six numbers or attributions did not hold and are corrected (EV-03 bound, EV-23 correction limit, EV-33 width, EV-34 pull bounds; EV-13 and the EV-36 readout-preset qualification rest on defective instruments and are re-measured or restated); wordings and scopes corrected in the table below. The committed summaries were internally consistent |
 | 2026-10-04 | Absolute ambient field added: a terrestrial K / U / Th spectrum from a soil / air transport generator (UNSCEAR 2000 kerma ratios 1.014 / 0.997 / 1.023, accepted within ±3 % as a model comparison), given as photon H*(10), bounded by a bare-crystal and a front-only geometry; a calibrated, background-aware search statistic for the trust gate (EV-34). The relative (BSR) background studies and every path with the field off are unchanged | No ideal value moved: the quoted ideal values stay as best-case bounds. New: EV-34; an "Under the absolute ambient field" item in EV-01, EV-02, EV-07, EV-09, EV-12 and EV-15 and the measured column of §1, each with this pipeline's own ideal beside it (its homogeneous crystal gives ideals that differ from the legacy ones, e.g. EV-02 0.5–1° narrower). EV-15 was re-measured at absolute activities because its recipe has no live time; its new R = 1.134 (total-deposit windows) is not comparable with R = 3.99 (per-pixel window). PR-SENS-02's gate became a measured significance gate |
 | 2026-10-02 | Every MC quote re-measured over a seed ensemble (32–128 outer seeds per family, same engine) instead of one realisation at seed 12345; the author decided each changed interpretation with its measured basis (D-19, D-39, D-40) | All MC entries now quote mean ± SD, median [quartiles] or k / N (§1). Moved values and withdrawn statements are listed in the table below, with the reason. The row below this one ("no entry moved beyond its seed spread") compared two generators at five to twenty seeds; the larger ensembles show that several single-seed quotes sat at the edge of their spread or outside it. |
 | 2026-10-02 | Random-number generator replaced: xoshiro256** seeded by SplitMix64 instead of the seeded legacy `System.Random`, whose streams were affine in the seed (nearby seeds gave shifted copies of one stream); Studio's per-event energy smear keyed by (seed, index); the studies' Poisson realisations drawn from their own stream instead of restarting the mean-map transport stream | **No entry moved beyond its seed spread**: every MC reproduce command above was run with both generators at five seeds (twenty where a difference was flagged); the transport itself is unchanged at 0.01–0.1 %. The figures quoted above are single-seed realisations (seed 12345); the commands now print different digits within those spreads (e.g. EV-14 per-pixel RMS 5.65 → 5.42 mm, EV-01 reference-geometry sweep 282 / 148 → 273 / 144, EV-15 mixed-field R 3.97 → 4.08). Only an unquoted curve moved: the shield study's RMS at its background knee (Co-60, 8 mm W) rose from a median 0.79 to 0.96 mm over 20 seeds — `samples/shield.png` is regenerated; EV-25's thicknesses keep their seed distributions. |
@@ -1089,6 +1136,24 @@ Numbers above are from the current engine. Changes that moved earlier results:
 | 2026-10-01 | Ir-192 added; tungsten μ(E) points at 200–600 keV | EV-20; earlier lines unchanged |
 | 2026-10-01 | Field-distance FOV study and dose model added | EV-02, EV-23 replace the estimates the PRS carried before (usable field ±5°, dose "not modelled") |
 | 2026-07 | Tent sub-cell interpolation made the pipeline default | lowered localisation floors (EV-08, EV-09) |
+
+**Measurement-code audit (2026-12-30): what changed and why.** Old = the wording before the audit; new = the entry
+above. Wordings that only gained a qualifier are listed with it.
+
+| Entry | Old | New | Reason |
+|---|---|---|---|
+| EV-03 | 2 mm cells, rank ≥ 13, D 20–80 mm: "at most 0.29 usable"; ±21.6 mm | at most 0.34 (rank 13 / D 25 mm, the full scan's single run; ≤ 0.30 in the 32-seed repeat); ±21.6 mm is area-equivalent | the repeat sampled only D 20 / 30 / 40 / 60 / 80 mm |
+| EV-04 | 2–4 mm "localise nothing at the field edge" | usable radius 0 (32 / 32) | the study records the consecutive usable radius, never the edge outcome |
+| EV-23, PR-SENS-05, LIM-02, Overview | live-time correction holds to ~150 mSv/h | ~130 mSv/h (live fraction 10⁻³ at 129 mSv/h; 0.29 of truth at 150); the indication itself is not simulated | the crossing follows from the measured 53 660 counts/s per mSv/h |
+| EV-33 | half-height width 240 mm at 150 / 200 mm | the above-half region reaches the window's far end (≥ 135 mm, censored); viewer service +51 mm at 300 mm / 15 mrad | the 240 mm joined an isolated near-end sample to the main region |
+| EV-34 | excess pull ≤ 0.73 mm in the 662 keV window / front-only, ≤ 0.1 mm at B/S < 0.1; floor below B/S ≈ 0.5; "the search statistic is not pulled" | up to 3.11 mm (≤ 0.73 only where the ideal pull is < 1 mm); the hand-held edge grows from B/S 0.39; the statistic finds the source, its signed pull is not recorded | the bounds came from a population restricted to ideal pull < 1 mm without saying so; the gate records booleans only |
+| EV-02, PR-IMG-08, LIM-01 | "past ~14° nothing gives the direction"; ambient: "at most one 0.5° step", "flag works at every level" | along x; on the diagonal the side cue holds to 18.5–19°, the ambient field costs two steps and the flag at 60 s | only +x and the diagonal were sampled; the diagonal rows already showed it |
+| EV-15, PR-NRG-04, LIM-08 | "equal-photon-budget demonstration"; "co-located `mixediso`"; R = 0.469 for the co-located recovery; raw gate 92–100 % | one budget per emission line (~38 % at equal total photons); the separated `mixediso` scene; R is the separated scene's, co-located R not recorded; 76–100 % | read from `ComptonStudy`, `IsotopeCommands` and the validation output |
+| EV-16, PR-NRG-01 | the 122 keV line "unhurt" | +0.4 percentage points (worse in 32 / 32 paired seeds), a fixed-window statistic; the requirement's allowance is open | the entry's own numbers |
+| EV-17 | 125 MSPS; shapers "electronic noise only"; 42 / 69 / 71 % of events | the studies sample at 100 MSPS; ADC noise on, floating-point CR-RC⁴ and cusp; of selected ≥ 620 keV photopeak events | read from the study scripts |
+| EV-18 | "uniform" baseline; 18.4 % FWHM | the 30 % resolution spread stays; a fixed-window width | read from the CLI and the RTL study |
+| EV-08, EV-09, EV-11, EV-01, EV-07, EV-12, EV-32, EV-35, EV-36 | quantisation law; 0.25 mm floor; 1 : 4 / 1 : 1 / 1.4-point statements; "never within 3 mm", "0.4 positions"; 99 / 128; gradient "toward its strong side"; "8 %"; RMS definition and iterations; seed independence, 36 % attribution, rule fixed before data | as stated in each entry | each wording was wider than its measurement |
+| EV-13 | DOI shift at 9 mm 0.093 / 0.299 mm (5 / 30 mm crystal), below the grid step | 0.159 / 0.54 mm, above one grid step (0.39 mm) between 10 and 20 mm of crystal | the study's deposit truncated toward zero, so out-of-array deposits entered pixel 0; re-measured over 64 seeds |
 
 **Seed-ensemble refresh (2026-10-02): what moved and why.** Old = the single-realisation quote; new = the ensemble
 quote above. Values that stayed within rounding are not listed.

@@ -73,7 +73,7 @@ on cost, the software-only path:
 
 1. *Usable field from non-cyclic decoding:* **±6–7.5° along the axes** without background (7.0° at 1 m and 7.5° at 5 m with 5000 on-axis counts; 6.0° / 7.0° with 500), the same at 1 m and 5 m; ±5–6.5° with background equal to the signal; on the diagonal at low counts with background it is worse
    than cyclic decoding *(MC, EV-02)*. A usable-field claim needs a count level and a direction. Under a natural
-   terrestrial field (0.05–0.20 µSv/h, EV-02 / EV-34) the 662 keV window keeps it within one 0.5° step of its ideal;
+   terrestrial field (0.05–0.20 µSv/h, EV-02 / EV-34) the 662 keV window keeps it within one 0.5° step of its ideal along x (two steps on the 1 m diagonal at low counts);
    counting every deposit with an unshielded crystal, a source giving 500 counts on axis loses most of it (non-cyclic
    0–4° at 60 s along x).
 2. *Option G — out-of-field cue:* the flood centroid tells the user which way to turn and flags the wrong in-field
@@ -113,7 +113,7 @@ unchanged (EV-12). PR-IMG-08 stays dependent on PR-IMG-01; LIM-01 option G inher
 ## LIM-08 — Spatial isotope separation is limited
 
 **What the user sees.** With a strong Co-60 source in the scene, a weaker Cs-137 source is lost in the 662 keV
-image once Co-60 is about **4× stronger** (holds at 2× in 126 / 128 seeds); in an equal-photon-budget demonstration Co-60 downscatter
+image once Co-60 is about **4× stronger** (holds at 2× in 126 / 128 seeds); with one photon budget per emission line (about equal decays) Co-60 downscatter
 makes up ~55 % of the 662 keV window in 1 mm GAGG pixels *(MC, EV-15)*.
 
 **What still works.** Per-pixel Compton stripping recovers the co-located Cs-137 count (0–1 % error with an oracle ratio, EV-15) —
@@ -126,7 +126,7 @@ noise: at 10 µSv/h of Co-60 at the head the smallest detectable Cs-137 source i
 and locating it needs 5–7 × the counts of detecting it. The stripping reference is a side window above the Cs-137
 peak (D-43), because a Co-60 photopeak reference makes the ratio swing ~13 % per 1 % gain error; even so the gain must
 stay within ≈ ±1.6 % (60 s) / ±0.7 % (300 s) at 10 µSv/h, or false Cs-137 detections rise above 10 % (LIM-03). Without
-stripping, the 662 keV image reports Co-60 itself as a trusted Cs-137 source in 92–100 % of acquisitions at 10 µSv/h.
+stripping, the 662 keV image reports Co-60 itself as a trusted Cs-137 source in 76–100 % of acquisitions at 10 µSv/h.
 
 | Option | Cost |
 |---|---|
@@ -214,7 +214,7 @@ High-res 661.7 keV needs a streamed 64 k flood (≈ 45 min, ≈ 6 GiB, one worke
 **Accepted (author, 2026-10-01):** at fields high enough to saturate the front end, the user's alarming personal
 dosimeter sends them back before imaging matters. What remains required is that the **dose-rate reading never
 under-reads**: over-range indication or continuous alarm from 10 mSv/h to 1 Sv/h (NSS-1 §6.4.8; PR-SENS-05). The
-simulation shows how: live-time correction holds the reading to ~150 mSv/h, and beyond that the live fraction itself
+simulation shows how: live-time correction holds the reading to ~130 mSv/h, and beyond that the live fraction itself
 is the over-range signature *(MC, EV-23)*. The options below are kept for reference.
 
 **What the user sees.** Near a strong source — around 10 mSv/h at the device, 0.3–1 Mcps detected *(AN)* — the

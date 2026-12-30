@@ -100,6 +100,9 @@ assignment, and verdicts on unfamiliar code are where mistakes happen.
 - **Memory.** State the peak when asking for a slot; once a run has a first measured peak, count it as *measured + 1 GB*.
   If free memory falls below the floor while running, stop between stages and say so — sessions that start together grow
   together, so free memory at the start is not enough. The floor is the author's and lives in machine-local memory.
+- **Load balancing across projects.** When another project's orchestrator session owns load balancing on the machine
+  (machine-local memory says which), G-CAM asks it for a slot before a heavy run and follows its pause / stop / restart
+  requests at the next unit boundary (author, 2026-12-30); this covers scheduling only.
 - **The desktop is one.** A desktop run needs the author's go each time and is announced, with start and end times, to
   every session that shares this machine — also sessions of other projects; when such a session announces an audit,
   pause every build, test and worker until it reports the end. Report overlaps truthfully, with times and locations.

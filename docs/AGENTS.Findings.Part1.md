@@ -352,7 +352,7 @@ high-focus region of the assumed-S scan estimates the depth (light-field-style r
   the decoder to model the channel.
 - **Near field accurate, far field degrades** (`depth_estimation.png`): S 40→39, 60→60, 100→97,
   150→140, 200→214 mm (error grows −1→+14 mm), and the focus-curve width (depth resolution) grows from
-  ~50 mm at S=40 to ~240 mm at S≥150. The **scaling intuition** is dM/dS = −D/S² (a near source's
+  ~50 mm at S=40 to ~240 mm at S≥150 *(corrected 2026-12-30, theme 72: ≥ 135 mm connected and censored; 240 joined an isolated sample)*. The **scaling intuition** is dM/dS = −D/S² (a near source's
   magnification changes fast with distance, a far one's barely) — the actual resolution also depends on
   cell pitch, detector footprint, sampling, and statistics.
 - Caveat: measured on the high-statistics mean flood map (bias-limited); with Poisson noise the broad
@@ -741,7 +741,7 @@ Poisson pile-up. End-to-end loop: MC physics → event stream → ADC waveform �
   reading each event's flat top recovers deposited energy. The MC stream exposed a real effect a single
   synthetic pulse never shows — the **Q8-quantized pole-zero constant** (M_Q8=1156/256=4.5156 vs exact 4.5167)
   leaves a tiny residual per pulse, so over a 1500-event train the shaper **baseline WALKS by ~−47 000 ADC**
-  (monotone). The fix is what real trapezoidal DAQs do — **baseline restoration**: read the flat top RELATIVE
+  (monotone) *(corrected 2026-12-30, theme 72: the retained fixture gives −42 050 ADC, and it comes from cumulative right-shift rounding, not the pole-zero approximation alone)*. The fix is what real trapezoidal DAQs do — **baseline restoration**: read the flat top RELATIVE
   to the local pre-ramp level, which rejects the slow walk and isolates genuine pile-up. Recovery then degrades
   cleanly with rate: **±5 % recovery 92 % → 78 % → 44 %** at **100 / 500 / 2000 kcps** (pile-up fraction
   11 % → 40 % → 89 %); the recovered spectrum's 662 photopeak shrinks and a sum tail grows past 662 as rate climbs.
@@ -880,7 +880,7 @@ nothing to fight (its whole purpose is to maximize SNR against a noise floor). M
   is the realistic part (it suppresses the VISIBLE peak — τ_rise=1 → peak ≈ 53 % of the tail amplitude). **τ_rise
   is bounded BELOW by the ADC/Nyquist limit** (`tau_rise_study.py`): a rise faster than ~0.6 samples has a signal
   bandwidth above the 62.5 MHz Nyquist (at 125 MSPS) and ALIASES — the FPGA can't faithfully sample it — so
-  τ_rise=1 (BW ~39 MHz, ~3 samples on the rising edge) is the fastest realistic value; a real anti-alias filter
+  τ_rise=1 (BW ~39 MHz, ~3 samples on the rising edge) is the fastest realistic value *(corrected 2026-12-30, theme 72: the study measures peak, walk and width only — the 0.6-sample / 39 MHz boundary is asserted, not measured; the event-stream studies sample at 100 MSPS)*; a real anti-alias filter
   enforces this floor. **Correction of an earlier claim**: τ_rise does NOT change the baseline walk — the walk
   (~-150000 ADC over the stream vs ~-47000 for the theme-29 setup) comes from the pole-zero on the exponential
   TAIL and is flat across τ_rise (and independent of bit depth / clipping); measured, not the rise term.
@@ -907,7 +907,7 @@ nothing to fight (its whole purpose is to maximize SNR against a noise floor). M
   the highest line reaches near FS), and the ADC's OWN input-referred noise from ENOB (SNR = 6.02·ENOB+1.76,
   noise_codes = FS_rms/10^{SNR/20}) added in **quadrature** with the analog/preamp noise. Presets: **AD9648**
   (14-bit/125 MSPS, default), **AD9268** (16-bit), **AD9235** (12-bit). With AD9648 + fullScaleKeV 2000, the
-  662 line sits at **33 % FS** (~12 effective bits) and the ADC's own noise is only **~1.3 codes RMS** (≪ the
+  662 line sits at **33 % FS** (~12 effective bits *(corrected 2026-12-30, theme 72: that is the pulse coefficient; the sampled peak is 0.535 × it, ~18 % FS)*) and the ADC's own noise is only **~1.3 codes RMS** (≪ the
   ~12 codes analog floor) — so the part choice barely moves the energy resolution (6.41 % vs 6.40 %), which is
   exactly right: in a well-set-up system the analog chain, not the ADC, sets resolution. `montecarlo eventstream`
   + `python adc_study.py` → `rtl/adc.png` shows the waveform titled with the active part. **Codex-verified** (ENOB

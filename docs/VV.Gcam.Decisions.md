@@ -7,7 +7,7 @@ where it was said in Korean), what was rejected, and where it landed. Physics re
 evidence, in [VV.Gcam.Evidence](VV.Gcam.Evidence.md).
 
 **At a glance**
-- 59 decisions (D-01 … D-59), taken with the author on 2026-10-01, 2026-10-02, 2026-10-06, 2026-10-07, 2026-10-14 and 2026-12-12, each with the
+- 60 decisions (D-01 … D-60), taken with the author on 2026-10-01, 2026-10-02, 2026-10-06, 2026-10-07, 2026-10-14, 2026-12-12 and 2026-12-30, each with the
   author's own words or a note that none was given.
 - The ones that shape the product most: non-cyclic decoding instead of mask rotation (D-17, D-19), no built-in
   radioactive source (D-18), dose rate required at NSS-1 range (D-21), the software path for the narrow field of
@@ -140,8 +140,15 @@ critical한 부분이니, 명확하게 기록해두는 게 좋겠어."
 |---|---|---|---|---|
 | D-59 | **The GCAM Studio software records follow the structure of IEC/IEEE 60880:2026** (nuclear, category A software) instead of IEC 62304 (medical device software); **no category is assigned and no compliance is claimed**. Clause numbers live in one map, the project plans and deviations in one new document. The repository becomes `Gamma-Imager-Simulator`; the names Gcam and GCAM Studio stay | "리포 이름과 IEC 62304의 내용을 IEC 60880 기준으로 바꿀꺼야"; no reason stated. Edition, name, GCAM Studio only ("셋 다 수용") and the form of the records ("수용. 진행해") accepted as proposed | IEC 60880:2006, which the 2026 edition replaces; the standard's number in the repository name, which would read as a certification; extending the records to the engine. The standard was not bought: only its free preview was read | [VV.Studio §1](VV.Studio.md#clause-map), [VV.Studio.Plan](VV.Studio.Plan.md), [SRS](VV.Studio.SRS.md), [SDS](VV.Studio.SDS.md) |
 
+## 2026-12-30
+
+| ID | Decision | Reason (author) | Rejected | Lands in |
+|---|---|---|---|---|
+| D-60 | **Every evidence family's measurement code is audited on three axes** (is the instrument right, does a test catch a broken one, does the quoted number reproduce from the outputs), by an independent reviewer per family group; the findings are judged and corrected in this order: the document numbers and wordings, the DOI instrument with a re-measurement, the evidence pipeline, the missing known-answer tests; the readout-preset re-qualification is costed before it is decided | asked whether the harness had been verified ("코드 리뷰잉, 하네스 검증도 마쳤나?"), chose the full audit ("B로 진행해") with a stronger reviewer ("Astra xhigh로 진행해"), then the recommended order ("추천 순서대로 진행"); no further reason given | a scoped audit of the headline families only; no audit until a family is reopened | [Evidence](VV.Gcam.Evidence.md) §9 (2026-12-30 rows), EV-01 … EV-04, EV-07 … EV-09, EV-11, EV-12, EV-15 … EV-18, EV-23, EV-32 … EV-36; PR-NRG-01, PR-NRG-04, PR-IMG-08, PR-SENS-05; LIM-01, LIM-08 |
+
 ## Still open (not yet decided)
 
 | Item | Where |
 |---|---|
+| The allowance in PR-NRG-01's "without degrading the 122 keV line" (measured +0.4 percentage points, D-60) | PRS PR-NRG-01, EV-16 |
 | Current text of 원자력안전법 and the meter-calibration rules (2016 consolidated text used) | PRS §6, PR-REG-02 |

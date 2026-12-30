@@ -6,7 +6,7 @@ This file carries the **cross-session context that isn't otherwise in the repo**
 survives moving to another computer. It is git-tracked and **auto-loaded by Claude Code on
 any clone** (the machine-local auto-memory under `~/.claude/…/memory/` does NOT travel).
 Architecture + build/run is in `@AGENTS.md` above; per-theme quantitative results are in
-`docs/AGENTS.Findings.md` (themes 1–71). Keep answers to the author in **Korean**.
+`docs/AGENTS.Findings.md` (themes 1–72). Keep answers to the author in **Korean**.
 
 ## What this is
 **Gcam** — a personal C#/.NET 9 Monte Carlo simulator for **coded-aperture gamma-source
@@ -37,7 +37,7 @@ cocotb RTL front-end path.
   an **energy-window** issue, not a position issue.
 - **Requirement set (2026-10-01, design-only)** — `docs/VV.Gcam.{Overview,URS,PRS,Evidence,Limitations,Decisions}.md`
   (+ `VV.Studio.{SRS,SDS,Plan}` for the viewer, structured after IEC/IEEE 60880:2026 since D-59). Author decisions with reasons are logged in
-  `VV.Gcam.Decisions.md` (D-01…D-59); headlines:
+  `VV.Gcam.Decisions.md` (D-01…D-60); headlines:
   - The product is a **scintillator coded-aperture camera**: compare only with same-class imagers (iPIX),
     never with Compton / HPGe cameras (Polaris-H, GeGI). Use conditions **relaxed to iPIX level**
     (−10…+45 °C, 93 % RH, IP65, 60 cm drop, ≤ 2.5 kg).
@@ -86,7 +86,9 @@ copy it here, it goes stale. Only what the Todo does not hold:
   names embed it): docs- or test-only commits keep the deployment fingerprint when built in the same checkout. Earlier records (procedure v3.3 / v3.4, HUM-xx acts; G1 basis `probe-20261016-03`) replay unchanged.
   `GCAM_UI_CACHE=1` reuses an unchanged desktop case's latest pass (`[cache-reused]` skip; collections never reuse).
 - Other automation sessions share this PC's desktop: announce G-CAM desktop runs and heavy batches with start / end times,
-  and pause when they announce an audit run.
+  and pause when they announce an audit run. **Load balancing on this PC belongs to the other project's orchestrator
+  session** (author, 2026-12-30: ask it for a slot before a heavy run, start CPU runs at BelowNormal, and comply with its
+  pause / stop / restart requests — scheduling only, never code, settings or approvals); its name is in machine-local memory.
 - TODO-25 (depth likelihood) closed 2026-10-08 after a current-tree screening (Findings 62); its gate validation (≈ 190 h,
   resumable per condition) is parked in the Backlog; probe, recipes and summary in `samples/evidence/depthlik/`.
 - Codex conversations, worktrees (`C:\gw\…`) and probe outputs (`%TEMP%\gcam-*`) are machine-local: start new

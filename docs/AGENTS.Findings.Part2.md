@@ -413,7 +413,7 @@ generation, so **DCR keeps climbing with temperature even under a comp loop**.
 
 ## 50. Depth-of-interaction (DOI) parallax in reconstruction — `DoiParallaxStudy` / `montecarlo doi`
 
-> **Seed ensemble 2026-10-02 — [theme 63](#63-evidence-quoted-over-seed-ensembles--samplesevidence-2026-10-02).** At 9 mm off axis: 0.093 ± 0.002 mm (5 mm crystal), 0.299 ± 0.001 mm (30 mm); on axis |shift| < 0.01 mm (N = 64).
+> **Seed ensemble 2026-10-02 — [theme 63](#63-evidence-quoted-over-seed-ensembles--samplesevidence-2026-10-02).** At 9 mm off axis: 0.093 ± 0.002 mm (5 mm crystal), 0.299 ± 0.001 mm (30 mm) *(corrected 2026-12-30, theme 72: with the pixel boundary fixed, 0.159 / 0.301 / 0.540 / 0.539 mm at 5 / 10 / 20 / 30 mm — above the 0.39 mm grid step between 10 and 20 mm)*; on axis |shift| < 0.01 mm (N = 64).
 Physics-realism-audit item F (decoder vs detector response): the decoder back-projects the pixel-CENTRE front-face
 crossing, but a gamma interacts at a random DEPTH in the crystal. For an OBLIQUE (off-axis) ray the scintillation
 centroid the detector reads is displaced from the front face by depth·tan(incidence) — a parallax the centre-back-
@@ -661,7 +661,7 @@ works for this head.
 | 662 keV at 0 / 2.5 / 5 / 10 / 20 / 45° | 0.91 / 0.82 / 0.66 / 0.40 / 0.22 / 0.08 |
 | 60 keV at 0 / 2.5 / 5 / 10 / 20° | 1.07 / 0.79 / 0.44 / 0.11 / 0.00 |
 | Cs-137 at 1 mSv/h / 10 mSv/h / 100 mSv/h, raw | 0.86 / 0.53 / 0.004 |
-| same, live-time corrected | 0.90 / 0.90 / 0.90; fails past ~150 mSv/h (live fraction < 10⁻³) |
+| same, live-time corrected | 0.90 / 0.90 / 0.90; fails past ~150 mSv/h (live fraction < 10⁻³) *(corrected 2026-12-30, theme 72: ~130 mSv/h)* |
 
 - **Frontal dose works.** One G(E) keeps every energy and every reference source within ±13 % — well inside ±50 %.
   Counts per µSv (frontal): Am-241 2.0 M, Co-57 1.38 M, Ir-192 343 k, Cs-137 193 k, Co-60 104 k.
@@ -673,7 +673,7 @@ works for this head.
   side-looking crystal) is a design decision for the VV owner, not taken here.
 - **Over-range.** A paralyzable front end under-reads from ~1 mSv/h (−5 %) and reads 0.53 of the dose at 10 mSv/h —
   inside ±50 % only because the fit error happens to be small. Live-time correction (recorded / live fraction)
-  restores the reading up to ~150 mSv/h; past that the live fraction falls below what a live-time clock can resolve
+  restores the reading up to ~150 mSv/h *(corrected 2026-12-30, theme 72: ~130)*; past that the live fraction falls below what a live-time clock can resolve
   and the reading collapses to zero. The live fraction itself keeps falling monotonically, so it is the over-range
   signature: show "over range" when it drops below ~10⁻³ instead of a number. With that, PR-SENS-05's "no
   under-reading from 10 mSv/h to 1 Sv/h" is met by the indication, not by the reading.
@@ -853,9 +853,9 @@ common random numbers (no template library), exact expected mask transmission, t
 window; intensity and flat background profiled; parameters bearing + v = 1/(z − D); no step uses the truth.
 
 - **60 s, default Cs-137 500 µCi, all events (12 seeds, 0 / 30 mrad):** spread 0.7 / 3.0–3.4 / 4.9–5.1 / 16–20 mm at
-  300 / 500 / 700 / 1000 mm; mean error at most 0.64 × the spread (Studio's sharpest plane on the same floods: +51 / −19,
+  300 / 500 / 700 / 1000 mm; mean error at most 0.64 × the spread *(corrected 2026-12-30, theme 72: 0.91 at 300 mm / 30 mrad, all events)* (Studio's sharpest plane on the same floods: +51 / −19,
   +69 / −40, −70 / −131 mm, and seed SD up to 350 mm at 1 m). Wrong maxima 0 / 190 at 60 s.
-- Coverage of 68 / 95 % likelihood-ratio intervals 0.633 / 0.934 at 60 s; at 300 mm with ~46,000 counts the model budget
+- Coverage of 68 / 95 % likelihood-ratio intervals 0.633 / 0.934 at 60 s *(corrected 2026-12-30, theme 72: excluding the 300 mm all-events fits; all fits 0.595 / 0.889)*; at 300 mm with ~46,000 counts the model budget
   (0.9M histories) under-covers — the budget must scale with the data's counts.
 - Template-interpolation error measured without MC noise: ≤ 0.45 mm at 20 mm nodes; theme 57's library offsets were
   template noise. Cost: 70–130 s per channel single-threaded per flood — a background job, not a live update.
@@ -866,7 +866,7 @@ window; intensity and flat background profiled; parameters bearing + v = 1/(z �
   The 2026-10-02 numbers predate the xoshiro256** generator; re-measured on the current tree with 32 fresh seeds per
   condition (1024 fits, 0.9M-history model, search v3; `samples/evidence/depthlik/results/screen-v1-summary.md`):
   spread (all events, 60 s) 0.63–0.68 / 2.3–2.7 / 5.1–7.9 / 17–21 mm at 300 / 500 / 700 / 1000 mm; **wrong maxima
-  7 / 1024**, all in the 662 keV window channel at 500–1000 mm (6 of them at 10 s); nominal 68 / 95 % intervals cover
+  7 / 1024**, all in the 662 keV window channel at 500–1000 mm (6 of them at 10 s *(corrected 2026-12-30, theme 72: 5 at 10 s, 2 at 60 s)*); nominal 68 / 95 % intervals cover
   669 / 1024 and 946 / 1024. Two findings block a gate verdict: the approximate profiles give **negative likelihood
   ratios in 249 / 1024 fits**, so the intervals are not certified; and at the highest counts (300 mm, 60 s, ≈ 45,000
   counts) the 0.9M budget biases the estimate by ±0.4 mm (3–4 SE) and the 95 % interval covers only 24–25 / 32 —
@@ -891,7 +891,7 @@ D-39, D-40 in `VV.Gcam.Decisions`).
   from ~250 (ER-4; EV-07, theme 9); rank 11 "≥ 90 %" → passes in 31 / 32, PAPER's ~7× → ~2.5× (ER-5); 16 × 16
   "halves" → about a third (ER-6); shield picks as frequencies, Co-60 25 mm 6.8 kg (83 / 128) or 30 mm 9.8 kg (45),
   "not carriable" against PR-PHY-01, no 6 → 8 mm increment (ER-7; EV-25, theme 22); cascade slope → pooled Poisson fit
-  (ER-8, below); depth range < 0.15 m (clamp), 240 mm width censored, z^1.74 empirical, two viewer estimators
+  (ER-8, below); depth range < 0.15 m (clamp), 240 mm width censored *(corrected 2026-12-30, theme 72: ≥ 135 mm, the 240 joined an isolated sample)*, z^1.74 empirical, two viewer estimators
   separated (ER-9; EV-33); front end 6.16 ± 0.25 %, the 1.70 % proxy not called electronic noise (ER-10; EV-17);
   Co × 2 spatial limit holds in 126 / 128 (ER-11; EV-15); crystal-gap 9 / 13 / 20 / 69 / 45 % unverified, replaced by
   a labelled experiment 1 / 1.59 / 2.52 / 6.60 / 5.33 relative to zero gap (ER-12; PAPER §4, theme 35).
@@ -972,7 +972,7 @@ EV-01 / 02 / 07 / 09 / 12 / 15.
   element, lab centre: ideal 100, front-only 100, bare open 250 / 250 / 500 (10 s) and 500 / 500 / 1000 (60 s) at
   0.05 / 0.10 / 0.20 µSv/h, bare 662 keV 100 (10 s) and 100 / 250 / 250 (60 s); hand-held centre: 250 ideal, bare open
   500 (10 s) and 1000 / 1000 / > 1000 (60 s). **A significance gate, not a count gate:** in the bare open window S grows
-  roughly as √B (lab 250 → 500 → 1000 for B ≈ 160 → 490–980 → 1950). Of 448 gate entries 438 equal turn 7's; the 1 m
+  roughly as √B (lab 250 → 500 → 1000 for B ≈ 160 → 490–980 → 1950). Of 448 gate entries 438 equal turn 7's *(corrected 2026-12-30, theme 72: 406 of 416 measured entries — 32 were absent ideal trust fields)*; the 1 m
   3° source is marginal (edge of the optics, seed-clustered).
 - **What it changes (turns 8–9).** EV-01 at the scenarios' 1 MBq × 1 s (N = 64): the count budget dominates (lab
   non-cyclic 180.4 ± 1.5 of 625 ideal vs 278 noiseless), the field costs −10 / −19 / −36 % bare open, ≤ 1.6 % in the
@@ -989,7 +989,7 @@ EV-01 / 02 / 07 / 09 / 12 / 15.
   the cross-correlation pull is a switch: ideal floor below B/S ≈ 0.5, jumps between ≈ 0.6 and 1.3, saturation above
   ≈ 2 at ~8 mm lab (2.9°), ~9 mm hand-held (3.4°), ~19 mm at 1 m (1.1°), ~40–50 mm at 5 m (0.5°) — the decoder's answer
   for the non-flat bare background (edge / centre 2.7 lab, 3.3 hand-held; noiseless answer (0.8 ± 1.4, −8.8 ± 0.2) mm lab,
-  saturated acquisitions at (0.9, −8.2)). Excess ≤ 0.73 mm in the 662 keV window and front-only. MLEM without a
+  saturated acquisitions at (0.9, −8.2)). Excess ≤ 0.73 mm in the 662 keV window and front-only *(corrected 2026-12-30, theme 72: only where the ideal pull is < 1 mm; up to 3.11 mm over all such conditions)*. MLEM without a
   background term is pulled more slowly (hand-held edge within-3-mm 0.960 → 0.805 vs 0.772 → 0.184) but is worse at
   80 counts even ideal. Baseline in `ambient-baseline-v1-turn8-bias.json`; fix (background-shape-aware decoding,
   MLEM's b_i term the natural candidate) is TODO-33, not done here.
@@ -1267,3 +1267,26 @@ TODO-47 — [PLAN.Studio.ReadoutCompare](archive/PLAN.Studio.ReadoutCompare.md) 
 - **Not here:** a multi-seed F or gross-error share inside Studio; the never-dominant inputs as a conversion-loss
   estimate; the Anger FWHM; Compare in the report export.
 
+## 72. Measurement-code audit of every evidence family (TODO-56, 2026-12-30)
+
+TODO-56 — [PLAN.Evidence.MeasurementAudit](PLAN.Evidence.MeasurementAudit.md) (the judged findings per group, the
+ledger, the follow-ups); rules: [AGENTS.Conventions.Measurement](AGENTS.Conventions.Measurement.md) §3; decision D-60.
+
+- **What.** The code behind every MC and RTL number in the evidence register — studies, CLI, evidence probes, the seed
+  driver and aggregators, the RTL studies, the test oracles — audited in eight groups by Codex (`gpt-6.3-astra`, xhigh,
+  one conversation per group, mutations in audit-only worktrees, nothing committed), each finding reopened and judged
+  by the planner.
+- **Result.** 127 findings: 6 FATAL, 66 MAJOR, 55 MINOR (several repeat across groups); none refuted; nine auditor
+  grades lowered where a label or scope was wrong but the number right. 199 mutations: 94 killed, 105 survived. The
+  committed summaries are internally consistent (21,877 cross-file checks, 0 mismatches); the mismatches are between
+  documents and outputs.
+- **FATAL.** Two instruments are defective — the DOI study's deposit truncates toward zero, so out-of-array deposits
+  enter pixel 0 (theme 50, EV-13; fixed with a red-before boundary test and re-measured over 64 seeds: at 9 mm off axis
+  0.159 / 0.301 / 0.540 / 0.539 mm for 5 / 10 / 20 / 30 mm of crystal, above the 0.39 mm grid step between 10 and 20 mm); the readout-preset probes drop the outer seed when deriving integer seeds, so every
+  seed shares the optical table and the calibration / held-out transports (theme 69, EV-36). Four document numbers were
+  wrong — the EV-03 scan bound (0.29 → 0.34), the EV-23 live-time limit (~150 → ~130 mSv/h), the EV-33 width (240 →
+  ≥ 135 mm, censored), the EV-34 pull bounds (0.73 / 0.1 mm held only where the ideal pull is < 1 mm).
+- **Corrections.** Every changed wording is listed in the evidence register's model history (2026-12-30 table) and
+  marked in place here (*corrected 2026-12-30, theme 72*). Headline conclusions stand: non-cyclic decoding, the rank-11
+  pick, 10 mm tungsten, the separate dose counter (D-37), PR-SENS-02, the Cs-under-Co cost.
+- **Not here.** The evidence-pipeline fixes and the missing known-answer tests are follow-ups of TODO-56 (its plan).
