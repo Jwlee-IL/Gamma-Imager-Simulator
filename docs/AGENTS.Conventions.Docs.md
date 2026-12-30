@@ -36,6 +36,32 @@ Rules:
 `AGENTS.md` is the index for agents and contributors: it links every `AGENTS.*` and `DESIGN.*` document.
 `DESIGN.*` currently covers GCAM Studio only (the engine's design lives in `AGENTS.md`).
 
+### Session progress — the plan's §Now and §Record
+
+A session's context can be summarised (compacted) at any time, and a summary drops what lived only in the conversation:
+background runs, stop files, answers awaited, numbers received, the author's words. So **progress is never kept only in
+the conversation**: every open plan has a *§Now* section, rewritten in place rather than appended, and a *§Record*
+section appended as things happen. With several sessions ([AGENTS.Conventions.Sessions](AGENTS.Conventions.Sessions.md))
+this is what lets a session, or the orchestrator, pick a task up again.
+
+| §Now holds | Update it |
+|---|---|
+| stage and turn (how far, the one next step), the implementer's conversation id, where the turn records are | before sending a turn and after receiving it |
+| running jobs: command, log, stop file, output location, peak memory | before launching |
+| what it waits for: a slot or number from the orchestrator, the author's decision, another session's answer | just before asking |
+| numbers received, the author's decisions (quoted verbatim) | as soon as they arrive |
+
+- **Record done work as it happens**, one line at a time in *§Record*: a finished step, what was checked and how
+  (command, resulting numbers), what was not done, the author's words, a mistake and its fix. Do not batch it at closing:
+  a summary drops exactly these details first, so a "done" after a summary is repeated only once *§Record* and git
+  history confirm it.
+- *§Now* need not be committed on every change — a file on disk survives a summary. It rides along in work-in-progress
+  commits and, at closing, is condensed into *§Record* and removed.
+- After a summary, resume by reading the plan's *§Now*, then `git status` / `git worktree list`, then the logs and stop
+  files *§Now* names. Where the summary and the files disagree, trust the files.
+- Machine-local memory holds rules and lessons that cross sessions, never progress: progress there goes stale and
+  becomes a second copy of the plan.
+
 ## Document structure
 
 1. **Title line** = the file's name without `.md`, an em dash, and a one-line purpose:

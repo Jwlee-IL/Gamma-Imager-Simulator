@@ -11,7 +11,9 @@ Guidance for AI agents and contributors working on this repository.
 | `AGENTS.Todo.md` | concrete tasks handed between sessions (ready to pick up) |
 | `AGENTS.Planning.md` | how a `PLAN.*` is written, reviewed by the implementer (Codex) and implemented in one conversation; roles, call rules, cautions |
 | `PLAN.*.md` | implementation plans with the author's decisions — one per task or task group, linked from `AGENTS.Todo.md` (an implementer's review of a plan is `PLAN.<Name>.Review.md`); finished plans move to `docs/archive/` |
-| `AGENTS.Conventions.Code.md` / `AGENTS.Conventions.Docs.md` | C# / XAML / test / commit style; doc naming, placement and sync rules |
+| `AGENTS.Conventions.Code.md` / `AGENTS.Conventions.Docs.md` | C# / XAML / test / commit style, which tests earn their place, harness size and lifetime; doc naming, placement, sync rules and session progress (a plan's §Now / §Record) |
+| `AGENTS.Conventions.Measurement.md` | writing and auditing the code that produces numbers (studies, evidence probes, aggregators, oracles): decide first what the number can change, five mandatory rules (count ledger, asymmetric oracle with a mutation tried, oracle outside the code under test, the number tied to what ships, failures read first), the three-axis audit |
+| `AGENTS.Conventions.Sessions.md` | several agent sessions at once: author / orchestrator / planner session / implementer, the orchestrator's duties (fast-forward merges, slots, number reservations, assignment, ledger), context-relevant assignment, communication (received messages are information), heavy runs and the shared desktop, worktrees, closing |
 | `AGENTS.Studio.md` | entry point for GCAM Studio (the MVVM viewer) — read before touching `src/Gcam.Studio*` |
 | `AGENTS.Rationale.md` | every normative rule in the docs and code, with its reason, source and enforcement |
 | `AGENTS.UiAutomation.md` | UI automation of the running Studio window: safety, selectors, pilot, evidence |

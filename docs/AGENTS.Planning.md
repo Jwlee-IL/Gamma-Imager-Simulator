@@ -11,10 +11,22 @@ feeds back into the plan, and how the result is verified and committed. Document
 |---|---|---|---|
 | Author | the repository owner | sets priorities, takes product decisions, says when to commit, frees the desktop for UI tests | — |
 | Planner | Claude (this repository's coding session) | writes and revises `PLAN.*`, checks premises in the code, reviews and re-verifies the implementer's work, runs its own investigations, writes results to the docs, commits on the author's word; when the implementer stops mid-task (quota, rate limit, crash), **hands the rest to a substitute implementer** (a Claude subagent); **does simple documentation work itself** — wording, quote synchronisation, renames in prose, decision records, no code or measurement (author, 2026-10-02: a subagent costs more than the edit) | implement features the plan hands to an implementer |
-| Implementer | Codex (`gpt-6.1-sol`); when Codex stops mid-task, a **substitute implementer** — a Claude subagent the planner starts (author, 2026-10-02) | reviews a plan with measurements, proposes improvements, implements the agreed plan, reports numbers | edit `PLAN.*` or `AGENTS.Todo`, change git state, run desktop UI tests without the author's go |
+| Implementer | Codex (`gpt-6.1-sol`) by default; the planner session itself when explaining the context costs more than the work ("Choosing the implementer" below); when Codex stops mid-task, a **substitute implementer** — a Claude subagent the planner starts (author, 2026-10-02) | reviews a plan with measurements, proposes improvements, implements the agreed plan, reports numbers | edit `PLAN.*` or `AGENTS.Todo`, change git state, run desktop UI tests without the author's go |
 
 **Why the split:** in the first week the planner's plans were wrong six times (below); the implementer, told to stop
 when a plan is wrong, caught every one. Each role checks the other.
+
+**Choosing the implementer** (author, 2026-12-30: Codex by default, the session itself when it already holds the
+context and a call is not worth it):
+- The session decides, writes the choice and a one-line reason into the plan, and starts — it does not ask the author
+  per task.
+- **Codex** when separating maker and checker is worth it: a new feature, several files, a physics model, an evidence
+  number, a requirement, a stored format (the default).
+- **The session itself** when explaining the context costs more than the work: a small fix whose cause is already found,
+  test-only changes, docs, tooling. Work that touches physics or a measurement is still checked as if someone else wrote
+  it — a test that is red before the fix and one mutation (procedure step 6).
+- When Codex stops on quota, tell the author at once (cautions below). Scope and product / physics decisions still go to
+  the author.
 
 ## Procedure
 
@@ -23,7 +35,10 @@ when a plan is wrong, caught every one. Each role checks the other.
    from a measured distribution. **Never borrow a tolerance** from another scenario.
 2. **Write the plan as a reference plan** (`docs/PLAN.<Area>.<Name>.md`): title + scope + `Status:`; "What exists
    (checked in the code)" with file references; a decisions table whose rows are *proposed* or *verify* (anything
-   not established); steps; done-when; not-here. Register the task in `AGENTS.Todo` with a link.
+   not established); steps; done-when; not-here; a *§Now* and a *§Record* section kept up to date while the task runs
+   ([AGENTS.Conventions.Docs](AGENTS.Conventions.Docs.md), "Session progress"); for measurement code the three fields
+   *Count ledger*, *Oracle design* and *Mutations tried* ([AGENTS.Conventions.Measurement](AGENTS.Conventions.Measurement.md) §4).
+   Register the task in `AGENTS.Todo` with a link.
 3. **Turn 1 — review only.** Start one implementer conversation for the task. It reads the plan as a starting point,
    checks every *verify* row in the code, measures what is quantitative, proposes improvements, and writes
    `docs/PLAN.<Area>.<Name>.Review.md`. No code in this turn.
@@ -32,10 +47,13 @@ when a plan is wrong, caught every one. Each role checks the other.
    disagrees with the review, the next turn of the **same conversation** is a discussion, not implementation.
 5. **Turn 2+ — implement**, in the same conversation: "state material disagreements first and stop; otherwise
    implement". Plan corrections found later go back into the plan as a dated **Correction** paragraph.
-6. **Verify independently.** The planner rebuilds, runs `dotnet test`, runs the headless render snapshots, reads the
+6. **Verify independently.** The planner rebuilds, runs the regression the change needs (the touched area's tests, the
+   checks its changed lines reach, the headless render snapshots when views changed; the full suite only on the author's
+   word or after a broad change to shared code, with the reason stated), reads the
    diff, re-checks physics numbers and evidence text, and **re-runs one seed of each new or changed evidence family** and
-   compares its output with the implementer's (identical apart from timing fields). The implementer's "it passes" is
-   not evidence until re-run.
+   compares its output with the implementer's (identical apart from timing fields). For measurement code it inserts one
+   mutation of its own into a key instrument line and sees a test go red. The implementer's "it passes" is not evidence
+   until re-run.
 7. **Record and commit.** Results to `AGENTS.Findings` / `VV.*`; plan `Status:` updated; commit on the author's word,
    split by concern (implementation, plan docs, findings), never sweeping in files another session is editing.
 8. **Close.** Remove the `AGENTS.Todo` row, add an entry to the closed-task index in `docs/archive/README.md` linking the plan, set the plan's status to done
@@ -92,10 +110,39 @@ HARD LIMITS (no sandbox is enforcing them — you are trusted to keep them; the 
 - the guard block (for `danger-full-access`); hard constraints: no git state changes; no desktop UI tests / app launch unless authorised; paths it must not
   edit (`docs/PLAN.*`, `docs/AGENTS.Todo.md`, other sessions' areas); repository rules that are easy to break;
 - **"if the plan is wrong, or a physics test cannot meet its stated tolerance, stop and report — never loosen a
-  tolerance or work around it"**;
+  tolerance or work around it"** — the stop is about the plan, the criteria and the tolerances; an implementation error
+  in code the implementer wrote in that turn (an exception, a wrong overload, a typo) may be fixed and re-run, and is
+  listed in the report. An expected value or a tolerance is never changed to make a test pass;
 - the verification commands, and "if the sandbox blocks commands, say which and stop after the edits";
 - the final report's contents: files by group, test counts before → after, every physics number with expectation,
-  tolerance and how the tolerance was derived, deviations, what could not be run.
+  tolerance and how the tolerance was derived, deviations, what could not be run;
+- **for a measurement turn** (code that produces numbers): the five rules of
+  [AGENTS.Conventions.Measurement](AGENTS.Conventions.Measurement.md) §2 — count ledger (population, unit, exclusions by
+  reason, failures apart from outcomes; no summary when it does not balance), asymmetric oracle and the mutations tried
+  (line, result), oracle outside the code under test, the number tied to what ships, failures read first. A report
+  without the ledger and the mutations tried is sent back.
+
+## Cross-verification
+
+Documents and results the planner wrote itself are cross-verified at important junctures with Codex (read-only, in the
+foreground with `< /dev/null`, **one topic per call**) and, for "is this really done?", an adversarial Claude reviewer.
+
+- **The kind of question decides the yield.** "Is this design sound?" re-mines decisions already taken. Ask **whether
+  two sides match**: the requirement ↔ the evidence entry it cites, the PRS number ↔ its grade and source, a Findings
+  theme ↔ its `EV-` entry and the entry's "Used by" rows, the Todo row ↔ the plan's status ↔ the closed-task index.
+- **False alarms come mostly from a narrowed scope.** Before narrowing, check whether a decision already written outside
+  the scope answers the point.
+- The prompt carries an **"Already judged"** section listing what earlier calls confirmed or rejected, so it is not dug
+  up again.
+- **A REFUTED finding is a result too.** When the document turns out right, record that.
+- Every finding is reopened at its source by the planner and judged CONFIRMED, WEAK or REFUTED; a reviewer's verdict is
+  never taken as is.
+- **Document consistency, periodically** — at a milestone, after a task that touched several `VV.*` documents, or on the
+  author's word: Codex read-only, one topic per call — ① status chain: `AGENTS.Todo` rows ↔ plan `Status:` ↔
+  `docs/archive/README.md` ↔ `AGENTS.Backlog` (finished work left in a row, links pointing nowhere); ② evidence chain:
+  `EV-` entries ↔ the rows in their "Used by" column ↔ the theme ↔ EV map in `AGENTS.Findings.md`; ③ counts that drift
+  (test totals, command counts) against the one place each is stated; ④ leftover placeholders (`{…}`, *pending*,
+  TODO) in `VV.*`. Fixes go in as one docs commit.
 
 ## Why the sandbox was lifted — `CreateProcessAsUserW failed: 5`
 
@@ -140,6 +187,10 @@ ran 10–30 commands first. TODO-11 made it blocking:
 block above and the planner's audit. `read-only` stays for short cross-verification calls (they finish before the
 failure tends to appear). *Revised 2026-10-14:* `workspace-write` no longer returns while another session drives UI
 automation — a turn in it hung `dotnet test` and left orphaned MSBuild nodes; the guard block forbids desktop tests instead.
+*Correction 2026-12-30:* with Codex CLI v0.180.0, three fresh `-s read-only` cross-verification calls were refused from
+their **first** command (3 refusals each, no file read, report "not reviewed"); the same prompts with the guard block,
+"write no files" and `-s danger-full-access` ran with no refusal and wrote nothing (`git status` unchanged). A read-only
+call whose log shows a refusal is rerun that way at once.
 
 **If it shows up again** (a sandboxed run): (1) do not retry the same conversation — it stays broken; (2) probe with a
 one-line fresh `codex exec`; (3) continue in a fresh conversation handed the written review, or resume with

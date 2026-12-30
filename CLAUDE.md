@@ -104,10 +104,22 @@ pass and **show a visual** (ASCII map or a matplotlib PNG). Honest self-correcti
 Use Codex + an adversarial Claude reviewer for "did I really finish / is this right?" moments.
 **Delegation (since 2026-10-01):** Claude plans and verifies, Codex (`gpt-6.1-sol`) implements — reference plan →
 Codex's measured review → "Decisions after review" → implementation in the same Codex conversation (`resume`);
-desktop UI tests last. Procedure, call rules and cautions: `docs/AGENTS.Planning.md`.
-**Commit messages (author, 2026-10-02):** end with the `Co-Authored-By: Claude …` line only — **never add a
-`Claude-Session:` link** (or any other claude.ai session/conversation URL) to a commit, PR or file: the repo is public and
-the sessions hold private context. Earlier commits keep theirs (history is not rewritten); those sessions are never shared.
+desktop UI tests last. Since 2026-12-30 the session implements itself when explaining the context costs more than the
+work (small fix with a known cause, tests only, docs, tooling) and writes the choice in the plan — no per-task question.
+Procedure, call rules and cautions: `docs/AGENTS.Planning.md`.
+**Conventions adopted 2026-12-30** (author: "셋 다 추천대로"): measurement code follows
+`docs/AGENTS.Conventions.Measurement.md` (mandatory count ledger, asymmetric oracle + one mutation tried, three-axis
+audit); tests answer the four questions and the harness-size rules in `docs/AGENTS.Conventions.Code.md`; several sessions
+follow `docs/AGENTS.Conventions.Sessions.md` (orchestrator parts only while ≥ 2 G-CAM sessions run); every open plan keeps
+a §Now / §Record against context summaries (`docs/AGENTS.Conventions.Docs.md`). Run only the regression a change needs
+(the touched area's tests, the guards its changed lines reach); a full run only on the author's word or after a broad
+change to shared code, with the reason stated. When the author answers an options question with an opinion or a
+counter-question, nothing is chosen yet — ask again rather than proceed on the recommendation.
+**Commit messages (author, 2026-10-02; trailers 2026-12-30):** trailers name the agents that actually wrote the commit —
+`Co-Authored-By: Claude …` and/or `Co-Authored-By: Codex (gpt-6.1-sol)` (`docs/AGENTS.Conventions.Code.md`, "Commits") —
+and **never a `Claude-Session:` link** (or any other claude.ai session/conversation URL) in a commit, PR or file: the repo
+is public and the sessions hold private context. Earlier commits keep theirs (history is not rewritten); those sessions
+are never shared.
 **Commit identity (author, 2026-10-05):** commits in this repo are authored as
 `Jwlee-IL <74895590+Jwlee-IL@users.noreply.github.com>` — never a machine's global git identity. On a new computer set it
 per repository (`git config user.name` / `user.email`, local, not `--global`) and check `git log -1 --format='%an <%ae>'`
@@ -123,7 +135,9 @@ On a new computer, find the local equivalents (and update this section, or keep 
   `bin` AND `lib` on PATH. nextpnr is Lattice-only (ECP5 as an Fmax proxy). Vivado not installed
   (`rtl/vivado_trap.tcl` ready for exact Artix-7 Fmax whenever available).
 - **codex exec (cross-verification):** run FOREGROUND with `< /dev/null`, read-only (`-s read-only --skip-git-repo-check`),
-  ONE topic per call.
+  ONE topic per call. On 2026-12-30 (Codex CLI v0.180.0) read-only was refused from the first command
+  (`CreateProcessAsUserW failed: 5`); rerun with the guard block + "write no files" + `-s danger-full-access`
+  (`docs/AGENTS.Planning.md`, correction 2026-12-30).
 - **WPF** can't be GUI-tested headless — verify it *compiles* (build `src/Gcam.Studio`; the legacy `src/Gcam.Wpf` was
   removed in TODO-12 (2026-10-02); last present at `85b2ed1`).
   GCAM Studio (`src/Gcam.Studio`) is driven through UI Automation instead — see
