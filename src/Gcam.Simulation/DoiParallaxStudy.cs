@@ -42,6 +42,8 @@ public sealed class DoiParallaxStudy
         double detPitch = config.Detector.PixelPitchMm;
         double detHalfW = W * detPitch / 2.0, detHalfH = H * detPitch / 2.0;
         var decoder = new DefaultSimulationFactory().CreateDecoder(config)!;
+        // Period of the cyclic reconstruction at the source plane (one MURA rank projected through the mask).
+        double period = config.Decoder.Cyclic ? m.Rank * pitch * sourceZ / maskZ : 0.0;
 
         var rows = new List<DoiRow>();
         foreach (double thick in thicknessesMm)
@@ -81,6 +83,9 @@ public sealed class DoiParallaxStudy
                 var resNo = decoder.Decode(floodNo);
                 var resDoi = decoder.Decode(floodDoi);
                 double shift = resDoi.Estimate.Position.X - resNo.Estimate.Position.X;
+                // A cyclic decode cannot tell x from x − period: a source near the fully coded edge can wrap to the far
+                // side when DOI moves it slightly, so the shift is only defined modulo one period.
+                if (period > 0.0) shift -= period * Math.Round(shift / period);
                 rows.Add(new DoiRow(sx, thick, shift, PeakFwhmMm(resNo), PeakFwhmMm(resDoi)));
             }
         return rows.ToArray();
@@ -88,8 +93,18 @@ public sealed class DoiParallaxStudy
 
     private static void Deposit(DetectorImage img, double x, double y, double halfW, double halfH, double pitch, int W, int H)
     {
-        int ix = (int)((x + halfW) / pitch), iy = (int)((y + halfH) / pitch);
-        if (ix >= 0 && iy >= 0 && ix < W && iy < H) img.Add(ix, iy, 1.0);
+        if (TryPixel(x, y, halfW, halfH, pitch, W, H, out int ix, out int iy)) img.Add(ix, iy, 1.0);
+    }
+
+    /// <summary>The detector pixel that face position (x, y) falls in, or false when it lies outside the array.</summary>
+    public static bool TryPixel(double x, double y, double halfW, double halfH, double pitch, int W, int H, out int ix, out int iy)
+    {
+        // Floor, not a cast: a cast truncates toward zero, so a point up to one pitch past the NEGATIVE edge would land
+        // in pixel 0 instead of being dropped (the DOI displacement can carry a deposit past the edge).
+        double fx = Math.Floor((x + halfW) / pitch), fy = Math.Floor((y + halfH) / pitch);
+        bool inside = fx >= 0 && fy >= 0 && fx < W && fy < H;
+        ix = inside ? (int)fx : -1; iy = inside ? (int)fy : -1;
+        return inside;
     }
 
     private static double PeakFwhmMm(Gcam.Core.DecodeResult res)

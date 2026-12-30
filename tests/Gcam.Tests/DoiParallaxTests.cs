@@ -30,4 +30,23 @@ public class DoiParallaxTests
         // Sub-mm but non-negligible against the sub-cell precision floor.
         Assert.InRange(thick, 0.1, 1.0);
     }
+
+    [Fact]
+    public void TryPixel_DropsPointsOutsideEitherEdge_AndKeepsTheEdgePixels()
+    {
+        // 12 × 8 array of 1 mm pixels (asymmetric on purpose): half-widths 6 and 4 mm.
+        const double halfW = 6.0, halfH = 4.0, pitch = 1.0;
+        const int W = 12, H = 8;
+        // Just outside the negative edges: truncation toward zero would map −0.3 / pitch to pixel 0.
+        Assert.False(DoiParallaxStudy.TryPixel(-6.3, 0.0, halfW, halfH, pitch, W, H, out _, out _));
+        Assert.False(DoiParallaxStudy.TryPixel(0.0, -4.3, halfW, halfH, pitch, W, H, out _, out _));
+        // Just outside the positive edges.
+        Assert.False(DoiParallaxStudy.TryPixel(6.3, 0.0, halfW, halfH, pitch, W, H, out _, out _));
+        Assert.False(DoiParallaxStudy.TryPixel(0.0, 4.3, halfW, halfH, pitch, W, H, out _, out _));
+        // Just inside each corner lands in that corner's pixel.
+        Assert.True(DoiParallaxStudy.TryPixel(-5.7, -3.7, halfW, halfH, pitch, W, H, out int ix0, out int iy0));
+        Assert.Equal((0, 0), (ix0, iy0));
+        Assert.True(DoiParallaxStudy.TryPixel(5.7, 3.7, halfW, halfH, pitch, W, H, out int ix1, out int iy1));
+        Assert.Equal((W - 1, H - 1), (ix1, iy1));
+    }
 }

@@ -158,7 +158,7 @@ Run `python samples/testing/test_records.py check-catalog --discover` after a Re
 | `Gcam.Tests::Gcam.Tests.DepthLocalizationTests` | 1 | 1 |
 | `Gcam.Tests::Gcam.Tests.DepthTests` | 5 | 5 |
 | `Gcam.Tests::Gcam.Tests.DetectorDefectTests` | 4 | 4 |
-| `Gcam.Tests::Gcam.Tests.DoiParallaxTests` | 1 | 1 |
+| `Gcam.Tests::Gcam.Tests.DoiParallaxTests` | 2 | 2 |
 | `Gcam.Tests::Gcam.Tests.DoseTests` | 4 | 6 |
 | `Gcam.Tests::Gcam.Tests.EmissionKindTests` | 3 | 3 |
 | `Gcam.Tests::Gcam.Tests.EntranceAbsorberTests` | 4 | 4 |
@@ -1776,8 +1776,13 @@ Gates: none.
 
 Source: [tests/Gcam.Tests/DoiParallaxTests.cs](../tests/Gcam.Tests/DoiParallaxTests.cs).
 
+Method groups:
+
+- `DoiAddsAnOffAxisShiftThatGrowsWithThickness_ZeroOnAxis`: on-axis zero, growth with thickness, 0.1–1 mm at 30 mm (the cyclic shift taken modulo one period); gate None.
+- `TryPixel_DropsPointsOutsideEitherEdge_AndKeepsTheEdgePixels`: an asymmetric 12 × 8 array; points 0.3 pitch outside each of the four edges are dropped, points 0.3 pitch inside two corners land in the corner pixels; exact; gate None.
+
 ```json
-{"id":"Gcam.Tests::Gcam.Tests.DoiParallaxTests","runner":"dotnet","methods":["DoiAddsAnOffAxisShiftThatGrowsWithThickness_ZeroOnAxis"],"sources":{"tests/Gcam.Tests/DoiParallaxTests.cs":"1f65681feb17dd01c2d709f50bf1a2d59b7e397e40e261bb0d81a87058afff7a","tests/Gcam.Tests/Harness/Rigs.cs":"9b89ce04cdcb302fcefc6636d45a0d1640a48c288d1e0a3638b005c44028c3b2","tests/Gcam.Tests/Harness/Stat.cs":"4502dddc6276f9d1de0c41b2ed7246ed7f00c9266daa12a34d6174ae1cb19029"},"trace":[{"requirement":"EV-13","selectors":["DoiAddsAnOffAxisShiftThatGrowsWithThickness_ZeroOnAxis"]}]}
+{"id":"Gcam.Tests::Gcam.Tests.DoiParallaxTests","runner":"dotnet","methods":["DoiAddsAnOffAxisShiftThatGrowsWithThickness_ZeroOnAxis","TryPixel_DropsPointsOutsideEitherEdge_AndKeepsTheEdgePixels"],"sources":{"tests/Gcam.Tests/DoiParallaxTests.cs":"52944dde5e0d7bda56a0f36a56432a1bfc6cd44f71674789dee95a3a29eb9e32","tests/Gcam.Tests/Harness/Rigs.cs":"9b89ce04cdcb302fcefc6636d45a0d1640a48c288d1e0a3638b005c44028c3b2","tests/Gcam.Tests/Harness/Stat.cs":"4502dddc6276f9d1de0c41b2ed7246ed7f00c9266daa12a34d6174ae1cb19029"},"trace":[{"requirement":"EV-13","selectors":["DoiAddsAnOffAxisShiftThatGrowsWithThickness_ZeroOnAxis","TryPixel_DropsPointsOutsideEitherEdge_AndKeepsTheEdgePixels"]}]}
 ```
 
 
