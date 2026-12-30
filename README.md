@@ -155,6 +155,8 @@ no compliance is claimed:
 
 ## Build & run
 
+Running the project locally to evaluate it is allowed by the license's evaluation permission ([License](#license)).
+
 ```bash
 dotnet build Gcam.sln -c Release
 dotnet test  Gcam.sln -c Release          # engine + Studio regressions; desktop/render/evidence opt-ins skipped by default
@@ -243,5 +245,7 @@ protects ([`docs/AGENTS.Conventions.Code.md`](docs/AGENTS.Conventions.Code.md)).
 
 ## License
 
-Proprietary — **All Rights Reserved**. This repository is published for personal reference only; no
-permission is granted to use, copy, modify, or distribute it. See [`LICENSE`](LICENSE).
+Proprietary — **All Rights Reserved**, with one exception: you may clone, build, run and test it on your own
+computer to evaluate the project and its author — no redistribution, no modified or derived versions shared with
+others, no commercial or production use, and local copies deleted afterwards. Anything else needs the author's
+written consent. See [`LICENSE`](LICENSE).

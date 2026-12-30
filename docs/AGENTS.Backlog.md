@@ -48,4 +48,3 @@ and the "Done" summary moved to the archive index; only the genuinely open items
 | Item | Why it waits / notes |
 |---|---|
 | **A new software documentation set edition** (after TODO-56 / TODO-57): the committed edition `2026-12-13-1` (`docs/deliverables/software/`) is generated and never edited, and its VVR still quotes 124 active software requirements (134, corrected 2026-12-30) and predates the measurement-code audit; generate a new edition id from the corrected sources | author 2026-12-30: "남은건 후속으로"; best after the audit follow-ups and the readout re-qualification land, so one edition carries them all |
-
