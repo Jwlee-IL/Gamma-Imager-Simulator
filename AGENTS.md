@@ -25,7 +25,7 @@ Guidance for AI agents and contributors working on this repository.
 | `MANUAL.Studio.md` (in `docs/manual/editions/<id>/`) | the GCAM Studio user manual, generated from desktop runs that drove the app plus static chapters, by `samples/manual/manual_records.py` (`generate`, `check --all` replays committed editions, `self-test`); sources in `docs/manual/` |
 | `PAPER.ko.md` | two-tier (expert / plain) physics write-up, Korean |
 
-Folder maps: `rtl/README.md` (SystemVerilog front-end), `src/Gcam.Studio*/README.md`.
+Folder maps: `docs/README.md` (which document each reader starts with), `rtl/README.md` (SystemVerilog front-end), `src/Gcam.Studio*/README.md`.
 
 ## What this is
 

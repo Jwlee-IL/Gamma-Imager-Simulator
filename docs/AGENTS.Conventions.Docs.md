@@ -30,6 +30,7 @@ Rules:
 |---|---|---|
 | `README.md`, `AGENTS.md`, `CLAUDE.md`, `LICENSE` | repository root | names and locations fixed by GitHub / agent tooling |
 | every other keyword document | `docs/` | one flat folder, grouped by name |
+| `docs/README.md` | `docs/` | a reader's map: which document each kind of reader starts with, and what the keywords mean; it points, it never holds content |
 | manual sources and editions | `docs/manual/`: `chapters.json`, `notices.json`, `static/`, `editions/<id>/` | sources the generator reads, and each committed edition with its figures, retained run records and generation record (like `docs/assets/`, a folder of data, not of keyword documents) |
 | `README.md` inside a source folder | next to the code (`src/Gcam.Studio/README.md`, `rtl/README.md`) | a short map of that folder that links to the keyword docs; never the main explanation |
 

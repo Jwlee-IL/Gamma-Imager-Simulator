@@ -5,12 +5,30 @@
 ![.NET 9](https://img.shields.io/badge/.NET-9-512BD4)
 ![SystemVerilog + cocotb](https://img.shields.io/badge/RTL-SystemVerilog%20%2B%20cocotb-555)
 
-**A Monte Carlo simulator of a coded-aperture gamma imager in C# / .NET 9 — photon transport through a tungsten
-MURA mask onto a scintillator array, decoding that finds the source, a WPF viewer, and a signal chain checked
-bit-for-bit in SystemVerilog.**
+**A simulator of a camera that shows where gamma radiation comes from.** It follows millions of simulated photons
+through a patterned tungsten plate into a detector, works out the direction of the source from the shadow the plate
+casts, and shows the result in a desktop viewer — written in C# / .NET 9, with the detector's signal electronics
+also built in SystemVerilog and checked to match the software model bit for bit. Around it sits the documentation a
+regulated product would carry — requirements, the evidence behind every number, a test catalog and a user manual —
+structured after the relevant standards, with no compliance claimed.
 
 > Clean-room personal reimplementation; no former-employer source code, measurement data, proprietary schematics,
 > or confidential materials are included.
+
+**Engineering documentation:** [System overview](docs/VV.Gcam.Overview.md) ·
+[Software documentation set](docs/deliverables/software/2026-12-13-1/INDEX.md) (requirements, design, verification and
+test reports — PDF / Word / HTML, about 300 pages) ·
+[User manual](docs/manual/editions/2026-10-17-1/MANUAL.Studio.md) ·
+[한국어 기술 해설](docs/PAPER.ko.md) · [Which document to read first](docs/README.md)
+
+## A 10-minute tour for reviewers
+
+1. [`src/Gcam.Decoding/MlemDecoder.cs`](src/Gcam.Decoding/MlemDecoder.cs) — the MLEM update, with its approximations stated up front.
+2. [`tests/Gcam.Tests/MlemTests.cs`](tests/Gcam.Tests/MlemTests.cs) and [`PipelineTests.cs`](tests/Gcam.Tests/PipelineTests.cs) — what "testing physics" looks like (e.g. `Biasing_IsUnbiasedVersus4Pi`).
+3. [`src/Gcam.Masks/MuraGenerator.cs`](src/Gcam.Masks/MuraGenerator.cs) — MURA construction from quadratic residues.
+4. [`rtl/crrc_shaper.sv`](rtl/crrc_shaper.sv) + [`rtl/test_crrc.py`](rtl/test_crrc.py) — gateware and the cocotb bench that holds it to the shared fixed-point reference (F=0 legacy / F=12 fractional state).
+5. [`src/Gcam.Studio.Core/ViewModels/MainViewModel.cs`](src/Gcam.Studio.Core/ViewModels/MainViewModel.cs) and [`docs/DESIGN.Architecture.md`](docs/DESIGN.Architecture.md) — the viewer's layering.
+6. [`docs/VV.Gcam.Overview.md`](docs/VV.Gcam.Overview.md) — the requirement set (Design documents, below), on one page.
 
 ![Cyclic vs non-cyclic decoding](samples/cyclic_vs_noncyclic.png)
 <sub>Localization error over a grid of source positions (black = found within 3 mm), both decoders searching the
@@ -29,6 +47,13 @@ Plot: <code>samples/plot_sweep.py</code>.</sub>
 | **MLEM with a pixel-area forward model separates two sources 1.30° apart at 1 m** (1.25 × the geometric resolution element); cross-correlation does not resolve pairs reliably within 3 elements | blind two-peak test with a calibrated significance floor, ≥ 95 % of acquisitions and ≤ 5 % false splits, 1000 counts per source, 128 seeds; an earlier near-field "2–3 mm" figure did not survive a blind criterion |
 | A classic problem of scintillator coded-aperture cameras — **Co-60 downscatter counted as Cs-137** — is reproduced; per-pixel spectral stripping removes it from the 662 keV window — at a measured cost: under 10 µSv/h of Co-60 at 1 m the smallest detectable Cs-137 source is 1.6 MBq in 60 s — while spatial separation alone holds only up to Co:Cs ≈ 2:1 (in 126 / 128 seeds) | GAGG crystal, physical cross sections |
 | C# ↔ RTL **bit-exact** on all three shaper paths (CR-RC with Q12 fractional state: 452,608 samples, 0 mismatches); pipelined shaper **59 → 119 MHz** | cocotb + Icarus; ECP5 nextpnr as the Fmax proxy |
+
+<sub>Terms: **coded aperture** — a plate with a pattern of holes whose shadow encodes the source direction; **MURA** — the
+hole pattern used; **cyclic / non-cyclic decoding** — reading the shadow as if the pattern repeated forever, or as the
+finite plate it is; **fully coded field** — the directions whose shadow falls entirely on the detector; **MLEM** — an
+iterative reconstruction that fits the image to the counts; **Compton stripping** — subtracting a stronger isotope's
+scattered light from a weaker one's energy window; **RTL bit-exact** — the hardware description gives the same numbers
+as the software, sample for sample; **Fmax** — the highest clock rate the circuit meets.</sub>
 
 The evidence behind these numbers — conditions, limits, reproduce command and, where one exists, the test that pins
 it: [`docs/VV.Gcam.Evidence.md`](docs/VV.Gcam.Evidence.md) (EV-01, EV-11, EV-15, EV-17). Monte Carlo numbers are
@@ -128,15 +153,6 @@ no compliance is claimed:
 | [Decisions](docs/VV.Gcam.Decisions.md) | 60 decisions with the author's reasons, and what is still open |
 | [Studio SRS](docs/VV.Studio.SRS.md) · [SDS](docs/VV.Studio.SDS.md) · [V&V](docs/VV.Studio.md) · [Plan](docs/VV.Studio.Plan.md) | the engineering viewer as a software item: requirements, design record, test traceability, UI-automation validation, and the project plans with their deviations from the reference standard |
 
-## A 10-minute tour for reviewers
-
-1. [`src/Gcam.Decoding/MlemDecoder.cs`](src/Gcam.Decoding/MlemDecoder.cs) — the MLEM update, with its approximations stated up front.
-2. [`tests/Gcam.Tests/MlemTests.cs`](tests/Gcam.Tests/MlemTests.cs) and [`PipelineTests.cs`](tests/Gcam.Tests/PipelineTests.cs) — what "testing physics" looks like (e.g. `Biasing_IsUnbiasedVersus4Pi`).
-3. [`src/Gcam.Masks/MuraGenerator.cs`](src/Gcam.Masks/MuraGenerator.cs) — MURA construction from quadratic residues.
-4. [`rtl/crrc_shaper.sv`](rtl/crrc_shaper.sv) + [`rtl/test_crrc.py`](rtl/test_crrc.py) — gateware and the cocotb bench that holds it to the shared fixed-point reference (F=0 legacy / F=12 fractional state).
-5. [`src/Gcam.Studio.Core/ViewModels/MainViewModel.cs`](src/Gcam.Studio.Core/ViewModels/MainViewModel.cs) and [`docs/DESIGN.Architecture.md`](docs/DESIGN.Architecture.md) — the viewer's layering.
-6. [`docs/VV.Gcam.Overview.md`](docs/VV.Gcam.Overview.md) — the requirement set above, on one page.
-
 ## Build & run
 
 ```bash
@@ -194,7 +210,8 @@ produces a number follows written rules — a count ledger beside each number, a
 tried, the oracle kept outside the code under test — and a three-axis audit: is the instrument right, does a test catch a
 broken one, does the quoted number come back out of the outputs
 ([`docs/AGENTS.Conventions.Measurement.md`](docs/AGENTS.Conventions.Measurement.md)). The rules postdate most of the
-evidence, so the existing evidence code is being audited against them. A test earns its place by naming what it
+evidence, so on 2026-12-30 all evidence code was audited against them; every corrected number is listed in the
+evidence register's model history, and the remaining pipeline and test fixes are tracked. A test earns its place by naming what it
 protects ([`docs/AGENTS.Conventions.Code.md`](docs/AGENTS.Conventions.Code.md)).
 
 ## Where things live
