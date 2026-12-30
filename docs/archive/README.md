@@ -11,6 +11,13 @@ set the plan's status to done and move the plan and its review / reports into th
 
 ## Closed tasks
 
+- **TODO-56 Measurement-code audit of every evidence family** (2026-12-30): the code behind every MC and RTL number was
+  audited on three axes (instrument, a test that catches a broken one, the number reproduced from the outputs) in eight
+  groups by Codex (`gpt-6.3-astra`, xhigh); 127 findings judged (6 FATAL, 66 MAJOR, 55 MINOR, none refuted; D-60). Four
+  document numbers corrected (EV-03, EV-23, EV-33, EV-34) and wordings across the register; the DOI instrument fixed
+  and EV-13 re-measured (now above the grid step between 10 and 20 mm of crystal); the evidence pipeline hardened and
+  known-answer tests added (Codex `gpt-6.1-sol`), run in CI; findings theme 72. The readout-preset re-qualification
+  continues as TODO-57. Plan: [PLAN.Evidence.MeasurementAudit](PLAN.Evidence.MeasurementAudit.md).
 - **TODO-55 Software records on an IEC/IEEE 60880:2026 basis; repository renamed** (2026-12-14): GCAM Studio's SRS, SDS
   and V&V records are re-based from IEC 62304 to the structure of IEC/IEEE 60880:2026 (D-59) — no safety category assigned,
   no compliance claimed, requirement text not read; clause numbers in one clause map in `VV.Studio` §1. New `VV.Studio.Plan`

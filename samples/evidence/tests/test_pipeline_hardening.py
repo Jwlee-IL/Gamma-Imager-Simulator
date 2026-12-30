@@ -10,6 +10,8 @@ import json
 import os
 from pathlib import Path
 import sys
+import atexit
+import shutil
 import tempfile
 HERE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(HERE))
@@ -21,10 +23,20 @@ spec = importlib.util.spec_from_file_location('aggregate_csco', HERE / 'ambient/
 csco = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(csco)
 
+_WORK = []
+
+
 def make_work():
-    root = Path(os.environ['TEMP']) / 'gcam-f4'
-    root.mkdir(exist_ok=True)
-    return Path(tempfile.mkdtemp(prefix='pipeline-', dir=root))
+    # A fresh folder under the platform's temp directory (CI runs on Linux, where TEMP is not set); removed at exit.
+    path = Path(tempfile.mkdtemp(prefix='gcam-evidence-pipeline-'))
+    _WORK.append(path)
+    return path
+
+
+@atexit.register
+def _remove_work():
+    for path in _WORK:
+        shutil.rmtree(path, ignore_errors=True)
 
 def cli(work, tag, stdout='', csv_text=None):
     (work / 'samples').mkdir(exist_ok=True)

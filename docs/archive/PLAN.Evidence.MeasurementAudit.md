@@ -1,13 +1,14 @@
 # PLAN.Evidence.MeasurementAudit — audit every evidence family's measurement code on three axes
 
-Scope: the first full audit under [AGENTS.Conventions.Measurement](AGENTS.Conventions.Measurement.md) §3 of the code
+Scope: the first full audit under [AGENTS.Conventions.Measurement](../AGENTS.Conventions.Measurement.md) §3 of the code
 behind every Monte Carlo and RTL number in `VV.Gcam.Evidence` (EV-01 … EV-36): the study classes and CLI commands, the
 evidence probe recipes, the seed driver, aggregators and fits in `samples/evidence/`, the RTL studies in `rtl/`, and the
 test oracles those numbers lean on. Not here: fixing what the audit finds (follow-up tasks after the author has seen the
 findings), re-running seed ensembles, the analytic entries (EV-24, 26, 27, 28) beyond axis ③ where a script computes them.
 
-Status: audit done 2026-12-30 (8 groups, 11:09–12:27; every report judged, worktrees removed) — follow-up tasks wait
-for the author's decision (see «Summary»).
+Status: **done 2026-12-30** — audit (8 groups, every finding judged) and follow-ups F1 … F5 committed (`1facbc9` DOI,
+`1f19c02` docs, `f26d5d5` pipeline + tests by Codex, the closing commit for catalog / CI); the readout-preset
+re-qualification (a7-01) continues as TODO-57.
 
 ## Author's decisions
 
@@ -89,12 +90,8 @@ Fixes (follow-up tasks); changes to `VV.*` (only after confirmed findings and th
 
 ## §Now
 
-- Stage: all eight groups judged; summary written below. Next: the author decides which follow-ups to open.
-- Running: nothing. Audit worktrees removed; end time (12:28) sent to the other project's orchestrator session.
-- Waiting for: the author's decision on follow-ups F1 … F5 and on the README wording.
-- Uncommitted with this plan: README corrections (themes 71, readout with ambient / BSR, MLEM "2–3 mm", "How it was
-  built" with the measurement rules and "being audited"); the author decides on them after seeing the audit results
-  (2026-12-30: "감사 결과 보고 판단하자").
+- Closed. Records outside git: `%LOCALAPPDATA%\Gcam\audit-2026-12-30\` (prompts, logs, reports of the eight audit
+  turns and the three F4 / F5 turns); worktree `C:\gw\gcam-f4` and branch `todo56-f4` to be removed after the push.
 
 ## Summary (2026-12-30)
 
@@ -351,4 +348,13 @@ synthetic Poisson set with a known slope (a0-11); `Stat.cs` against M11–M13 (a
 RMS denominator, both axes, assignment radius, intensity ratio, vertical FWHM (a1-15); maskfab gate as the ratio of
 seed means with the 40 µm case (a5-06); dose live-fraction resolution floor 10⁻³ (a3-04 M19–M22); alignment sign and
 vector norm (a5-07); the detector-defect radial RMS with both axes (a5-09).
+- 2026-12-30 **F4 + F5 done** (implementer Codex `gpt-6.1-sol`, one conversation `01a2c512-9bc3-…`, three turns in
+  `C:\gw\gcam-f4`; log audits clean). Turn 1: F4 items 1–13 with red-before evidence each. Turn 2: F5 known-answer
+  tests (29 mutation runs, all caught) and item 14, the stop file. Turn 3: the three pytest modules converted to stdlib
+  unittest (CI has no pytest). Planner verification: a smoke run of mixediso / mixedfield / shield / noise with the
+  turn-1 build (table rows match7 / match8 only, knees per energy, gate and ledger correct); planner mutations SD 0 at
+  N ≤ 1, stop check disabled, legacy-gate disabled — each turned tests red; 29 xUnit + 27 unittest pass on the merged
+  tree; catalog 260 units; calibration records pass. Planner changes on top: the tests' temp folders use the platform
+  temp directory (Linux CI has no TEMP) and are removed at exit; catalog entries; a CI job `evidence-pipeline` (NumPy
+  only); `samples/evidence/README.md`. Codex commit `f26d5d5` (trailer Codex). No recorded number changed.
 

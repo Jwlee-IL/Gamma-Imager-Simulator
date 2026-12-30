@@ -31,8 +31,8 @@ Status: open — plan written 2026-12-30; review turn not yet started.
   offer record `studio_readout_offer_record.py` → `studio-readout/offer-cost-v1.json`, embedded in
   `Gcam.Studio.Services` (`ReadoutOfferPin`, `ReadoutOfferRecordLoader`); checker `studio-readout-offer` in CI.
 - Execution: `run_seeds.py` runs one isolated directory per (family, seed) and, in the same output root, validates and
-  skips completed seeds on a rerun — the unit of resumption. TODO-56 F4 item 14 adds `--stop-file` (stop at the next
-  unit boundary, exit 3, resume with the same command).
+  skips completed seeds on a rerun — the unit of resumption. `--stop-file` (TODO-56) stops at the next unit boundary, exits 3, and the
+  same command resumes.
 - Cost of the earlier runs (archived TODO-41 plan): v4 confirmation ~28–48 h with two workers, v5 repair ~26–42 h with
   one worker — about 0.5–1.5 h per (geometry, seed) unit.
 
@@ -81,9 +81,9 @@ no longer carries the conditional sentence (or states what changed), and the pla
 
 ## §Now
 
-- Stage: plan written. Next: wait for TODO-56 F5 + item 14 (stop file), then the review turn.
+- Stage: plan written; TODO-56 closed, `run_seeds.py --stop-file` available. Next: the Codex review turn.
 - Running: nothing for this task.
-- Waiting for: TODO-56 turn 2.
+- Waiting for: nothing.
 
 ## §Record
 

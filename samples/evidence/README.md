@@ -27,6 +27,22 @@ python samples/evidence/aggregate.py --runs <dir> --family maskfab bias       # 
 python samples/evidence/cascade_fit.py --runs <dir> --out <dir>/cascade_fit.json
 ```
 
+**Long runs in pieces.** `run_seeds.py --stop-file <path>`: each worker checks the file before it claims its next
+(family, seed); when it exists, running jobs finish, no new job starts, and the driver exits with code 3 ("stopped by
+<path>; resume with the same command"). Remove the file and rerun the same command — completed seeds are validated and
+reused without `--force`; only unfinished seeds run.
+
+**Counting and refusals (TODO-56).** The driver and the aggregator require the declared number of distinct seeds; the
+aggregator refuses `--write-results` with `--family` (no partial publication), keeps a count ledger per metric key —
+accepted values, identical duplicates, exclusions by reason; conflicting duplicates stop it — in its `--json` summary
+and, with `--write-results`, in `results/aggregate_exclusions.csv`, and leaves SD fields empty below two values. New
+noise CSVs keep round-trip RMS; a legacy three-decimal value at the 1 mm threshold is counted as ambiguous. Probe
+configuration pins are checked as well as CLI ones (a line-ending-only difference is reported, not refused). The
+background-shape recipes accept the current `seeds.json` when the two lists they use match
+`background-shape/pinned-v1-seedlists.json` (from commit 41009d4). `cascade_fit.py` refuses an all-zero response or a
+fit that does not converge. Tests: `python -B -m unittest samples/evidence/tests/test_pipeline_hardening.py
+samples/evidence/tests/test_f5_known_answers.py samples/evidence/tests/test_stop_file.py` (run in CI).
+
 The `rtl` families need iverilog / vvp on PATH; `rtl_frontend` also runs the Release CLI. Run times per seed range
 from about a second (`rtl_material`, `depth`) to over ten minutes (`fov`).
 

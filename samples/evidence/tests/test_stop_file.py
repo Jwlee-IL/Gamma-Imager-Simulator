@@ -10,12 +10,24 @@ import threading
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import run_seeds as driver
 import os
+import atexit
+import shutil
 import tempfile
 
+_WORK = []
+
+
 def make_work():
-    root = Path(os.environ['TEMP']) / 'gcam-f4'
-    root.mkdir(exist_ok=True)
-    return Path(tempfile.mkdtemp(prefix='stop-', dir=root))
+    # A fresh folder under the platform's temp directory (CI runs on Linux, where TEMP is not set); removed at exit.
+    path = Path(tempfile.mkdtemp(prefix='gcam-evidence-stop-'))
+    _WORK.append(path)
+    return path
+
+
+@atexit.register
+def _remove_work():
+    for path in _WORK:
+        shutil.rmtree(path, ignore_errors=True)
 
 class StopFileTests(unittest.TestCase):
 

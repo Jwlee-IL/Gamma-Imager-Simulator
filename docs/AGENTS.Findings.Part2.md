@@ -1269,7 +1269,7 @@ TODO-47 — [PLAN.Studio.ReadoutCompare](archive/PLAN.Studio.ReadoutCompare.md) 
 
 ## 72. Measurement-code audit of every evidence family (TODO-56, 2026-12-30)
 
-TODO-56 — [PLAN.Evidence.MeasurementAudit](PLAN.Evidence.MeasurementAudit.md) (the judged findings per group, the
+TODO-56 — [PLAN.Evidence.MeasurementAudit](archive/PLAN.Evidence.MeasurementAudit.md) (the judged findings per group, the
 ledger, the follow-ups); rules: [AGENTS.Conventions.Measurement](AGENTS.Conventions.Measurement.md) §3; decision D-60.
 
 - **What.** The code behind every MC and RTL number in the evidence register — studies, CLI, evidence probes, the seed
@@ -1289,4 +1289,7 @@ ledger, the follow-ups); rules: [AGENTS.Conventions.Measurement](AGENTS.Conventi
 - **Corrections.** Every changed wording is listed in the evidence register's model history (2026-12-30 table) and
   marked in place here (*corrected 2026-12-30, theme 72*). Headline conclusions stand: non-cyclic decoding, the rank-11
   pick, 10 mm tungsten, the separate dose counter (D-37), PR-SENS-02, the Cs-under-Co cost.
-- **Not here.** The evidence-pipeline fixes and the missing known-answer tests are follow-ups of TODO-56 (its plan).
+- **Follow-ups (done the same day).** The DOI instrument fixed and re-measured; the evidence pipeline hardened (count
+  ledger, refused partial publication, N distinct seeds, per-energy shield parsing, convergence checks, a stop file for
+  resumable runs) and known-answer tests added for the instruments whose mutations survived — each red under its
+  mutation, run in CI. The readout-preset re-qualification continues as TODO-57.

@@ -92,6 +92,24 @@ jobs:
           retention-days: 90
           if-no-files-found: error
 
+  evidence-pipeline:
+    name: Evidence pipeline unit tests
+    # The aggregator, seed driver, stop file, Poisson fit and document-count checker (TODO-56). Standard-library
+    # unittest; NumPy only because cascade_fit uses it.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install NumPy
+        run: pip install numpy
+      - name: Run the evidence pipeline tests
+        run: >-
+          python -B -m unittest samples/evidence/tests/test_pipeline_hardening.py
+          samples/evidence/tests/test_f5_known_answers.py samples/evidence/tests/test_stop_file.py
+          samples/evidence/tests/test_doc_counts.py
+
   calibration-records:
     name: Calibration records (--check)
     # Regenerates docs/VV.Gcam.Calibration.md in memory from the pinned evidence files and fails on any pin,

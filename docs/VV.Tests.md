@@ -6,7 +6,7 @@ verifies, where its expected value comes from and how its tolerance is justified
 [VV.Tests.Results](VV.Tests.Results.md); requirement status in [VV.Studio](VV.Studio.md).
 
 **At a glance**
-- 253 units: 199 xUnit classes, 18 unittest classes, 29 cocotb configurations, 7 checkers.
+- 260 units: 203 xUnit classes, 21 unittest classes, 29 cocotb configurations, 7 checkers.
 - Every entry states purpose, oracle, tolerance (its derivation, or "exact", "structural", "measurement only"), gates
   and requirement / evidence selectors in a fenced JSON block.
 - 71 units carry a margin the code states without a derivation — recorded as a finding, not filled in.
@@ -137,9 +137,11 @@ Run `python samples/testing/test_records.py check-catalog --discover` after a Re
 | `Gcam.Tests::Gcam.Tests.AmbientEvidenceTests` | 6 | 6 |
 | `Gcam.Tests::Gcam.Tests.AmbientFieldTests` | 14 | 21 |
 | `Gcam.Tests::Gcam.Tests.AmbientGateStudyTests` | 3 | 3 |
+| `Gcam.Tests::Gcam.Tests.AngularMeasurementKnownAnswerTests` | 3 | 3 |
 | `Gcam.Tests::Gcam.Tests.AngularResolutionStudyTests` | 4 | 4 |
 | `Gcam.Tests::Gcam.Tests.AutoFocusTests` | 1 | 2 |
 | `Gcam.Tests::Gcam.Tests.BackgroundDecodingTests` | 10 | 16 |
+| `Gcam.Tests::Gcam.Tests.BackgroundSeedPinTests` | 3 | 4 |
 | `Gcam.Tests::Gcam.Tests.BackgroundTests` | 6 | 6 |
 | `Gcam.Tests::Gcam.Tests.CascadeEmissionTests` | 3 | 3 |
 | `Gcam.Tests::Gcam.Tests.CascadeSummingTests` | 9 | 9 |
@@ -154,7 +156,7 @@ Run `python samples/testing/test_records.py check-catalog --discover` after a Re
 | `Gcam.Tests::Gcam.Tests.CsUnderCoTests` | 12 | 20 |
 | `Gcam.Tests::Gcam.Tests.DeadTimeTests` | 5 | 5 |
 | `Gcam.Tests::Gcam.Tests.DecoderInvariantTests` | 3 | 7 |
-| `Gcam.Tests::Gcam.Tests.DepthDesignTests` | 2 | 2 |
+| `Gcam.Tests::Gcam.Tests.DepthDesignTests` | 4 | 4 |
 | `Gcam.Tests::Gcam.Tests.DepthLocalizationTests` | 1 | 1 |
 | `Gcam.Tests::Gcam.Tests.DepthTests` | 5 | 5 |
 | `Gcam.Tests::Gcam.Tests.DetectorDefectTests` | 4 | 4 |
@@ -180,15 +182,17 @@ Run `python samples/testing/test_records.py check-catalog --discover` after a Re
 | `Gcam.Tests::Gcam.Tests.ListModeBackgroundTests` | 3 | 3 |
 | `Gcam.Tests::Gcam.Tests.ListModeSourceTests` | 7 | 8 |
 | `Gcam.Tests::Gcam.Tests.MaskAttenuationTests` | 2 | 2 |
-| `Gcam.Tests::Gcam.Tests.MaskFabricationTests` | 5 | 5 |
+| `Gcam.Tests::Gcam.Tests.MaskFabricationTests` | 7 | 7 |
 | `Gcam.Tests::Gcam.Tests.MaskGeometryTests` | 4 | 4 |
 | `Gcam.Tests::Gcam.Tests.MaskScatterTests` | 3 | 3 |
 | `Gcam.Tests::Gcam.Tests.MaskSecondaryTests` | 5 | 5 |
+| `Gcam.Tests::Gcam.Tests.MeasurementKnownAnswerTests` | 7 | 7 |
 | `Gcam.Tests::Gcam.Tests.MixedFieldTests` | 9 | 9 |
 | `Gcam.Tests::Gcam.Tests.MlemOptionTests` | 9 | 16 |
 | `Gcam.Tests::Gcam.Tests.MlemReconstructionTests` | 11 | 17 |
 | `Gcam.Tests::Gcam.Tests.MlemTests` | 2 | 2 |
 | `Gcam.Tests::Gcam.Tests.MuraGeneratorTests` | 5 | 5 |
+| `Gcam.Tests::Gcam.Tests.NoiseStudyTests` | 1 | 2 |
 | `Gcam.Tests::Gcam.Tests.NonProportionalityTests` | 4 | 4 |
 | `Gcam.Tests::Gcam.Tests.OpticalResponseTests` | 7 | 8 |
 | `Gcam.Tests::Gcam.Tests.PileUpTests` | 6 | 6 |
@@ -260,7 +264,9 @@ Run `python samples/testing/test_records.py check-catalog --discover` after a Re
 | `cocotb::test_trap_shaper@trapezoidal_shaper_pl` | 3 | 3 |
 | `unittest::test_background_shape.BackgroundShapeTests` | 10 | 10 |
 | `unittest::test_doc_counts.DocCountsTests` | 5 | 5 |
+| `unittest::test_f5_known_answers.F5KnownAnswerTests` | 2 | 2 |
 | `unittest::test_manual_records.ManualRecordsTests` | 25 | 25 |
+| `unittest::test_pipeline_hardening.PipelineHardeningTests` | 18 | 18 |
 | `unittest::test_provenance.ProvenanceTests` | 29 | 29 |
 | `unittest::test_readout_netlist.ReadoutNetlistTests` | 4 | 4 |
 | `unittest::test_software_evidence.SoftwareEvidenceTests` | 19 | 19 |
@@ -269,6 +275,7 @@ Run `python samples/testing/test_records.py check-catalog --discover` after a Re
 | `unittest::test_stage0_isolation.SnapshotClassificationTests` | 18 | 18 |
 | `unittest::test_stage0_isolation.StageZeroIsolationTests` | 53 | 53 |
 | `unittest::test_stage0_isolation.V4SnapshotClassificationTests` | 22 | 22 |
+| `unittest::test_stop_file.StopFileTests` | 2 | 2 |
 | `unittest::test_studio_readout.StudioReadoutRuleV2Tests` | 6 | 6 |
 | `unittest::test_studio_readout.StudioReadoutRuleV3Tests` | 8 | 8 |
 | `unittest::test_studio_readout.StudioReadoutSelectorTests` | 8 | 8 |
@@ -1698,9 +1705,11 @@ Method groups:
 
 - `DepthResolution_WorsensWithDistance`: numerical comparisons described above; gate None.
 - `EffectiveRange_ReadsOffTheCurve`: exact / structural fixture comparisons; gate None.
+- `FirstCrossingRange_FlagsNonMonotonicCurveRatherThanClaimingTheFarthestRange`: a 0.1-to-0.5 ratio interval from 100 to 300 mm crosses 0.4 at 250 mm and the later drop to 0.2 is flagged; 10-decimal arithmetic; gate None.
+- `RangeReport_DoesNotInventARank29Comparison`: a single measured curve prints no unmeasured rank comparison; exact output check; gate None.
 
 ```json
-{"id":"Gcam.Tests::Gcam.Tests.DepthDesignTests","runner":"dotnet","methods":["DepthResolution_WorsensWithDistance","EffectiveRange_ReadsOffTheCurve"],"sources":{"tests/Gcam.Tests/DepthDesignTests.cs":"d8867fd2c3b94ffb5f7897b2f2a1e17a5cad75b3fc396f98bf9264f49314a24b","tests/Gcam.Tests/Harness/Rigs.cs":"9b89ce04cdcb302fcefc6636d45a0d1640a48c288d1e0a3638b005c44028c3b2","tests/Gcam.Tests/Harness/Stat.cs":"4502dddc6276f9d1de0c41b2ed7246ed7f00c9266daa12a34d6174ae1cb19029"},"trace":[{"requirement":"EV-33","selectors":["DepthResolution_WorsensWithDistance","EffectiveRange_ReadsOffTheCurve"]}]}
+{"id":"Gcam.Tests::Gcam.Tests.DepthDesignTests","runner":"dotnet","methods":["FirstCrossingRange_FlagsNonMonotonicCurveRatherThanClaimingTheFarthestRange","RangeReport_DoesNotInventARank29Comparison","DepthResolution_WorsensWithDistance","EffectiveRange_ReadsOffTheCurve"],"sources":{"tests/Gcam.Tests/DepthDesignTests.cs":"d524889f72c736c7b101113c5c72753203b179904f2852e8ebbdb816999f9754","tests/Gcam.Tests/Harness/Rigs.cs":"9b89ce04cdcb302fcefc6636d45a0d1640a48c288d1e0a3638b005c44028c3b2","tests/Gcam.Tests/Harness/Stat.cs":"4502dddc6276f9d1de0c41b2ed7246ed7f00c9266daa12a34d6174ae1cb19029"},"trace":[{"requirement":"EV-33","selectors":["FirstCrossingRange_FlagsNonMonotonicCurveRatherThanClaimingTheFarthestRange","RangeReport_DoesNotInventARank29Comparison","DepthResolution_WorsensWithDistance","EffectiveRange_ReadsOffTheCurve"]}]}
 ```
 
 
@@ -2167,8 +2176,13 @@ Gates: none.
 
 Source: [tests/Gcam.Tests/MaskFabricationTests.cs](../tests/Gcam.Tests/MaskFabricationTests.cs).
 
+Method groups:
+
+- `RelativeEfficiency_UsesZeroSigmaEvenWhenItIsLast`: injected efficiencies 1 / 4 give a relative efficiency of 0.25 with the baseline last; exact; gate None.
+- `RelativeEfficiency_RefusesSweepWithoutZeroSigma`: a sweep without the ideal baseline throws ArgumentException; exact; gate None.
+
 ```json
-{"id":"Gcam.Tests::Gcam.Tests.MaskFabricationTests","runner":"dotnet","methods":["SameSeed_IsDeterministic","Wander_DriftsTheHoleCentreWithDepth","HoleHalfWidth_FollowsNominalFraction","BlockedCells_ReduceTransmission","LooserTolerance_DegradesLocalization"],"sources":{"tests/Gcam.Tests/MaskFabricationTests.cs":"163c8e7517978e6ed11e631c7e28961a84a61081dd5309f026a5e34922578cbe","tests/Gcam.Tests/Harness/Rigs.cs":"9b89ce04cdcb302fcefc6636d45a0d1640a48c288d1e0a3638b005c44028c3b2","tests/Gcam.Tests/Harness/Stat.cs":"4502dddc6276f9d1de0c41b2ed7246ed7f00c9266daa12a34d6174ae1cb19029"},"trace":[{"requirement":"EV-30","selectors":["BlockedCells_ReduceTransmission","HoleHalfWidth_FollowsNominalFraction","LooserTolerance_DegradesLocalization","SameSeed_IsDeterministic","Wander_DriftsTheHoleCentreWithDepth"]}]}
+{"id":"Gcam.Tests::Gcam.Tests.MaskFabricationTests","runner":"dotnet","methods":["RelativeEfficiency_UsesZeroSigmaEvenWhenItIsLast","RelativeEfficiency_RefusesSweepWithoutZeroSigma","SameSeed_IsDeterministic","Wander_DriftsTheHoleCentreWithDepth","HoleHalfWidth_FollowsNominalFraction","BlockedCells_ReduceTransmission","LooserTolerance_DegradesLocalization"],"sources":{"tests/Gcam.Tests/MaskFabricationTests.cs":"4f55b9a3e3854dc81f2f43218eab93c4d5b992ab2e4993ee9d17e546b32a8bd6","tests/Gcam.Tests/Harness/Rigs.cs":"9b89ce04cdcb302fcefc6636d45a0d1640a48c288d1e0a3638b005c44028c3b2","tests/Gcam.Tests/Harness/Stat.cs":"4502dddc6276f9d1de0c41b2ed7246ed7f00c9266daa12a34d6174ae1cb19029"},"trace":[{"requirement":"EV-30","selectors":["RelativeEfficiency_UsesZeroSigmaEvenWhenItIsLast","RelativeEfficiency_RefusesSweepWithoutZeroSigma","SameSeed_IsDeterministic","Wander_DriftsTheHoleCentreWithDepth","HoleHalfWidth_FollowsNominalFraction","BlockedCells_ReduceTransmission","LooserTolerance_DegradesLocalization"]}]}
 ```
 
 
@@ -3557,6 +3571,96 @@ Source: [rtl/test_trap_shaper.py](../rtl/test_trap_shaper.py), [rtl/crrc_contrac
 ```
 
 
+## AngularMeasurementKnownAnswerTests — Gcam.Tests
+
+Independent headless replay pins the angular-resolution instrument's point RMS aggregation, unequal-pair count allocation, one-element assignment cap and separate horizontal / vertical widths (TODO-56 F5).
+
+Oracle: an independent acquisition loop with unequal signed errors over 7 realisations; a 20 / 80-count pair and its 100-count null over 64 realisations each; analytic half-height crossings ±1 and ±4/3 at a 100 mm plane. Transport, RNG, decoder and pair-classifier primitives are shared with the replay, so errors inside them are not seen; the width fixture calls the width function directly.
+
+Tolerance: 12 decimal places for angular arithmetic; exact statistic arrays for the matched deterministic streams.
+
+Gates: assignment radius at most one angular element; intensity ratio 0.25 means the stronger source has four times the counts.
+
+Source: [tests/Gcam.Tests/AngularMeasurementKnownAnswerTests.cs](../tests/Gcam.Tests/AngularMeasurementKnownAnswerTests.cs).
+
+Method groups:
+
+- `PointRms_UsesBothAxesAndTheRealizationCount`: red under its named mutation (denominator, axis, cap, ratio, vertical width); gate None.
+- `VerticalWidth_IsIndependentOfHorizontalWidth`: red under its named mutation (denominator, axis, cap, ratio, vertical width); gate None.
+- `UnequalPair_CountAllocationAndAssignmentCapMatchIndependentReplay`: red under its named mutation (denominator, axis, cap, ratio, vertical width); gate None.
+
+```json
+{"id":"Gcam.Tests::Gcam.Tests.AngularMeasurementKnownAnswerTests","runner":"dotnet","methods":["PointRms_UsesBothAxesAndTheRealizationCount","VerticalWidth_IsIndependentOfHorizontalWidth","UnequalPair_CountAllocationAndAssignmentCapMatchIndependentReplay"],"sources":{"tests/Gcam.Tests/AngularMeasurementKnownAnswerTests.cs":"ef6028dbe04583530a11d760383fa330159aed5f4c65bca1975029b585013c18","tests/Gcam.Tests/Harness/Rigs.cs":"9b89ce04cdcb302fcefc6636d45a0d1640a48c288d1e0a3638b005c44028c3b2","tests/Gcam.Tests/Harness/Stat.cs":"4502dddc6276f9d1de0c41b2ed7246ed7f00c9266daa12a34d6174ae1cb19029"},"trace":[{"requirement":"EV-09","selectors":["PointRms_UsesBothAxesAndTheRealizationCount","VerticalWidth_IsIndependentOfHorizontalWidth"]},{"requirement":"EV-11","selectors":["VerticalWidth_IsIndependentOfHorizontalWidth","UnequalPair_CountAllocationAndAssignmentCapMatchIndependentReplay"]}]}
+```
+
+## BackgroundSeedPinTests — Gcam.Tests
+
+The background-shape probes accept the current seeds.json when the two seed lists they use are unchanged since the pinned commit, and refuse a change to either (TODO-56 F4, a0-08).
+
+Oracle: the canonical ordered lists recovered from commit 41009d4, current-list membership and the known SHA-256 of ASCII "abc".
+
+Tolerance: exact byte hashes and Boolean decisions.
+
+Gates: the whole-file match is tried first; the fallback preserves the frozen seed populations.
+
+Source: [tests/Gcam.Tests/BackgroundSeedPinTests.cs](../tests/Gcam.Tests/BackgroundSeedPinTests.cs).
+
+Method groups:
+
+- `Matches_AcceptsCurrentListsAndIgnoresUnrelatedLists`: exact; gate None.
+- `Matches_RefusesChangedUsedList`: exact; gate None.
+- `Matches_TestsWholeFileBeforeLoadingSidecar`: exact; gate None.
+
+```json
+{"id":"Gcam.Tests::Gcam.Tests.BackgroundSeedPinTests","runner":"dotnet","methods":["Matches_AcceptsCurrentListsAndIgnoresUnrelatedLists","Matches_RefusesChangedUsedList","Matches_TestsWholeFileBeforeLoadingSidecar"],"sources":{"tests/Gcam.Tests/BackgroundSeedPinTests.cs":"dbd08f032201542715a0f6e0d7c08454857f2558a2b6f62f67b96304f4618787","tests/Gcam.Tests/Harness/Rigs.cs":"9b89ce04cdcb302fcefc6636d45a0d1640a48c288d1e0a3638b005c44028c3b2","tests/Gcam.Tests/Harness/Stat.cs":"4502dddc6276f9d1de0c41b2ed7246ed7f00c9266daa12a34d6174ae1cb19029"},"trace":[{"requirement":"EV-35","selectors":["Matches_AcceptsCurrentListsAndIgnoresUnrelatedLists","Matches_RefusesChangedUsedList","Matches_TestsWholeFileBeforeLoadingSidecar"]}]}
+```
+
+## MeasurementKnownAnswerTests — Gcam.Tests
+
+Deterministic known answers pin the statistical helpers, mixed-field matching, the MLEM default threshold and width scale, the dose live-clock floor, signed alignment bias and the squared radial defect error (TODO-56 F5).
+
+Oracle: hand calculations — [1, 3, 8] (mean 4, sample variance 13), a 3–4–5 displacement, unequal greedy matching populations, interpolated peak crossings, a valley of 0.3, live fractions 1/500 and 1/2000; the alignment pipeline uses injected fixed transport and decoder outputs.
+
+Tolerance: exact decisions and integers; 12 decimal places for elementary arithmetic and interpolated widths.
+
+Gates: two-sided statistical acceptance, the quarter-valley default, unique peak use, the 10⁻³ live-time correction floor.
+
+Source: [tests/Gcam.Tests/MeasurementKnownAnswerTests.cs](../tests/Gcam.Tests/MeasurementKnownAnswerTests.cs).
+
+Method groups:
+
+- `StatisticalHelpers_UseTwoSidedSampleStatistics`: red under its named mutation; gate None.
+- `MixedMatching_UsesBothAxesAndConsumesEachPeakOnce`: red under its named mutation; gate None.
+- `MlemPeakWidth_HasPhysicalStepScale`: red under its named mutation; gate None.
+- `MlemDefaultThreshold_RemainsQuarterValley`: red under its named mutation; gate None.
+- `DoseCorrection_UsesMillifractionFloorOnBothSides`: red under its named mutation; gate None.
+- `DefectErrorSquared_UsesBothUnequalAxes`: red under its named mutation; gate None.
+- `Alignment_ReportsSignedBiasAndEuclideanNorm`: red under its named mutation; gate None.
+
+```json
+{"id":"Gcam.Tests::Gcam.Tests.MeasurementKnownAnswerTests","runner":"dotnet","methods":["StatisticalHelpers_UseTwoSidedSampleStatistics","MixedMatching_UsesBothAxesAndConsumesEachPeakOnce","MlemPeakWidth_HasPhysicalStepScale","MlemDefaultThreshold_RemainsQuarterValley","DoseCorrection_UsesMillifractionFloorOnBothSides","DefectErrorSquared_UsesBothUnequalAxes","Alignment_ReportsSignedBiasAndEuclideanNorm"],"sources":{"tests/Gcam.Tests/MeasurementKnownAnswerTests.cs":"d34f12c686fc506d4dc5f1b43a59221503256a550fba312dc07c426a1337b84c","tests/Gcam.Tests/Harness/Rigs.cs":"9b89ce04cdcb302fcefc6636d45a0d1640a48c288d1e0a3638b005c44028c3b2","tests/Gcam.Tests/Harness/Stat.cs":"4502dddc6276f9d1de0c41b2ed7246ed7f00c9266daa12a34d6174ae1cb19029"},"trace":[{"requirement":"EV-07","selectors":["StatisticalHelpers_UseTwoSidedSampleStatistics"]},{"requirement":"EV-11","selectors":["MlemPeakWidth_HasPhysicalStepScale","MlemDefaultThreshold_RemainsQuarterValley"]},{"requirement":"EV-15","selectors":["MixedMatching_UsesBothAxesAndConsumesEachPeakOnce"]},{"requirement":"EV-23","selectors":["DoseCorrection_UsesMillifractionFloorOnBothSides"]},{"requirement":"EV-31","selectors":["Alignment_ReportsSignedBiasAndEuclideanNorm"]},{"requirement":"EV-32","selectors":["DefectErrorSquared_UsesBothUnequalAxes"]}]}
+```
+
+## NoiseStudyTests — Gcam.Tests
+
+The noise CSV keeps RMS values on either side of the 1 mm sub-mm threshold (TODO-56 F4, a0-03).
+
+Oracle: inputs 0.9996 and 1.0004 must survive invariant-culture CSV parsing unchanged.
+
+Tolerance: exact IEEE double round trip.
+
+Gates: the evidence sub-mm gate is not changed by output rounding.
+
+Source: [tests/Gcam.Tests/NoiseStudyTests.cs](../tests/Gcam.Tests/NoiseStudyTests.cs).
+
+Method groups:
+
+- `ToCsv_PreservesRmsAcrossTheSubMillimetreBoundary`: both threshold sides; exact; gate None.
+
+```json
+{"id":"Gcam.Tests::Gcam.Tests.NoiseStudyTests","runner":"dotnet","methods":["ToCsv_PreservesRmsAcrossTheSubMillimetreBoundary"],"sources":{"tests/Gcam.Tests/NoiseStudyTests.cs":"2c1014e66d9fea1c4090744ac4f4062382952412a8e16dd64ce420f6165c1059","tests/Gcam.Tests/Harness/Rigs.cs":"9b89ce04cdcb302fcefc6636d45a0d1640a48c288d1e0a3638b005c44028c3b2","tests/Gcam.Tests/Harness/Stat.cs":"4502dddc6276f9d1de0c41b2ed7246ed7f00c9266daa12a34d6174ae1cb19029"},"trace":[{"requirement":"EV-07","selectors":["ToCsv_PreservesRmsAcrossTheSubMillimetreBoundary"]}]}
+```
+
 ## BackgroundShapeTests — unittest
 
 Checks separation of timing, selection and validation seeds, immutable recipe references and exact acquisition-budget selection rules. It also checks vector-error bounds, deterministic cluster bootstrap scaling and iteration selection only when association is valid.
@@ -3593,6 +3697,85 @@ Source: [samples/evidence/tests/test_doc_counts.py](../samples/evidence/tests/te
 
 ```json
 {"id":"unittest::test_doc_counts.DocCountsTests","runner":"unittest","methods":["test_srs_counts_active_withdrawn_groups","test_srs_conflicting_duplicate_is_refused","test_workspace_count_takes_only_concrete_workspaces","test_check_flags_a_wrong_number_a_word_number_and_a_missing_statement","test_repository_documents_match_their_sources"],"sources":{"samples/evidence/tests/test_doc_counts.py":"5740484ed0fdbc02b2360b5b861d009c95075ad4e472a81e1b4b20f14456054c"},"trace":[]}
+```
+
+## F5KnownAnswerTests — unittest
+
+An unequal-exposure synthetic Poisson model and asymmetric seed values pin the cascade fit's slope and the fabrication gate as a ratio of seed means (TODO-56 F5).
+
+Oracle: μ = exposure · 3 · exp(2x), x = ln [1, 2, 4, 8], exposures [2, 5, 3, 7], counts [6, 60, 144, 1344] — intercept ln 3, slope 2, deviance 0; fabrication seed means 6/5 = 1.2 at 40 µm (passes 1.25 although the mean of per-seed ratios exceeds it) and 8/5 = 1.6 at 80 µm.
+
+Tolerance: absolute 10⁻¹² for intercept and slope, 10⁻¹⁰ for the deviance; exact ratios.
+
+Gates: the 1.25 fabrication ratio separates the 40 and 80 µm fixtures.
+
+Source: [samples/evidence/tests/test_f5_known_answers.py](../samples/evidence/tests/test_f5_known_answers.py).
+
+Method groups:
+
+- `test_poisson_known_slope_with_unequal_exposures`: fixture and oracle above; gate None.
+- `test_maskfab_ratio_of_seed_means_has_40um_boundary`: fixture and oracle above; gate None.
+
+```json
+{"id":"unittest::test_f5_known_answers.F5KnownAnswerTests","runner":"unittest","methods":["test_poisson_known_slope_with_unequal_exposures","test_maskfab_ratio_of_seed_means_has_40um_boundary"],"sources":{"samples/evidence/tests/test_f5_known_answers.py":"6ad13fbc47fb5c144b2ac5f6ed2e465411131e37a63bbc94df70b17900cb5966"},"trace":[{"requirement":"EV-30","selectors":["test_maskfab_ratio_of_seed_means_has_40um_boundary"]}]}
+```
+
+## PipelineHardeningTests — unittest
+
+Synthetic inputs pin the evidence aggregator's mixed-isotope and shield parsing, the unrounded noise gate, duplicate and exclusion accounting, undefined SD at N ≤ 1, refused partial publication, distinct seed populations, the Poisson fit's failure handling, empty null configurations and configuration-hash checks (TODO-56 F4).
+
+Oracle: hand-specified parser outputs; values on both sides of the 1 mm threshold; sample SD of [2, 6, 10] = 4; explicit ledger counts; deliberately missing / duplicate populations; exhausted iteration updates. Publication is intercepted in memory.
+
+Tolerance: exact decisions and ledger values; the two-value half-sample SD with relative 10⁻⁶ / absolute 10⁻¹².
+
+Gates: full-population publication, distinct outer seeds, explicit undefined values and reasoned exclusions.
+
+Source: [samples/evidence/tests/test_pipeline_hardening.py](../samples/evidence/tests/test_pipeline_hardening.py).
+
+Method groups:
+
+- `test_01_mixediso_only_table_rows`: fixture and oracle above; gate None.
+- `test_02_legacy_gate_is_ambiguous_but_roundtrip_is_decisive`: fixture and oracle above; gate None.
+- `test_03_exclusions_and_identical_duplicates_are_counted`: fixture and oracle above; gate None.
+- `test_03_conflicting_duplicates_are_refused`: fixture and oracle above; gate None.
+- `test_03_ledger_is_in_json_and_publication_case1`: fixture and oracle above; gate None.
+- `test_03_ledger_is_in_json_and_publication_case2`: fixture and oracle above; gate None.
+- `test_04_sd_requires_two_independent_samples`: fixture and oracle above; gate None.
+- `test_05_family_cannot_publish_shared_results_case1`: fixture and oracle above; gate None.
+- `test_05_family_cannot_publish_shared_results_case2`: fixture and oracle above; gate None.
+- `test_06_driver_requires_n_distinct_seeds_case1`: fixture and oracle above; gate None.
+- `test_06_driver_requires_n_distinct_seeds_case2`: fixture and oracle above; gate None.
+- `test_06_aggregator_checks_population_before_loading_runs_case1`: fixture and oracle above; gate None.
+- `test_06_aggregator_checks_population_before_loading_runs_case2`: fixture and oracle above; gate None.
+- `test_07_shield_knees_keep_energy_and_exclusion_reason`: fixture and oracle above; gate None.
+- `test_08_all_zero_poisson_response_is_refused`: fixture and oracle above; gate None.
+- `test_08_iteration_exhaustion_is_refused`: fixture and oracle above; gate None.
+- `test_09_empty_null_configuration_is_not_a_pass`: fixture and oracle above; gate None.
+- `test_10_probe_config_hashes_checked_with_line_ending_diagnostic`: fixture and oracle above; gate None.
+
+```json
+{"id":"unittest::test_pipeline_hardening.PipelineHardeningTests","runner":"unittest","methods":["test_01_mixediso_only_table_rows","test_02_legacy_gate_is_ambiguous_but_roundtrip_is_decisive","test_03_exclusions_and_identical_duplicates_are_counted","test_03_conflicting_duplicates_are_refused","test_03_ledger_is_in_json_and_publication_case1","test_03_ledger_is_in_json_and_publication_case2","test_04_sd_requires_two_independent_samples","test_05_family_cannot_publish_shared_results_case1","test_05_family_cannot_publish_shared_results_case2","test_06_driver_requires_n_distinct_seeds_case1","test_06_driver_requires_n_distinct_seeds_case2","test_06_aggregator_checks_population_before_loading_runs_case1","test_06_aggregator_checks_population_before_loading_runs_case2","test_07_shield_knees_keep_energy_and_exclusion_reason","test_08_all_zero_poisson_response_is_refused","test_08_iteration_exhaustion_is_refused","test_09_empty_null_configuration_is_not_a_pass","test_10_probe_config_hashes_checked_with_line_ending_diagnostic"],"sources":{"samples/evidence/tests/test_pipeline_hardening.py":"6ed9ada78719b97f8012c1e460ea8e8f144cd286bb83c04b2730342fb15fa785"},"trace":[]}
+```
+
+## StopFileTests — unittest
+
+Fake workers verify that the seed driver's stop file drains in-flight jobs, refuses new claims, resumes without re-execution, exits 3 with its message and keeps the full intended invocation index (TODO-56 item 14).
+
+Oracle: two synchronised workers complete exactly two of five seeds before stopping; after the file is removed each seed runs exactly once; a main fixture checks the three-job index and one registered source.
+
+Tolerance: exact counts, sets, message and return code; the five-second barrier timeout is a deadlock guard only.
+
+Gates: none.
+
+Source: [samples/evidence/tests/test_stop_file.py](../samples/evidence/tests/test_stop_file.py).
+
+Method groups:
+
+- `test_main_reports_stop_exit_code_and_keeps_index`: exact; gate None.
+- `test_stop_drains_running_jobs_and_resumes`: exact; gate None.
+
+```json
+{"id":"unittest::test_stop_file.StopFileTests","runner":"unittest","methods":["test_main_reports_stop_exit_code_and_keeps_index","test_stop_drains_running_jobs_and_resumes"],"sources":{"samples/evidence/tests/test_stop_file.py":"6fd2861a819929e1053c6a92c09f491b3458030ec7052b335e10dad873af808d"},"trace":[]}
 ```
 
 ## ReadoutNetlistTests — unittest
